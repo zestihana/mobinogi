@@ -59,6 +59,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--teal
 .erow{display:grid;grid-template-columns:1fr 84px 40px;gap:6px;margin-bottom:6px;align-items:center}
 .lbl{font-size:13px;color:var(--mute);display:block;margin-bottom:3px}
 .over{overflow-x:auto}
+.hwed td,.hwed th{padding:4px 3px}.hwed td:first-child,.hwed th:first-child{position:sticky;left:0;background:var(--card);z-index:1}.hwed th{white-space:nowrap}.hwed select{width:76px;min-width:0;padding-left:6px;padding-right:2px}.hwed input[type=number]{width:50px}.hwed input[type=date]{width:128px;font-size:.85em;padding-left:4px;padding-right:2px}.hwed .b.x{min-width:26px;padding:0 4px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
@@ -4642,12 +4643,12 @@ function hwMatrix(){const secs=['daily','weekly','monthly','event'].filter(s=>S.
    ${l.map(t=>`<tr><td>${esc(t.name)}${t.scope!=='char'?` <span class="tag">${SCOPE[t.scope]}</span>`:''}</td>${cs.map(c=>{if(hwSkip(c,t))return '<td class="n note" style="margin:0">—</td>';const n=hwCnt(t,c);
      return `<td class="n"><button class="b sm hwc ${n>=t.max?'ok':n?'part':'no'}" data-hc="${t.id}|${c.id}" title="${esc(c.name)} · ${esc(t.name)}">${n>=t.max?'✓':t.max>1?`${n}/${t.max}`:'·'}</button></td>`}).join('')}</tr>`).join('')}
    <tr><td><b>남은 숙제</b></td>${cs.map(c=>{const k=hwFor(c,sec).filter(t=>hwCnt(t,c)<t.max).length;return `<td class="n"><b style="color:${k?'var(--coral)':'var(--teal)'}">${k?k+'개':'완료'}</b></td>`}).join('')}</tr></tbody></table></div>`}).join('')}
-function hwEditor(){const c=cur();const sel=(id,f,O,v)=>`<select data-hws="${id}|${f}" style="min-width:104px">${Object.entries(O).map(([k,n])=>`<option value="${k}" ${v===k?'selected':''}>${n}</option>`).join('')}</select>`;
+function hwEditor(){const c=cur();const sel=(id,f,O,v)=>`<select data-hws="${id}|${f}">${Object.entries(O).map(([k,n])=>`<option value="${k}" ${v===k?'selected':''}>${n}</option>`).join('')}</select>`;
   return `<section class="card" style="margin-top:18px"><div class="head"><h2>숙제 목록 편집</h2><button class="b pri" data-act="editHW">편집 완료</button></div>
   <p class="note" style="margin-top:0">주기: 일간(매일 06시)·주간(월요일 06시)·월간(매월 1일 06시로 가정)·한 번. 범위: 캐릭터별은 캐릭터마다, 서버 공통은 같은 서버 캐릭터끼리 한 번, 계정 공통은 계정 전체에서 한 번 체크합니다. 시작·종료일을 넣으면 '이벤트·기간 한정'으로 옮겨지고, 종료일이 지나면 사라집니다. '안 함'은 지금 고른 캐릭터(${esc(c.name)})에만 적용됩니다.</p>
-  <div class="over"><table><thead><tr><th>숙제</th><th>주기</th><th>범위</th><th class="n">횟수</th><th>시작</th><th>종료</th><th>안 함</th><th></th></tr></thead><tbody>
-  ${S.hw.map(t=>`<tr class="${hwActive(t)?'':'miss'}"><td><input value="${esc(t.name)}" data-hwf="${t.id}|name" style="min-width:180px" aria-label="숙제 이름"></td><td>${sel(t.id,'cyc',CYC,t.cyc)}</td><td>${sel(t.id,'scope',SCOPE,t.scope)}</td>
-   <td class="n"><input type="number" min="1" max="30" value="${t.max}" data-hwf="${t.id}|max" style="width:64px" aria-label="횟수"></td>
+  <div class="over"><table class="hwed"><thead><tr><th>숙제</th><th>주기</th><th>범위</th><th class="n">횟수</th><th>시작</th><th>종료</th><th>안 함</th><th></th></tr></thead><tbody>
+  ${S.hw.map(t=>`<tr class="${hwActive(t)?'':'miss'}"><td><input value="${esc(t.name)}" data-hwf="${t.id}|name" style="min-width:150px" aria-label="숙제 이름"></td><td>${sel(t.id,'cyc',CYC,t.cyc)}</td><td>${sel(t.id,'scope',SCOPE,t.scope).replace('<select ','<select style="width:96px" ')}</td>
+   <td class="n"><input type="number" min="1" max="30" value="${t.max}" data-hwf="${t.id}|max" aria-label="횟수"></td>
    <td><input type="date" value="${esc(t.start||'')}" data-hwd="${t.id}|start" aria-label="시작일"></td><td><input type="date" value="${esc(t.end||'')}" data-hwd="${t.id}|end" aria-label="종료일"></td>
    <td style="text-align:center"><input type="checkbox" data-hwskip="${t.id}" ${hwSkip(c,t)?'checked':''} aria-label="${esc(c.name)} 안 함" style="width:20px;height:20px"></td>
    <td style="white-space:nowrap"><button class="b x" data-hwmv="${t.id}|-1" aria-label="위로">▲</button><button class="b x" data-hwmv="${t.id}|1" aria-label="아래로">▼</button><button class="b x" data-hwdel="${t.id}" aria-label="삭제">✕</button></td></tr>`).join('')}</tbody></table></div>
