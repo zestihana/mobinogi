@@ -92,7 +92,7 @@ details.card>summary{cursor:pointer;font-size:17px;padding:4px 0;list-style-posi
 .srv>.head input{font:700 22px Paperlogy,'Noto Sans KR',sans-serif;border-color:transparent;background:transparent;padding-left:0;max-width:320px}
 .chip small{opacity:.7;font-size:12px;margin-right:4px}
 .slot{display:grid;grid-template-columns:88px minmax(0,1fr) 64px auto;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
-.use:empty{display:none}.use{font-size:12px;padding:2px 7px;border-radius:99px;white-space:nowrap;background:var(--plum2)}.use.hi{background:color-mix(in srgb,var(--teal) 22%,transparent)}.use.lo{color:var(--mute)}
+.use{display:inline-block}.use:empty{display:none}.use{font-size:12px;padding:2px 7px;border-radius:99px;white-space:nowrap;background:var(--plum2)}.use.hi{background:color-mix(in srgb,var(--teal) 22%,transparent)}.use.lo{color:var(--mute)}
 .miss-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.miss-list .tag{background:color-mix(in srgb,var(--coral) 15%,transparent)}
 .erow4{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1.4fr) 36px;gap:6px;margin-bottom:6px;align-items:center}
 @media(max-width:600px){.slot{grid-template-columns:70px minmax(0,1fr) 54px}.slot .use{grid-column:2/4}.erow4{grid-template-columns:1fr 1fr 36px}.erow4 input:nth-child(3){grid-column:1/3;grid-row:2}}
@@ -3848,7 +3848,7 @@ const T=(name,max=1)=>({id:uid(),name,max});
 const PIECES=[{id:'wpn',name:'무기',part:'무기',gems:3},{id:'neck',name:'목걸이',part:'장신구',gems:1},{id:'ring1',name:'반지 1',part:'장신구',gems:1},{id:'ring2',name:'반지 2',part:'장신구',gems:1},{id:'emb',name:'엠블럼',part:'엠블럼',gems:1},
   {id:'head',name:'투구',part:'방어구',gems:3},{id:'top',name:'상의',part:'방어구',gems:3},{id:'bot',name:'하의',part:'방어구',gems:3},{id:'glv',name:'장갑',part:'방어구',gems:3},{id:'shoe',name:'신발',part:'방어구',gems:3}];
 function gearOf(cid){const g=(S.gear[cid]??={});g.pieces??={};g.arts??=[];while(g.arts.length<5)g.arts.push({n:'',col:'',m:''});g.pets??=[];g.gemInv??=[];g.mod??='';g.craft??='';return g}
-function piece(g,id){const d=PIECES.find(x=>x.id===id);const q=(g.pieces[id]??={});q.gemN??=d.gems;q.gems??=[];return q}
+function piece(g,id){const d=PIECES.find(x=>x.id===id);const q=(g.pieces[id]??={});q.gemN??=d.gems;q.gems??=[];q.gemFx??=[];return q}
 const CANON=['힘','솜씨','지력','의지','행운','공격력','방어력','브레이크','강타 강화','콤보 강화','스킬 위력','광역 강화','회복력','급소 회피','추가타','피해 감소','빠른 공격','연타 강화','빠른 스킬','추가 체력','궁극기','치명타','마도저항'];
 const ADMIN=location.hash==='#admin';
 const CFG_PUB=JSON.parse(document.getElementById('mobi-config').textContent);
@@ -3901,6 +3901,8 @@ function migrate(){S.tasks.shop??=[T('모험가 길드 보급상점 (1차 판매
   if(!S.servers?.length){S.servers=[{id:uid(),name:'서버 1'}]}for(const c of S.chars)if(!S.servers.some(s=>s.id===c.server))c.server=S.servers[0].id;
   S.runeSlots??=[['무기',1],['엠블럼',1],['장신구',3],['방어구',5]].flatMap(([pt,n])=>Array.from({length:n},(_,i)=>({id:uid(),part:pt,label:n>1?`${pt} ${i+1}`:pt})));
   S.elemCats??=['보석','아티팩트','펫','소울스트림','기타'].map(n=>({id:uid(),name:n}));S.equip??={};S.elems??={};S.gear??={};S.gemDB??={};S.runeInv??={};
+  S.artDB??={};if(!S.artV1){for(const g of Object.values(S.gear))for(const a of g.arts||[]){const k=(a.n||'').trim();if(k&&!S.artDB[k]&&(a.m||a.col))S.artDB[k]={m:a.m||'',col:a.col||''}}S.artV1=1}
+  if(!S.gemFxV1){for(const g of Object.values(S.gear))for(const q of Object.values(g.pieces||{})){q.gemFx??=[];(q.gems||[]).forEach((n,i)=>{const k=(n||'').trim();if(k&&S.gemDB[k]&&!q.gemFx[i])q.gemFx[i]=S.gemDB[k]})}S.gemFxV1=1}
   if(!S.invV1){for(const [cid,list] of Object.entries(S.runes||{})){const inv=(S.runeInv[cid]??=[]);for(const r of list||[]){const pn=S.parts?.find(x=>x.id===r.part)?.name;if(!r.name||r.name.startsWith('예시')||!['무기','장신구','엠블럼','방어구'].includes(pn))continue;if(!inv.some(x=>x.n===r.name&&x.part===pn))inv.push({id:uid(),n:r.name,part:pn,lock:!!r.lock})}}S.invV1=1}
   if(!S.statsV4){const lf=S.stats.find(s=>s.name==='생명력');if(lf)S.stats=S.stats.filter(s=>s!==lf);S.statsV4=1}
   if(!S.gearV1){const byName=n=>S.elemCats.find(c=>c.name===n);const ca=byName('아티팩트'),cp=byName('펫'),cg=byName('보석');
@@ -4283,6 +4285,7 @@ const MYTHIC=()=>{const s=new Set(['죽음','불꽃으로 새긴 문장']);for(c
 const isMythic=(n,r)=>r==='신화'||(!r&&MYTHIC().has(rnorm(n)));
 function parseFx(t){const out=[];for(let seg of String(t||'').split(/\n|,|\//)){seg=seg.replace(/최대$/,'').trim();const m=seg.match(/^(.*?)[\s:]*([+-]?\s*\d[\d,]*(?:\.\d+)?)\s*(%)?[^\d%]*$/);if(!m)continue;let k=m[1].replace(/^#/,'').replace(/의 대미지를$/,' 대미지').replace(/[를을]$/,'').replace(/\s*x\s*[\d.]+/,'').replace(/\s+/g,' ').trim();const v=parseFloat(m[2].replace(/[\s,]/g,''));if(!k||!isFinite(v))continue;const ck=CANON.find(c=>c.replace(/\s/g,'')===k.replace(/\s/g,''));out.push({k:ck||k,v,pct:!!m[3]})}return out}
 const fxCount=t=>parseFx(t).length;
+const artInfo=a=>{const k=(a?.n||'').trim();return k?(S.artDB[k]??={m:a.m||'',col:a.col||''}):{m:'',col:''}};
 const koSort=a=>[...a].sort((x,y)=>x.localeCompare(y,'ko'));
 const gemNames=()=>{const s=new Set(['온전한 스타프리즘','투박한 스타프리즘']);for(const g of Object.values(S.gear||{})){for(const q of Object.values(g.pieces||{}))(q.gems||[]).forEach(n=>n&&s.add(n.trim()));(g.gemInv||[]).forEach(x=>x.n&&s.add(x.n.trim()))}return koSort(s)};
 const enchNames=()=>{const s=new Set(['라이온헌터']);for(const g of Object.values(S.gear||{}))for(const q of Object.values(g.pieces||{}))if(q.ench)s.add(q.ench.trim());return koSort(s)};
@@ -4292,8 +4295,8 @@ function gearSummary(g){const cnt={};let empty=0,noRune=0,noEnch=0;for(const d o
    <div class="sumrow" style="margin-top:6px">${empty?`<span class="tag" style="background:color-mix(in srgb,var(--coral) 15%,transparent)">빈 보석 칸 ${empty}</span>`:'<span class="okc">보석 칸 모두 채움</span>'}${noRune?`<span class="tag">룬 빈 장비 ${noRune}</span>`:''}${noEnch?`<span class="tag">인챈트 빈 장비 ${noEnch}</span>`:''}</div>`}
 // 효과 합계: 장비·룬·인챈트·보석·펫(장착)·아티팩트
 function fxTotals(g){const T={};const add=(src,t,mul=1)=>{for(const f of parseFx(t)){const k=f.k+(f.pct?' (%)':'');const o=(T[k]??={k:f.k,pct:f.pct,v:0,src:{}});o.v+=f.v*mul;o.src[src]=(o.src[src]||0)+f.v*mul}};
-  for(const d of PIECES){const q=piece(g,d.id);add('장비',q.fx);add('룬',q.runeFx);add('인챈트',q.enchFx);for(let i=0;i<q.gemN;i++){const n=(q.gems[i]||'').trim();if(n&&S.gemDB[n])add('보석',S.gemDB[n])}}
-  g.pets.filter(x=>x.eq).forEach(x=>add('펫',x.m));g.arts.forEach(a=>add('아티팩트',a.m));
+  for(const d of PIECES){const q=piece(g,d.id);add('장비',q.fx);add('룬',q.runeFx);add('인챈트',q.enchFx);for(let i=0;i<q.gemN;i++){if((q.gems[i]||'').trim()||q.gemFx[i])add('보석',q.gemFx[i])}}
+  g.pets.filter(x=>x.eq).forEach(x=>add('펫',x.m));g.arts.forEach(a=>{if((a.n||'').trim())add('아티팩트',artInfo(a).m)});
   return Object.values(T).sort((a,b)=>{const i=CANON.indexOf(a.k),j=CANON.indexOf(b.k);return (i<0?99:i)-(j<0?99:j)||a.k.localeCompare(b.k,'ko')})}
 function renderFxTotals(g){const T=fxTotals(g);if(!T.length)return '<p class="empty">아직 입력한 효과 수치가 없습니다. 장비 카드의 \'효과\'를 펼쳐 수치를 넣어 주세요.</p>';
   return `<div class="over"><table><thead><tr><th>효과</th><th class="n">합계</th><th>어디서 오는지</th></tr></thead><tbody>${T.map(o=>`<tr><td>${esc(o.k)}</td><td class="n"><b>${esc(fmt(o.v))}${o.pct?'%':''}</b></td><td class="note" style="margin:0;white-space:normal">${Object.entries(o.src).map(([s,v])=>`${esc(s)} ${esc(fmt(v))}${o.pct?'%':''}`).join(' · ')}</td></tr>`).join('')}</tbody></table></div>`}
@@ -4329,31 +4332,29 @@ function renderGear(){const c=cur(),job=S.job[c.id]||'',g=gearOf(c.id),P=PRESETS
    <div id="gearSum">${gearSummary(g)}</div></section>
   ${['무기','장신구','엠블럼','방어구'].map(pt=>`<datalist id="dlr-${pt}">${koSort(all[pt]||[]).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`).join('')}
   <datalist id="dl-gem">${gemNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist><datalist id="dl-ench">${enchNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
-  <section class="card" style="margin-top:18px"><h2>① 장비</h2><p class="note" style="margin-top:0">'효과'를 펼쳐 게임 화면의 수치를 한 줄에 하나씩 적으면 아래 합계에 더해집니다. 예: 마도 저항 +840 / 공격력 +6830 / 공격력 +2% (%가 붙으면 % 합계로 따로 셉니다)</p>
+  <section class="card" style="margin-top:18px"><h2>① 장비</h2><p class="note" style="margin-top:0">'효과'를 펼쳐 게임 화면의 수치를 한 줄에 하나씩 적으면 아래 합계에 더해집니다. 보석은 같은 이름이라도 옵션이 달라서 칸마다 따로 적습니다. 예: 마도 저항 +840 / 공격력 +6830 / 공격력 +2% (%가 붙으면 % 합계로 따로 셉니다)</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px">
   ${PIECES.map(d=>{const q=piece(g,d.id),[uc,ut]=useBadge(job,d.part,q.rune,q.runeR);return `<div class="pc" data-pc="${d.id}"><h3>${esc(d.name)} <select data-gp="${d.id}|rar" style="width:auto;min-height:30px;padding:2px 6px;font-size:13px" aria-label="장비 등급">${['','신화','전설','에픽','레어','고급','일반'].map(x=>`<option value="${x}" ${x===(q.rar||'')?'selected':''}>${x||'장비 등급'}</option>`).join('')}</select></h3>
     <div class="g4" style="grid-template-columns:minmax(0,1fr) 64px 64px"><input value="${esc(q.name||'')}" data-gp="${d.id}|name" placeholder="장비 이름 (예: 전투 부채)"><input value="${esc(q.g||'')}" data-gp="${d.id}|g" placeholder="★10"><input value="${esc(q.up||'')}" data-gp="${d.id}|up" placeholder="+14"></div>
     ${fxBox(d.id+'|fx',q.fx,'기본 공격력 3983\n마도 저항 +840')}
-    <span class="lbl" style="margin-top:8px">${esc(d.part)} 룬</span><div class="g4"><input list="dlr-${d.part}" value="${esc(q.rune||'')}" data-gp="${d.id}|rune" placeholder="룬 이름"><select data-gp="${d.id}|runeR" aria-label="룬 희귀도">${['','전설','신화','에픽'].map(x=>`<option value="${x}" ${x===(q.runeR||'')?'selected':''}>${x||'희귀도'}</option>`).join('')}</select><input value="${esc(q.runeG||'')}" data-gp="${d.id}|runeG" placeholder="★10"><input value="${esc(q.runeUp||'')}" data-gp="${d.id}|runeUp" placeholder="+17"></div>
-    <span class="use ${uc}" data-use="${d.id}" style="display:inline-block;margin-top:4px">${ut}</span>
+    <span class="lbl" style="margin-top:8px">${esc(d.part)} 룬</span><div class="g4"><input list="dlr-${d.part}" value="${esc(q.rune||'')}" data-gp="${d.id}|rune" placeholder="룬 이름"><select data-gp="${d.id}|runeR" aria-label="룬 희귀도">${['','전설','신화','에픽'].map(x=>`<option value="${x}" ${x===(q.runeR||'')?'selected':''}>${x||'희귀'}</option>`).join('')}</select><input value="${esc(q.runeG||'')}" data-gp="${d.id}|runeG" placeholder="★10"><input value="${esc(q.runeUp||'')}" data-gp="${d.id}|runeUp" placeholder="+17"></div>
+    <span class="use ${uc}" data-use="${d.id}" style="margin-top:4px">${ut}</span>
     ${fxBox(d.id+'|runeFx',q.runeFx,'마도 저항 +300\n공격력 +6830\n추가타 +810\n치명타 +810')}
     <span class="lbl" style="margin-top:8px">인챈트</span><div class="g3"><input list="dl-ench" value="${esc(q.ench||'')}" data-gp="${d.id}|ench" placeholder="예: 라이온헌터"><input value="${esc(q.enchG||'')}" data-gp="${d.id}|enchG" placeholder="★10"></div>
     ${fxBox(d.id+'|enchFx',q.enchFx,'공격력 +2%\n치명타 +60\n연타 강화 +60\n치명타 +22')}
     <div class="head" style="margin-top:8px"><span class="lbl" style="margin:0">보석</span><label class="note" style="margin:0">칸 수 <select data-gemn="${d.id}" style="width:auto;min-height:30px;padding:2px 6px">${[0,1,2,3,4].map(n=>`<option ${n===q.gemN?'selected':''}>${n}</option>`).join('')}</select></label></div>
-    <div class="gems">${Array.from({length:q.gemN},(_,i)=>`<input list="dl-gem" value="${esc(q.gems[i]||'')}" data-gem="${d.id}|${i}" placeholder="보석 ${i+1}">`).join('')}</div></div>`}).join('')}</div>
+    <div class="gems" style="grid-template-columns:1fr">${Array.from({length:q.gemN},(_,i)=>`<div><input list="dl-gem" value="${esc(q.gems[i]||'')}" data-gem="${d.id}|${i}" placeholder="보석 ${i+1} 이름"><details><summary>보석 ${i+1} 효과 ${fxCount(q.gemFx[i])?fxCount(q.gemFx[i])+'개':'입력'}</summary><textarea rows="3" data-gemfx="${d.id}|${i}" placeholder="모든 능력치 +54\n최대 체력 +600\n#연타 스킬의 대미지를 2.20% 강화">${esc(q.gemFx[i]||'')}</textarea><button class="b sm" data-gemcopy="${d.id}|${i}" style="margin-top:4px">같은 이름 보석의 기본 효과 가져오기</button></details></div>`).join('')}</div></div>`}).join('')}</div>
   ${['무기','장신구','엠블럼','방어구'].map(pt=>{const m=miss(pt);return m.length?`<div class="miss-list"><span class="note" style="margin:0">${pt}: 많이 쓰는데 내가 안 쓰는 룬</span>${m.map(([n,v,gg])=>`<span class="tag">${esc(n)} ${v}%${gg!==pt?` · ${esc(gg)}`:''}</span>`).join('')}</div>`:''}).join('')}
   <p class="note">신화 룬은 얻기 어려워 채용률이 낮게 나옵니다. 신화는 보라색으로 따로 표시하고 '많이 쓰는데 안 쓰는 룬'에서는 뺐습니다.</p></section>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-top:18px">
-  <section class="card"><h2>보석 효과 <span class="tag">${gemsUsed.length}종</span></h2><p class="note" style="margin-top:0">같은 보석은 효과가 같으니 종류별로 한 번만 적으면, 낀 개수만큼 합계에 더해집니다.</p>
-   ${gemsUsed.length?gemsUsed.map(n=>`<details style="margin-bottom:6px"><summary><b>${esc(n)}</b> <span class="note" style="margin:0">효과 ${fxCount(S.gemDB[n])||'입력'}${fxCount(S.gemDB[n])?'개':''}</span></summary><textarea rows="3" data-gemdb="${esc(n)}" placeholder="모든 능력치 +54\n최대 체력 +600\n이동 스킬 대미지 +2.2%">${esc(S.gemDB[n]||'')}</textarea></details>`).join(''):'<p class="note">장비에 보석 이름을 적으면 여기에 나옵니다.</p>'}</section>
   <section class="card"><h2>개조 · 세공</h2>
    <label><span class="lbl">내 개조</span><input value="${esc(g.mod||'')}" data-gf="mod" placeholder="예: 456"></label>${P?`<p class="note" style="margin-top:4px">추천: <b>${esc(P['개조']||'—')}</b></p>`:''}
    <label><span class="lbl" style="margin-top:8px">내 세공</span><input value="${esc(g.craft||'')}" data-gf="craft" placeholder="예: 강타·보조·이동"></label>${P?`<p class="note" style="margin-top:4px">추천: <b>${esc(P['세공']||'—')}</b></p>`:''}
    <p class="note">추천은 에반갤 공지(11/19) 기준입니다.</p></section>
   <section class="card"><h2>아티팩트 <span class="tag">장착 ${g.arts.filter(a=>a.n).length}/5</span></h2><datalist id="dl-art">${koSort(sug['아티팩트']||[]).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
-   ${g.arts.map((a,i)=>`<div class="art"><b>${i+1}</b><input list="dl-art" value="${esc(a.n||'')}" data-art="${i}|n" placeholder="예: 순수"><select data-artc="${i}">${['','무색','적색','청색','녹색'].map(x=>`<option value="${x}" ${x===(a.col||'')?'selected':''}>${x||'색'}</option>`).join('')}</select></div>
-     <input value="${esc(a.m||'')}" data-art="${i}|m" placeholder="효과 (예: 추가 체력 +781, 공격력 +2%)" style="margin:-2px 0 10px 34px;width:calc(100% - 34px);min-height:36px;font-size:14px">`).join('')}
-   <p class="note">효과는 쉼표로 나눠 적으면 합계에 더해집니다. 색(팔라딘 색)은 조화 같은 조합 효과 확인용입니다.</p></section>
+   ${g.arts.map((a,i)=>{const inf=artInfo(a),has=!!(a.n||'').trim();return `<div class="art"><b>${i+1}</b><input list="dl-art" value="${esc(a.n||'')}" data-art="${i}|n" placeholder="예: 순수"><select data-artc="${i}" ${has?'':'disabled'}>${['','무색','적색','청색','녹색'].map(x=>`<option value="${x}" ${x===(inf.col||'')?'selected':''}>${x||'색'}</option>`).join('')}</select></div>
+     <input value="${esc(inf.m||'')}" data-artm="${i}" ${has?'':'disabled'} placeholder="${has?'효과 (예: 추가 체력 +781, 공격력 +2%)':'이름을 먼저 적어 주세요'}" style="margin:-2px 0 10px 34px;width:calc(100% - 34px);min-height:36px;font-size:14px">`}).join('')}
+   <p class="note">아티팩트는 이름이 같으면 효과도 같아서, 한 번 적은 효과·색은 모든 캐릭터의 같은 아티팩트에 자동으로 들어갑니다. 효과는 쉼표로 나눠 적으면 합계에 더해집니다.</p></section>
   <section class="card"><h2>펫 <span class="tag">장착 ${peq} · 보유 ${g.pets.length-peq}</span></h2>
    ${pets.map(x=>`<div class="petrow" data-petid="${x.id}"><input value="${esc(x.n||'')}" data-pet="n" placeholder="이름 (예: 갈색 고양이)"><input value="${esc(x.lv||'')}" data-pet="lv" placeholder="Lv"><input class="pm" value="${esc(x.m||'')}" data-pet="m" placeholder="동행 능력치 (예: 치명타 +1424, 연타 강화 +1424)"><label class="flags" style="margin:0;white-space:nowrap"><input type="checkbox" data-peteq ${x.eq?'checked':''}>장착</label><button class="b x" data-petdel="${x.id}" aria-label="삭제">✕</button></div>`).join('')}
    <div class="bar"><button class="b sm" data-act="addPet">+ 펫 추가</button></div><p class="note">장착한 펫의 동행 능력치만 합계에 더해집니다.</p></section>
@@ -4403,6 +4404,10 @@ const sp=v=>v.split('|');
 function addItem(cid){const el=document.getElementById('ci-'+cid);const v=el?.value.trim();if(!v)return;S.cols.find(x=>x.id===cid).items.push({id:uid(),name:v,done:false});save();render();setTimeout(()=>document.getElementById('ci-'+cid)?.focus(),20)}
 document.addEventListener('keydown',e=>{const el=e.target;if(e.key!=='Enter'||e.isComposing)return;if(el.dataset?.addiIn){e.preventDefault();addItem(el.dataset.addiIn)}else if(el.id==='s3new'){e.preventDefault();document.querySelector('[data-act=addS3todo]').click()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog]');if(!b||b.closest('dialog'))return;const ds=b.dataset;
+  if(ds.gemcopy){const [id,i]=sp(ds.gemcopy);const g=gearOf(cur().id),q=piece(g,id),n=(q.gems[+i]||'').trim();if(!n){ask('먼저 보석 이름을 적어 주세요.','확인',()=>{});return}
+    let src=null;for(const gg of Object.values(S.gear))for(const qq of Object.values(gg.pieces||{}))(qq.gems||[]).forEach((x,j)=>{if(!src&&(x||'').trim()===n&&qq.gemFx?.[j]&&!(qq===q&&j===+i))src=qq.gemFx[j]});
+    if(!src){ask('같은 이름으로 효과를 적어 둔 보석이 아직 없습니다.','확인',()=>{});return}
+    const base=src.split('\n').filter(l=>!/^#|스킬/.test(l.trim())).join('\n');q.gemFx[+i]=base;save();render();return}
   if(ds.invadd){const i=document.getElementById('invadd-'+ds.invadd);const n=rnorm(i?.value);if(n&&!inv().some(x=>x.part===ds.invadd&&rnorm(x.n)===n)){inv().push({id:uid(),n,part:ds.invadd});save();render()}return}
   if(ds.petdel){const g=gearOf(cur().id);g.pets=g.pets.filter(x=>x.id!==ds.petdel);save();render();return}
   if(ds.gidel){const g=gearOf(cur().id);g.gemInv=g.gemInv.filter(x=>x.id!==ds.gidel);save();render();return}
@@ -4497,7 +4502,9 @@ document.addEventListener('input',e=>{const el=e.target,ds=el.dataset,v=el.value
    if(/Fx$|^fx$/.test(f)){const t=$('#fxTot');if(t)t.innerHTML=renderFxTotals(gearOf(cur().id));const sm=el.closest('details')?.querySelector('summary');if(sm)sm.textContent='효과 '+(fxCount(v)?fxCount(v)+'개':'입력')}if(f==='rune'||f==='ench'){const gs=$('#gearSum');if(gs)gs.innerHTML=gearSummary(gearOf(cur().id))}}
   else if(ds.gem){const [id,i]=sp(ds.gem);piece(gearOf(cur().id),id).gems[+i]=v;const gs=$('#gearSum');if(gs)gs.innerHTML=gearSummary(gearOf(cur().id))}
   else if(ds.gf){gearOf(cur().id)[ds.gf]=v}
-  else if(ds.art){const [i,f]=sp(ds.art);gearOf(cur().id).arts[+i][f]=v;if(f==='m'){const t=$('#fxTot');if(t)t.innerHTML=renderFxTotals(gearOf(cur().id))}}
+  else if(ds.art){const [i,f]=sp(ds.art);gearOf(cur().id).arts[+i][f]=v}
+  else if(ds.artm!==undefined){const a=gearOf(cur().id).arts[+ds.artm];if((a.n||'').trim()){artInfo(a).m=v;const t=$('#fxTot');if(t)t.innerHTML=renderFxTotals(gearOf(cur().id))}}
+  else if(ds.gemfx){const [id,i]=sp(ds.gemfx);piece(gearOf(cur().id),id).gemFx[+i]=v;const t=$('#fxTot');if(t)t.innerHTML=renderFxTotals(gearOf(cur().id));const sm=el.closest('details')?.querySelector('summary');if(sm)sm.textContent=`보석 ${+i+1} 효과 `+(fxCount(v)?fxCount(v)+'개':'입력')}
   else if(ds.gemdb!==undefined){S.gemDB[ds.gemdb]=v;const t=$('#fxTot');if(t)t.innerHTML=renderFxTotals(gearOf(cur().id))}
   else if(ds.pet){const x=gearOf(cur().id).pets.find(y=>y.id===el.closest('[data-petid]').dataset.petid);if(x){x[ds.pet]=v;if(ds.pet==='m'){const t=$('#fxTot');if(t)t.innerHTML=renderFxTotals(gearOf(cur().id))}}}
   else if(ds.gi){const x=gearOf(cur().id).gemInv.find(y=>y.id===el.closest('[data-giid]').dataset.giid);if(x)x[ds.gi]=v}
@@ -4531,7 +4538,8 @@ document.addEventListener('change',e=>{const el=e.target,ds=el.dataset;
   if(el.matches('[data-mythic]')){S.mythicFirst=el.checked;save();render();return}
   if(ds.inv){const [pt,n]=sp(ds.inv);if(el.checked){if(!inv().some(x=>x.part===pt&&rnorm(x.n)===n))inv().push({id:uid(),n,part:pt})}else S.runeInv[cur().id]=inv().filter(x=>!(x.part===pt&&rnorm(x.n)===n));save();render();return}
   if(ds.gemn){piece(gearOf(cur().id),ds.gemn).gemN=+el.value;save();render();return}
-  if(ds.artc!==undefined){gearOf(cur().id).arts[+ds.artc].col=el.value;save();return}
+  if(ds.artc!==undefined){const a=gearOf(cur().id).arts[+ds.artc];if((a.n||'').trim()){artInfo(a).col=el.value;save()}return}
+  if(ds.art&&ds.art.endsWith('|n')){save();render();return}
   if(el.matches('[data-peteq]')){const x=gearOf(cur().id).pets.find(y=>y.id===el.closest('[data-petid]').dataset.petid);if(x){x.eq=el.checked;save();render()}return}
   if(ds.rn){const sl=S.runeSlots.find(s=>s.id===ds.rn),u=useOf(S.job[cur().id]||'',sl?.part,el.value),b=el.parentElement.querySelector('.use');if(b){b.className='use '+(u>=50?'hi':u==null?'lo':'');b.textContent=!el.value.trim()?'':u==null?'추천 목록 없음':`채용 ${u}%`}return}
   if(ds.slotn){const pt=ds.slotn,n=Math.max(0,Math.min(10,parseInt(el.value)||0));const cur_=S.runeSlots.filter(s=>s.part===pt);let rest=S.runeSlots.filter(s=>s.part!==pt);const keep=cur_.slice(0,n);while(keep.length<n)keep.push({id:uid(),part:pt});keep.forEach((s,i)=>s.label=n>1?`${pt} ${i+1}`:pt);
