@@ -4991,14 +4991,31 @@ function renderGemCheck(g,job){const T={},cnt={};for(const d of PIECES){const q=
   const R=gemRank(job),rankOf=t=>R?R.r.findIndex(a=>a.includes(t))+1:0;
   const rows=Object.keys(T).sort((a,b)=>(rankOf(a)||99)-(rankOf(b)||99)||T[b]-T[a]);
   const outN=R?rows.filter(t=>!rankOf(t)).reduce((a,t)=>a+cnt[t],0):0;
-  return `<section class="card" style="margin-top:18px"><h2>보석 세공 점검</h2><p class="sub">장착한 보석의 #태그 옵션을 모아 보고, 직업별 세공 순위와 비교합니다.</p>
+  return `<section class="card" style="margin-top:18px"><h2>보석 세공 점검</h2><p class="sub">보석의 # 옵션(세공으로 바꿀 수 있는 줄)을 모아 보고, 보석마다 무엇을 바꾸면 되는지 알려 줍니다.</p>
   ${(()=>{const P=PRESETS[job]||{};const L=[P['세공_컨닝']&&`컨닝페이퍼(10월): 세공 ${P['세공_컨닝']} · 개조 ${P['개조_컨닝']||'-'}`,P['세공']&&`에반갤 정리: 세공 ${P['세공']} · 개조 ${P['개조']||'-'}`].filter(Boolean);return L.length?`<p class="note" style="margin-top:0">${L.map(esc).join('<br>')}</p>`:''})()}
   ${R?`<div class="bar" style="margin-top:0">${R.r.map((a,i)=>`<span class="tag">${i+1}순위: ${esc(a.join(', '))}</span>`).join('')}</div>${R.src&&!R.own?`<p class="note" style="margin-top:0">순위 기준: ${R.src}</p>`:''}`:`<p class="note">${job?esc(job)+'의':'이 직업의'} 세공 순위 자료가 없습니다. 아래 '내 세공 순위'에 직접 적으면 비교할 수 있습니다.</p>`}
   ${rows.length?`<div class="over"><table><thead><tr><th>옵션</th><th class="n">줄 수</th><th class="n">합계</th>${R?'<th>순위</th>':''}</tr></thead><tbody>${rows.map(t=>`<tr><td><b>${esc(t)}</b></td><td class="n">${cnt[t]}</td><td class="n">${fmt(T[t])}%</td>${R?`<td>${rankOf(t)?`${rankOf(t)}순위`:'<span class="lack">순위 밖</span>'}</td>`:''}</tr>`).join('')}</tbody></table></div>
    ${R?`<p class="note">${outN?`<b style="color:var(--coral)">순위 밖 옵션 ${outN}줄</b>은 다시 세공할 후보입니다.`:'모든 옵션이 순위 안에 있습니다.'}</p>`:''}`:'<p class="note">세팅에 입력한 보석 효과 중 #태그 옵션이 없습니다.</p>'}
+  ${renderGemPlan(g,job)}
   <details style="margin-top:8px"><summary><b>내 세공 순위</b> <span class="note" style="margin:0">${R?.own?'직접 입력함':'비우면 기본 자료 사용'}</span></summary>
    <textarea rows="4" data-gemrank="${esc(job)}" placeholder="한 줄에 한 순위, 쉼표로 구분&#10;예: #연타 대미지, #이동 대미지&#10;#보조 대미지&#10;#연타 쿨감" style="margin-top:6px">${esc((S.gemRank||{})[job]||'')}</textarea></details>
   <p class="note">유료 보석(시트 평가): 헬리오도르(피해 증가 5.4%)와 그린 헬리오도르(모든 #태그 대미지 2.2%)는 '있으면 무조건'. 기본 순위는 <a href="https://erinndata.pages.dev/cheatsheet/" target="_blank" rel="noopener">황산갈매기 컨닝페이퍼</a>(10월)의 직업별 세공 우선순위로 만들었고, 격투가만 <a href="${RUNE_DB_SRC}" target="_blank" rel="noopener">종합 시트 V2.99</a>의 더 자세한 순위를 씁니다.</p></section>`}
+
+// ---- 보석 세공 계획 ----
+const GEM_TAGS=['강타','연타','이동','보조','방해','생존','소환','원소'];
+const GEM_OPTS=GEM_TAGS.flatMap(t=>['#'+t+' 대미지','#'+t+' 쿨감']);
+function gemTagsOf(t){const out=[];for(const f of parseFx(t||'')){if(!f.pct)continue;const g=GEMTAG(f.k);if(g)out.push(g)}return out}
+function gemGoal(job){const own=(S.gemGoal||{})[job];if(Array.isArray(own)&&own.filter(Boolean).length)return {own:true,g:own.filter(Boolean)};const R=gemRank(job);return {own:false,g:R?R.r.flat().slice(0,3):[]}}
+function gemPlan(tags,goal){const rest=[...tags],keep=[];for(const t of goal){const i=rest.indexOf(t);if(i>=0){keep.push(t);rest.splice(i,1)}}const need=goal.filter(t=>!keep.includes(t)||keep.filter(x=>x===t).length<goal.filter(x=>x===t).length);
+  const add=[];const kc={};keep.forEach(t=>kc[t]=(kc[t]||0)+1);for(const t of goal){if(kc[t]){kc[t]--;continue}add.push(t)}
+  const swaps=[];const rm=[...rest];for(const a of add){swaps.push([rm.shift()||'(빈 줄)',a])}return {keep,swaps,extra:rm,ok:!swaps.length&&tags.length<=3}}
+function pieceGemNeed(q,job){const G=gemGoal(job).g;if(!G.length)return 0;let n=0;for(let i=0;i<q.gemN;i++){if(!gemTagsOf(q.gemFx[i]).length)continue;if(!gemPlan(gemTagsOf(q.gemFx[i]),G).ok)n++}return n}
+function renderGemPlan(g,job){const G=gemGoal(job);const sel=i=>`<select data-gemgoal="${esc(job)}|${i}" style="width:auto"><option value="">—</option>${GEM_OPTS.map(o=>`<option ${G.g[i]===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  const rows=[];let tot=0,okN=0;for(const d of PIECES){const q=piece(g,d.id);for(let i=0;i<q.gemN;i++){if(!(q.gems[i]||'').trim()&&!q.gemFx[i])continue;tot++;const T=gemTagsOf(q.gemFx[i]);const P=G.g.length?gemPlan(T,G.g):null;if(P?.ok)okN++;rows.push({d,i,q,T,P})}}
+  return `<h3 style="margin:14px 0 4px">세공 목표</h3><div class="bar" style="margin-top:0;align-items:center">${[0,1,2].map(sel).join('')}${G.own?'<button class="b sm" data-gemgoalreset="'+esc(job)+'">기본값으로</button>':'<span class="note" style="margin:0">기본값: 세공 순위 1~3번째</span>'}</div>
+  ${!G.g.length?'<p class="note">세공 목표를 고르면 보석마다 바꿀 줄을 알려 줍니다.</p>':rows.length?`<p class="note" style="margin-top:4px"><b style="color:${okN===tot?'var(--teal)':'var(--coral)'}">목표대로 된 보석 ${okN}/${tot}개</b> · 바꿀 줄만 아래에 표시합니다.</p>
+  <div class="over"><table><thead><tr><th>부위</th><th>현재 # 옵션</th><th>세공으로 바꿀 것</th></tr></thead><tbody>${rows.map(({d,i,q,T,P})=>`<tr${P.ok?' style="opacity:.55"':''}><td><b>${esc(d.name)}</b>${q.gemN>1?` ${i+1}`:''}<div class="note" style="margin:0">${esc(q.gems[i]||'')}</div></td><td style="white-space:normal">${T.length?T.map(t=>`<span class="${G.g.includes(t)?'okc':'lack'}">${esc(t.slice(1))}</span>`).join(', '):'<span class="note" style="margin:0">입력 없음</span>'}${T.length>3?' <span class="tag">4줄 이상 입력됨, 확인 필요</span>':''}</td>
+   <td style="white-space:normal">${!T.length?'<span class="note" style="margin:0">세팅에서 # 옵션을 입력해 주세요</span>':P.ok?'<span class="okc">완료</span>':P.swaps.map(([a,b])=>`${esc(a.replace(/^#/,''))} → <b>${esc(b.slice(1))}</b>`).join('<br>')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">입력한 보석이 없습니다.</p>'}`}
 // ---- 3단계: 부족한 스탯 채우기 ----
 const FIX_KEEP=['공격력','방어력','추가 체력','힘','솜씨','지력','의지','행운'];
 function lowSet(cid,rec){const v=(S.lowStat??={})[cid];if(Array.isArray(v))return new Set(v);
@@ -5304,17 +5321,17 @@ function pcView(d,q,job){const [uc,ut]=useBadge(job,d.part,q.rune,q.rar);const g
    ${(()=>{const ri=runeInfo(q.rune);return ri?`<details class="note" style="margin:0 0 4px"><summary>룬 효과${ri.tag?' · '+esc(ri.tag):''}${ri.uniq?' · '+esc(ri.uniq):''}</summary><div style="white-space:pre-line;margin-top:4px">${esc(ri.fx)}${ri.n2?'\n('+esc(ri.n2)+')':''}</div></details>`:''})()}
    ${ln('축복',q.bless||q.blessFx?`<b>${esc(q.bless||'')}</b> <span class="note" style="margin:0">${esc(parseFx(q.blessFx).map(f=>f.k+' +'+fmt(f.v)+(f.pct?'%':'')).join(', '))}</span>`:'<span class="note" style="margin:0">—</span>')}
    ${ln('인챈트',q.ench?`<b>${esc(q.ench)}</b>${q.enchG?' '+esc(q.enchG):''}`:'<span class="note" style="margin:0">—</span>')}
-   ${ln('보석',Object.keys(gc).length?Object.entries(gc).map(([n,c])=>`${esc(n)} ×${c}`).join(', '):'<span class="note" style="margin:0">—</span>',emp?` <span class="tag" style="background:color-mix(in srgb,var(--coral) 15%,transparent)">빈 칸 ${emp}</span>`:'')}
-   ${pieceTop(q)?`<p class="note" style="margin:6px 0 0;white-space:pre-line">${esc(pieceTop(q))}</p>`:''}</div>`}
+   ${ln('보석',Object.keys(gc).length?Object.entries(gc).map(([n,c])=>`${esc(n)} ×${c}`).join(', '):'<span class="note" style="margin:0">—</span>',(emp?` <span class="tag" style="background:color-mix(in srgb,var(--coral) 15%,transparent)">빈 칸 ${emp}</span>`:'')+(pieceGemNeed(q,job)?` <span class="tag" style="background:color-mix(in srgb,var(--coral) 15%,transparent)">세공 ${pieceGemNeed(q,job)}개</span>`:''))}
+</div>`}
 function pcEdit(d,q){const ta=(f,ph)=>`<textarea id="ta-${d.id}-${f}" rows="4" data-gp="${d.id}|${f}" placeholder="${esc(ph)}">${esc(q[f]||'')}</textarea>${chipsFor('ta-'+d.id+'-'+f,f)}`;
   return `<div class="pc" data-pc="${d.id}" style="border-color:var(--teal)"><h3>${esc(d.name)} <span style="margin-left:auto">${edBtns('pc:'+d.id)}</span></h3>
     <div class="g4" style="grid-template-columns:minmax(0,1fr) 84px"><input value="${esc(q.name||'')}" data-gp="${d.id}|name" placeholder="장비 이름 (예: 전투 부채)"><select data-gp="${d.id}|rar" aria-label="장비 등급">${['','신화','전설','에픽','레어','고급','일반'].map(x=>`<option value="${x}" ${x===(q.rar||'')?'selected':''}>${x||'장비 등급'}</option>`).join('')}</select></div>
     <div class="g2" style="margin-top:6px"><input value="${esc(q.g||'')}" data-gp="${d.id}|g" placeholder="★10"><input value="${esc(q.up||'')}" data-gp="${d.id}|up" placeholder="+14"></div>
     <span class="lbl" style="margin-top:8px">장비 효과 (한 줄에 하나)</span>${ta('fx','기본 공격력 3983\n마도 저항 +840')}
-    <span class="lbl" style="margin-top:8px">축복 (장비당 1개)</span><input value="${esc(q.bless||'')}" data-gp="${d.id}|bless" placeholder="축복 이름 (선택)" style="margin-bottom:4px">${ta('blessFx','공격력 +800\n모든 능력치 +50')}
     <span class="lbl" style="margin-top:8px">${esc(d.part)} 룬 <span class="note" style="margin:0">(등급·강화는 장비와 같음)</span></span><input list="dlr-${d.part}" value="${esc(q.rune||'')}" data-gp="${d.id}|rune" placeholder="룬 이름">
     <span class="use" data-use="${d.id}" style="margin-top:4px"></span>
     <span class="lbl" style="margin-top:6px">룬 효과</span>${ta('runeFx','마도 저항 +300\n공격력 +6830')}
+    <span class="lbl" style="margin-top:8px">축복 (장비당 1개)</span><input value="${esc(q.bless||'')}" data-gp="${d.id}|bless" placeholder="축복 이름 (선택)" style="margin-bottom:4px">${ta('blessFx','공격력 +800\n모든 능력치 +50')}
     <span class="lbl" style="margin-top:8px">인챈트</span><div class="g3"><input list="dl-ench" value="${esc(q.ench||'')}" data-gp="${d.id}|ench" placeholder="예: 라이온헌터"><input value="${esc(q.enchG||'')}" data-gp="${d.id}|enchG" placeholder="★10"></div>
     <span class="lbl" style="margin-top:6px">인챈트 효과</span>${ta('enchFx','공격력 +2%\n치명타 +60')}
     <div class="head" style="margin-top:8px"><span class="lbl" style="margin:0">보석</span><label class="note" style="margin:0">칸 수 <select data-gemn="${d.id}" style="width:auto;min-height:30px;padding:2px 6px">${[0,1,2,3,4].map(n=>`<option ${n===q.gemN?'selected':''}>${n}</option>`).join('')}</select></label></div>
@@ -5446,6 +5463,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog
   if(ds.mbp){const [id,n]=sp(ds.mbp);const t=S.mb.find(x=>x.id===id),c=cur();mbSet(t,c,mbCnt(t,c)>=+n?+n-1:+n);save();render();return}
   if(ds.mbfav){const t=S.mb.find(x=>x.id===ds.mbfav);t.fav=!t.fav;window.__mbOpen=true;save();render();return}
   if(ds.mbdel){const t=S.mb.find(x=>x.id===ds.mbdel);ask(`'${t.name}' 임무를 목록에서 지울까요?`,'삭제',()=>{S.mb=S.mb.filter(x=>x.id!==t.id);window.__mbOpen=true;save();render()});return}
+  if(ds.gemgoalreset!==undefined){delete (S.gemGoal??={})[ds.gemgoalreset];save();render();return}
   if(ds.showall!==undefined){S.showAllStats=!S.showAllStats;save();render();return}
   if(ds.recone){const r=curRec()?.vals[S.stats.find(x=>x.id===ds.recone)?.name];if(r){targets()[ds.recone]=r.v;save();render()}return}
   if(ds.fs){applyFS(FS+ +ds.fs);return}
@@ -5568,6 +5586,7 @@ document.addEventListener('change',e=>{const el=e.target,ds=el.dataset;
   if(el.matches('[data-cfgopen]')){cfgEdit(c=>{c['시즌3']['오픈일']=el.value});return}
   if(ds.cfgk){cfgEdit(c=>{c[ds.cfgk]=el.value});return}
   if(ds.gemrank!==undefined){render();return}
+  if(ds.gemgoal){const [job,i]=sp(ds.gemgoal);const G=gemGoal(job).g.slice();while(G.length<3)G.push('');G[+i]=el.value;(S.gemGoal??={})[job]=G;save();render();return}
   if(ds.mat!==undefined){(S.mat??={})[ds.mat]=el.value===''?'':num(el.value);save();const mb=$('#matBox');if(mb)mb.innerHTML=btMatBox();return}
   if(el.matches('[data-mbtown]')){S.mbTown=el.value;save();const b=$('#mbList');if(b)b.innerHTML=mbListRows();return}
   if(el.matches('[data-btscope]')){S.btScope=el.value;save();render();return}
