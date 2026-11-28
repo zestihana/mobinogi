@@ -41,6 +41,7 @@ main{max-width:1180px;margin:auto;padding:22px max(4vw,16px) 60px}
 .sub{color:var(--mute);font-size:14px;margin:0 0 12px}
 .task{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
 .task .nm{flex:1;cursor:pointer;min-width:5.5em}.task.done .nm{color:var(--mute);text-decoration:line-through}
+.hwc{min-width:44px;min-height:32px;padding:2px 8px}.hwc.ok{background:var(--teal);color:#fff;border-color:var(--teal)}.hwc.part{color:var(--coral);border-color:var(--coral)}.hwc.no{color:var(--mute)}
 .pips{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
 .pip{width:30px;height:30px;border-radius:9px;border:2px solid var(--line);background:transparent;cursor:pointer;padding:0;color:#fff;font-size:15px}
 .pip.on{background:var(--teal);border-color:var(--teal)}
@@ -130,6 +131,7 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
   <nav class="tabs" id="tabs">
     <button class="tab" data-t="me">내 정보</button>
     <button class="tab" data-t="hw">숙제</button>
+    <button class="tab" data-t="bt">물물교환</button>
     <button class="tab" data-t="gear">세팅</button>
     <button class="tab" data-t="stat">목표 스탯</button>
     <button class="tab" data-t="s3">시즌3 준비</button>
@@ -3890,7 +3892,7 @@ let PRESETS,PRESET_SRC,S3_OPEN,S3_DATES,S3_INFO,S3_TODO,RAIDS,LINKS,STAT_PRESETS
 const vis=a=>(a||[]).filter(x=>x.show!==false);
 function applyCfg(){PRESETS=CFG['룬프리셋']||{};PRESET_SRC=CFG['룬프리셋출처']||'';const s=CFG['시즌3']||{};S3_OPEN=s['오픈일']||'2026-12-17';S3_DATES=vis(s['일정']);S3_INFO=vis(s['미확정정보']);S3_TODO=s['할일']||[];RAIDS=vis(CFG['레이드']);LINKS=vis(CFG['바로가기']);STAT_PRESETS=CFG['권장스탯']||{}}
 applyCfg();
-const TABN={me:'내 정보',hw:'숙제',gear:'세팅',stat:'목표 스탯',s3:'시즌3 준비',raid:'레이드',col:'수집',link:'바로가기',data:'설정'};
+const TABN={me:'내 정보',hw:'숙제',bt:'물물교환',gear:'세팅',stat:'목표 스탯',s3:'시즌3 준비',raid:'레이드',col:'수집',link:'바로가기',data:'설정'};
 const tabOn=t=>t==='admin'?ADMIN:(CFG['탭']?.[TABN[t]]!==false);
 const showOn=k=>CFG['보이기']?.[k]!==false;
 const PART_OF=g=>['장신구','무기','엠블럼'].includes(g)?g:'방어구';
@@ -3923,7 +3925,16 @@ function seedRunes(){ // 예시 룬: 실제 게임 데이터가 아닌 사용법
   delete S._seedRunes;
 }
 function load(){try{const j=localStorage.getItem(KEY);if(j){S=JSON.parse(j);return}}catch(e){}S=defaults();seedRunes()}
-function migrate(){S.tasks.shop??=[T('모험가 길드 보급상점 (1차 판매분 먼저)'),T('마물 퇴치 증표 교환'),T('에린 여정 상점 (12/16 종료 전)')];
+function migrate(){if(!S.hw){const old=S.tasks||{};S.hw=[];const acct=/캐시샵|데카|보석 보물 상자/;
+   (old.daily||[]).forEach(t=>S.hw.push({id:t.id,name:t.name,cyc:'daily',scope:acct.test(t.name)?'acct':'char',max:t.max||1}));
+   (old.weekly||[]).forEach(t=>S.hw.push({id:t.id,name:t.name,cyc:'weekly',scope:'char',max:t.max||1}));
+   (old.shop||[]).forEach(t=>{const m=t.name.match(/\((\d+)\/(\d+) 종료 전\)/);S.hw.push({id:t.id,name:t.name.replace(/\s*\(\d+\/\d+ 종료 전\)/,''),cyc:'weekly',scope:'char',max:t.max||1,end:m?`2026-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`:''})});
+   if(!S.hw.some(t=>/물물교환/.test(t.name)))S.hw.splice(Math.min(5,S.hw.length),0,{id:uid(),name:'물물교환 (NPC)',cyc:'daily',scope:'acct',max:1});
+   S.hwChk={};for(const cid of Object.keys(S.checks||{})){const ch=S.chars.find(x=>x.id===cid);if(!ch)continue;for(const [kind,o] of Object.entries(S.checks[cid]||{})){if(!o?.done)continue;
+     for(const [tid,n] of Object.entries(o.done)){const t=S.hw.find(x=>x.id===tid);if(!t||!n)continue;const key=t.scope==='acct'?'acct':ch.id;const m=(S.hwChk[key]??={});const cyc=t.cyc;if(!m[cyc]||m[cyc].p!==o.period)m[cyc]={p:o.period,done:{}};m[cyc].done[tid]=Math.max(m[cyc].done[tid]||0,n)}}}
+   S.hwSkip??={}}
+  S.hwSkip??={};S.hwChk??={};S.bt??=btSeed();S.mat??={};S.goals??=[];
+S.tasks.shop??=[T('모험가 길드 보급상점 (1차 판매분 먼저)'),T('마물 퇴치 증표 교환'),T('에린 여정 상점 (12/16 종료 전)')];
   S.s3??={todo:S3_TODO.map(t=>({id:uid(),name:t})),done:{},res:{}};
   S.raids??={memo:{},log:{}};
   S.cols??=[{id:uid(),name:'역대 모험가 패스 의상',items:[]},{id:uid(),name:'메모리얼 사가 패밀리어',items:[]}];
@@ -3966,14 +3977,10 @@ async function push(){try{await docRef.set({json:JSON.stringify(S),updatedAt:S.u
 
 // ---- 초기화 주기 (KST 06:00, 주간은 월요일 06:00) ----
 function periods(){const k=new Date(Date.now()+9*36e5-6*36e5);const d=k.toISOString().slice(0,10);
-  const w=new Date(k);w.setUTCDate(w.getUTCDate()-((w.getUTCDay()+6)%7));return {daily:d,weekly:w.toISOString().slice(0,10)}}
+  const w=new Date(k);w.setUTCDate(w.getUTCDate()-((w.getUTCDay()+6)%7));return {daily:d,weekly:w.toISOString().slice(0,10),monthly:d.slice(0,7)}}
 function nextReset(kind){const now=Date.now();const k=new Date(now+3*36e5);k.setUTCHours(0,0,0,0);let t=k.getTime()-3*36e5;
   if(t<=now)t+=864e5; if(kind!=='daily'){while(new Date(t+9*36e5).getUTCDay()!==1)t+=864e5}
   const h=Math.floor((t-now)/36e5),m=Math.floor((t-now)%36e5/6e4);return h>=24?`${Math.floor(h/24)}일 ${h%24}시간 뒤 초기화`:`${h}시간 ${m}분 뒤 초기화`}
-function chk(cid,kind){const p=periods()[kind==='shop'?'weekly':kind];S.checks[cid]??={};let c=S.checks[cid][kind];
-  if(!c||c.period!==p){c=S.checks[cid][kind]={period:p,done:{}}}return c.done}
-function rate(cid,kind){const d=chk(cid,kind),l=S.tasks[kind];const tot=l.reduce((a,t)=>a+t.max,0);const got=l.reduce((a,t)=>a+Math.min(d[t.id]||0,t.max),0);return tot?got/tot:0}
-
 const cur=()=>S.chars.find(c=>c.id===S.cur)||S.chars[0];
 let editHW=false;
 
@@ -3987,22 +3994,180 @@ function renderTop(){
   const nt=(CFG['공지']||'').trim();$('#notice').hidden=!nt;$('#notice').textContent=nt;
 }
 
-// ---- 숙제 ----
-function hwList(kind,title){const c=cur(),d=chk(c.id,kind),l=S.tasks[kind],r=rate(c.id,kind);
-  return `<section class="card"><div class="head"><div><h2>${title}</h2><p class="sub">${nextReset(kind)}</p></div><span class="bar" style="margin:0;gap:8px;align-items:center"><button class="b sm ${editHW?'pri':''}" data-act="editHW">${editHW?'편집 완료':'목록 편집'}</button><span class="big">${Math.round(r*100)}%</span></span></div>
+// ---- 숙제 (4단계: 주기·범위별) ----
+const CYC={daily:'일간',weekly:'주간',monthly:'월간',once:'한 번'};
+const SCOPE={char:'캐릭터별',server:'서버 공통',acct:'계정 공통'};
+const SEC={daily:'일간 숙제',weekly:'주간 숙제',monthly:'월간 숙제',event:'이벤트·기간 한정'};
+const kstDay=()=>new Date(Date.now()+3*36e5).toISOString().slice(0,10);
+function nextMonthly(){const now=Date.now();const k=new Date(now+3*36e5);let t=Date.UTC(k.getUTCFullYear(),k.getUTCMonth()+1,1)-3*36e5;const h=Math.floor((t-now)/36e5);return `${Math.floor(h/24)}일 ${h%24}시간 뒤 초기화`}
+const hwKey=(t,c)=>t.scope==='server'?'srv:'+(c.server||''):t.scope==='acct'?'acct':c.id;
+function hwDone(key,cyc){const p=cyc==='once'?'once':periods()[cyc];S.hwChk??={};const m=(S.hwChk[key]??={});let c=m[cyc];if(!c||c.p!==p)c=m[cyc]={p,done:{}};return c.done}
+const hwActive=t=>{const d=kstDay();return (!t.end||d<=t.end)&&(!t.start||d>=t.start)};
+const hwSec=t=>t.end||t.start?'event':t.cyc;
+const hwSkip=(c,t)=>!!S.hwSkip?.[c.id]?.[t.id];
+const hwCnt=(t,c)=>Math.min(hwDone(hwKey(t,c),t.cyc)[t.id]||0,t.max);
+const hwFor=(c,sec)=>S.hw.filter(t=>hwActive(t)&&!hwSkip(c,t)&&(!sec||hwSec(t)===sec));
+function rate(c,sec){const l=hwFor(c,sec);const tot=l.reduce((a,t)=>a+t.max,0);return tot?l.reduce((a,t)=>a+hwCnt(t,c),0)/tot:1}
+function hwSet(t,c,n){const d=hwDone(hwKey(t,c),t.cyc);d[t.id]=Math.max(0,Math.min(t.max,n))}
+const dLeft=e=>{const n=Math.round((Date.parse(e)-Date.parse(kstDay()))/864e5);return n>0?`D-${n}`:n===0?'오늘 끝':''};
+function hwCard(sec){const c=cur(),l=hwFor(c,sec);if(!l.length)return '';const r=rate(c,sec);
+  const sub=sec==='event'?'끝나는 날이 지나면 목록에서 자동으로 사라집니다':sec==='monthly'?nextMonthly()+' (매월 1일 06시로 가정)':nextReset(sec);
+  return `<section class="card"><div class="head"><div><h2>${SEC[sec]}</h2><p class="sub">${sub}</p></div><span class="big">${Math.round(r*100)}%</span></div>
   <div class="prog"><i style="width:${r*100}%"></i></div>
-  ${l.length?'':'<p class="empty">숙제가 없습니다. 편집에서 추가해 주세요.</p>'}
-  ${l.map(t=>{const n=Math.min(d[t.id]||0,t.max);
-    if(editHW)return `<div class="erow"><input value="${esc(t.name)}" data-tn="${kind}|${t.id}" aria-label="숙제 이름"><input type="number" min="1" max="20" value="${t.max}" data-tm="${kind}|${t.id}" aria-label="횟수"><button class="b x" data-del-task="${kind}|${t.id}" aria-label="삭제">✕</button></div>`;
-    return `<div class="task ${n>=t.max?'done':''}"><span class="nm" data-tog="${kind}|${t.id}">${esc(t.name)}</span><div class="pips">${
-      Array.from({length:t.max},(_,i)=>`<button class="pip ${i<n?'on':''}" data-pip="${kind}|${t.id}|${i+1}" aria-label="${i+1}회">${i<n?'✓':''}</button>`).join('')}</div></div>`}).join('')}
-  ${editHW?`<div class="bar"><button class="b sm" data-add-task="${kind}">+ 숙제 추가</button></div>`:''}
-  </section>`}
-function renderHW(){const ov=S.chars.map(c=>`<tr><td>${esc(c.name)}</td>${['daily','weekly','shop'].map(k=>{const r=rate(c.id,k);return `<td class="n"><div class="sbar" style="display:inline-block;width:70px;vertical-align:middle"><i class="${r>=1?'full':''}" style="width:${r*100}%;background:var(--teal)"></i></div> ${Math.round(r*100)}%</td>`}).join('')}</tr>`).join('');
-  return `<div class="grid">${hwList('daily','일간 숙제')}${hwList('weekly','주간 숙제')}${hwList('shop','상점 구매 (주간)')}</div>
-  <div class="bar"><button class="b ${editHW?'pri':''}" data-act="editHW">${editHW?'편집 완료':'숙제 목록 편집'}</button><button class="b" data-act="resetHW">${esc(cur().name)} 오늘 체크 초기화</button></div>
-  <p class="note">숙제 목록은 모든 캐릭터가 같이 씁니다. 기본 목록은 2025년 5월 커뮤니티 정리 글 기준이라 현재 게임과 다를 수 있으니, 편집에서 맞춰 주세요. 이름을 누르면 한 번에 완료·해제됩니다.</p>
-  <section class="card" style="margin-top:18px"><h2>전체 캐릭터 현황</h2><div class="over"><table><thead><tr><th>캐릭터</th><th class="n">일간</th><th class="n">주간</th><th class="n">상점</th></tr></thead><tbody>${ov}</tbody></table></div></section>`}
+  ${l.map(t=>{const n=hwCnt(t,c);const tags=[t.scope!=='char'?`<span class="tag">${SCOPE[t.scope]}</span>`:'',sec==='event'?`<span class="tag">${CYC[t.cyc]}${t.end?` · ~${t.end.slice(5).replace('-','/')} ${dLeft(t.end)}`:''}</span>`:''].join('');
+    return `<div class="task ${n>=t.max?'done':''}"><span class="nm" data-ht="${t.id}">${esc(t.name)} ${tags}</span><div class="pips">${Array.from({length:t.max},(_,i)=>`<button class="pip ${i<n?'on':''}" data-hp="${t.id}|${i+1}" aria-label="${i+1}회">${i<n?'✓':''}</button>`).join('')}</div></div>`}).join('')}</section>`}
+function hwMatrix(){const secs=['daily','weekly','monthly','event'].filter(s=>S.hw.some(t=>hwActive(t)&&hwSec(t)===s));const cs=S.chars;
+  return secs.map(sec=>{const l=S.hw.filter(t=>hwActive(t)&&hwSec(t)===sec);
+   return `<h3 style="margin:14px 0 6px">${SEC[sec]}</h3><div class="over"><table class="hwm"><thead><tr><th>숙제</th>${cs.map(c=>`<th class="n">${esc(c.name)}</th>`).join('')}</tr></thead><tbody>
+   ${l.map(t=>`<tr><td>${esc(t.name)}${t.scope!=='char'?` <span class="tag">${SCOPE[t.scope]}</span>`:''}</td>${cs.map(c=>{if(hwSkip(c,t))return '<td class="n note" style="margin:0">—</td>';const n=hwCnt(t,c);
+     return `<td class="n"><button class="b sm hwc ${n>=t.max?'ok':n?'part':'no'}" data-hc="${t.id}|${c.id}" title="${esc(c.name)} · ${esc(t.name)}">${n>=t.max?'✓':t.max>1?`${n}/${t.max}`:'·'}</button></td>`}).join('')}</tr>`).join('')}
+   <tr><td><b>남은 숙제</b></td>${cs.map(c=>{const k=hwFor(c,sec).filter(t=>hwCnt(t,c)<t.max).length;return `<td class="n"><b style="color:${k?'var(--coral)':'var(--teal)'}">${k?k+'개':'완료'}</b></td>`}).join('')}</tr></tbody></table></div>`}).join('')}
+function hwEditor(){const c=cur();const sel=(id,f,O,v)=>`<select data-hws="${id}|${f}" style="min-width:104px">${Object.entries(O).map(([k,n])=>`<option value="${k}" ${v===k?'selected':''}>${n}</option>`).join('')}</select>`;
+  return `<section class="card" style="margin-top:18px"><div class="head"><h2>숙제 목록 편집</h2><button class="b pri" data-act="editHW">편집 완료</button></div>
+  <p class="note" style="margin-top:0">주기: 일간(매일 06시)·주간(월요일 06시)·월간(매월 1일 06시로 가정)·한 번. 범위: 캐릭터별은 캐릭터마다, 서버 공통은 같은 서버 캐릭터끼리 한 번, 계정 공통은 계정 전체에서 한 번 체크합니다. 시작·종료일을 넣으면 '이벤트·기간 한정'으로 옮겨지고, 종료일이 지나면 사라집니다. '안 함'은 지금 고른 캐릭터(${esc(c.name)})에만 적용됩니다.</p>
+  <div class="over"><table><thead><tr><th>숙제</th><th>주기</th><th>범위</th><th class="n">횟수</th><th>시작</th><th>종료</th><th>안 함</th><th></th></tr></thead><tbody>
+  ${S.hw.map(t=>`<tr class="${hwActive(t)?'':'miss'}"><td><input value="${esc(t.name)}" data-hwf="${t.id}|name" style="min-width:180px" aria-label="숙제 이름"></td><td>${sel(t.id,'cyc',CYC,t.cyc)}</td><td>${sel(t.id,'scope',SCOPE,t.scope)}</td>
+   <td class="n"><input type="number" min="1" max="30" value="${t.max}" data-hwf="${t.id}|max" style="width:64px" aria-label="횟수"></td>
+   <td><input type="date" value="${esc(t.start||'')}" data-hwd="${t.id}|start" aria-label="시작일"></td><td><input type="date" value="${esc(t.end||'')}" data-hwd="${t.id}|end" aria-label="종료일"></td>
+   <td style="text-align:center"><input type="checkbox" data-hwskip="${t.id}" ${hwSkip(c,t)?'checked':''} aria-label="${esc(c.name)} 안 함" style="width:20px;height:20px"></td>
+   <td style="white-space:nowrap"><button class="b x" data-hwmv="${t.id}|-1" aria-label="위로">▲</button><button class="b x" data-hwmv="${t.id}|1" aria-label="아래로">▼</button><button class="b x" data-hwdel="${t.id}" aria-label="삭제">✕</button></td></tr>`).join('')}</tbody></table></div>
+  <div class="bar"><button class="b sm" data-hwadd="daily">+ 일간</button><button class="b sm" data-hwadd="weekly">+ 주간</button><button class="b sm" data-hwadd="monthly">+ 월간</button><button class="b sm" data-hwadd="event">+ 이벤트 (2주)</button></div>
+  <p class="note">흐리게 보이는 줄은 기간이 지났거나 아직 시작 전인 숙제입니다.</p></section>`}
+function renderHW(){const c=cur();const cards=['daily','weekly','monthly','event'].map(hwCard).join('');
+  return `<div class="bar" style="margin-top:0"><button class="b ${editHW?'pri':''}" data-act="editHW">${editHW?'편집 완료':'숙제 목록 편집'}</button><button class="b" data-act="resetHW">${esc(c.name)} 이번 체크 초기화</button></div>
+  ${editHW?hwEditor():''}
+  <div class="grid">${cards||'<p class="empty">이 캐릭터가 할 숙제가 없습니다. 목록 편집에서 추가해 주세요.</p>'}</div>
+  <p class="note">이름을 누르면 한 번에 완료·해제됩니다. 서버·계정 공통 숙제는 한 캐릭터에서 체크하면 다른 캐릭터에도 같이 체크됩니다. 기본 목록은 커뮤니티 정리 글(2025년) 기준이라 현재 게임과 다를 수 있습니다.</p>
+  <section class="card" style="margin-top:18px"><h2>누가 안 했나 (전체 캐릭터)</h2><p class="note" style="margin-top:0">칸을 누르면 그 캐릭터의 체크가 1회씩 늘고, 다 차면 0으로 돌아갑니다. '—'는 그 캐릭터가 안 하는 숙제입니다.</p>${hwMatrix()}</section>`}
+
+// ---- 5단계: 물물교환 ----
+const BT_SRC='https://www.inven.co.kr/board/mabimo/6366/66';
+function btDefStr(){return `티르코네일|노라|말콤의 폭신한 양털 베개|여행자 간식|3
+티르코네일|데이안|펫 먹이|상급 양털 x4|10
+티르코네일|딜리스|쑥쑥 버섯 x3|네잎클로버|1
+티르코네일|라사|사과 주스|고급 연금술 재연소 촉매|1
+티르코네일|라사|연금술 부스러기 x3|고급 연금술 재연소 촉매|1
+티르코네일|라사|고급 연금술 재연소 촉매 x15|레어 연금술 재연소 촉매|1
+티르코네일|레이널드|마요네즈 고기볶음 x2|치명타 비약|1
+티르코네일|말콤|양털 x50|빈 악보|1
+티르코네일|말콤|거미줄 x5|말콤의 폭신한 양털 베개|1
+티르코네일|메이븐|케이틴 특제 통밀빵|성수|0
+티르코네일|알리사|달걀 x10|연금술 부스러기|1
+티르코네일|알리사|라벤더 꽃|연금술 부스러기|1
+티르코네일|알리사|달걀 x3|밀가루|1
+티르코네일|알리사|라벤더 꽃|밀가루|1
+티르코네일|엔델리온|케이틴 특제 통밀빵 x10|성수 x10|0
+티르코네일|케이틴|우유 x10|케이틴 특제 통밀빵 x3|1
+티르코네일|케이틴|밀가루 x10|식재료 가공 시설 설계도 (3레벨)|1
+티르코네일|퍼거스|분해된 장비 부품|철광석|10
+티르코네일|퍼거스|분해된 장비 부품|석탄 x3|10
+티르코네일|퍼거스|강철괴 x2|합금강괴|4
+티르코네일|퍼거스|광석 x100|분해된 장비 부품 x10|1
+두갈드아일|엘빈|생가죽 x5|타닌 가루 x5|10
+두갈드아일|엘빈|상급 가죽|상급 통나무|10
+두갈드아일|엘빈|야채 볶음|상급 목재 x4|2
+두갈드아일|엘빈|옷감+ x5|가죽 가공 시설 설계도 (3레벨)|1
+두갈드아일|트레이시|통나무|생가죽|10
+두갈드아일|트레이시|통나무 x10|상급 생가죽|10
+두갈드아일|트레이시|상급 통나무|나무 진액 x4|5
+두갈드아일|트레이시|조개찜 x2|트레이시의 원목 오르골|1
+두갈드아일|트레이시|애벌레 x5|목재 가공 시설 설계도 (3레벨)|1
+던바튼|글리니스|포크 인 밀크|글리니스 수제 케이크|1
+던바튼|글리니스|생크림 x4|글리니스의 애플 밀크티|1
+던바튼|글리니스|사과 수플레|음식 제작대 설계도 (3레벨)|1
+던바튼|네리스|동광석|상급 생가죽|10
+던바튼|네리스|합금강괴 x2|특수강괴|4
+던바튼|마누스|펫 먹이 x10|생명의 마나석|2
+던바튼|발터|트레이시의 원목 오르골|가죽 x6|2
+던바튼|발터|참사랑어 x5|하트 토큰|2
+던바튼|발터|어둠 유령 고기 x5|화염 마법 유탄|3
+던바튼|발터|어둠 유령 고기 x5|번개 마법 유탄|3
+던바튼|발터|어둠 유령 고기 x5|바람 마법 유탄|3
+던바튼|발터|어둠 유령 고기 x5|산성 마법 유탄|3
+던바튼|스튜어트|연금술 부스러기|불꽃의 결정|5
+던바튼|스튜어트|연금술 부스러기|얼음의 결정|5
+던바튼|스튜어트|연금술 부스러기|전기의 결정|5
+던바튼|스튜어트|연금술 부스러기|광휘의 결정|5
+던바튼|스튜어트|연금술 부스러기|봉인의 결정|5
+던바튼|스튜어트|강화 재연소 촉매 x5|미가공 골드 원석 x7|1
+던바튼|스튜어트|레어 연금술 재연소 촉매 x50|미가공 골드 원석 x7|1
+던바튼|시몬|상급 실크 x10|염색약 베이스 x3|1
+던바튼|시몬|유령 반딧불이 x2|옷감 가공 시설 설계도 (3레벨)|1
+던바튼|시몬|완벽한 붕대 x100|옷감+ x10|1
+던바튼|아란웬|클래스 마스터 메달|정령의 흔적 x20|1
+던바튼|아란웬|감자 샐러드 x2|궁극기 비약|1
+던바튼|아이라|주인 없는 소설책|종이 x10|1
+던바튼|제롬|리코타 치즈 샐러드|실크 x4|2
+던바튼|제롬|크림소스 스테이크|상급 실크 x4|1
+던바튼|제이미|사과 수플레|상급 옷감 x4|2
+던바튼|제이미|사과 생크림 케이크|상급 옷감+ x4|1
+던바튼|칼릭스|글리니스의 애플 밀크티 x2|가죽+ x10|2
+던바튼|칼릭스|불사의 가루 x5|레몬 x3|1
+던바튼|칼릭스|불사의 가루 x5|후추 x2|1
+던바튼|플로라|글리니스 수제 케이크 x2|주인 없는 소설책|1
+콜헨|카린|감자수프 x3|펫 먹이 x10|1
+콜헨|아르미스|특수강괴 x2|은합금괴|3
+콜헨|아르미스|백동 광석|동광석 x10|1
+콜헨|아르미스|석탄 x20|금속 가공 시설 설계도 (3레벨)|1
+콜헨|아르미스|내열 붕대 x5|무기 제작대 설계도 (3레벨)|1
+콜헨|케아라|상급 목재+ x10|응축된 바람 x3|3
+콜헨|케아라|상급 목재+ x10|독주머니 x3|3
+콜헨|케아라|성수 x10|물이 든 병 x50|1
+콜헨|케아라|얼음 딸기주스 x2|상급 치명타 비약|1
+콜헨|코너|건강 드링크|네잎클로버 x3|3
+콜헨|코너|초롱아귀 x5|폐허의 마나석|3
+콜헨|킬리언|깔끔 버섯 포자 x5|건강 드링크|5
+가이레흐 언덕|셰이머스|물이 든 병 x10|고풍스러운 포장지|3
+반호르|아이데른|농어 매운탕|은합금괴 x10|1
+반호르|에일렌|특수강괴 x3|은합금괴|1
+반호르|에일렌|합금강괴 x30|은합금괴|1
+반호르|숀|생채기꽃 x10|물이 든 병 x10|1
+반호르|숀|고풍스러운 포장지|정성이 담긴 꽃다발|1
+반호르|제니퍼|콩 x10|담백한 고기 x15|1
+반호르|길모어|최상급 목재 x10|최상급 실크 x5|1
+반호르|이비|정성이 담긴 꽃다발|낙엽 나방 x10|1`}
+function btSeed(){return btDefStr().split('\n').map(l=>{const [town,npc,give,get,lim]=l.split('|');return {id:uid(),town,npc,give,get,lim:+lim||1,cyc:+lim?'daily':'once',fav:false}})}
+const parseMat=t=>String(t||'').split(/\n|,|\+(?=\s)/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.*?)\s*[x×*]\s*(\d+)\s*$/i);return m?{n:m[1].trim(),c:+m[2]}:{n:x,c:1}});
+const btKey=c=>S.btScope==='char'?c.id:'acct';
+const btMax=t=>t.cyc==='once'?1:t.lim;
+const btCnt=(t,c)=>Math.min(hwDone('bt:'+btKey(c),t.cyc)[t.id]||0,btMax(t));
+const btSet=(t,c,n)=>{hwDone('bt:'+btKey(c),t.cyc)[t.id]=Math.max(0,Math.min(btMax(t),n))};
+const btLabel=t=>`${t.give} → ${t.get}`;
+function btToday(){const c=cur(),l=S.bt.filter(t=>t.fav);if(!l.length)return '<p class="empty">아래 \'전체 물물교환 목록\'에서 ☆를 눌러 내가 하는 교환을 고르세요.</p>';
+  const tot=l.reduce((a,t)=>a+btMax(t),0),got=l.reduce((a,t)=>a+btCnt(t,c),0),r=tot?got/tot:1;
+  const towns=[...new Set(l.map(t=>t.town))];
+  return `<div class="head" style="margin-top:0"><p class="sub" style="margin:0">${nextReset('daily')} · ${S.btScope==='char'?esc(c.name)+' 기준':'계정 공통'}</p><span class="big">${Math.round(r*100)}%</span></div><div class="prog"><i style="width:${r*100}%"></i></div>
+  ${towns.map(tw=>`<h3 style="margin:12px 0 2px">${esc(tw)}</h3>${l.filter(t=>t.town===tw).map(t=>{const n=btCnt(t,c),m=btMax(t);
+    return `<div class="task ${n>=m?'done':''}"><span class="nm" data-btt="${t.id}"><b>${esc(t.npc)}</b> ${esc(btLabel(t))}${t.cyc==='once'?' <span class="tag">계정 1회</span>':''}</span><div class="pips">${m>5?`<button class="b sm" data-btn="${t.id}|-1" aria-label="1회 빼기">−</button><b style="min-width:52px;text-align:center">${n}/${m}</b><button class="b sm" data-btn="${t.id}|1" aria-label="1회 더하기">+</button>`:Array.from({length:m},(_,i)=>`<button class="pip ${i<n?'on':''}" data-btp="${t.id}|${i+1}" aria-label="${i+1}회">${i<n?'✓':''}</button>`).join('')}</div></div>`}).join('')}`).join('')}`}
+function matNeeds(){const c=cur(),N={},add=(n,v,src,left)=>{const o=(N[n]??={n,full:0,left:0,src:new Set()});o.full+=v;o.left+=left;o.src.add(src)};
+  const days=S.btSpan==='week'?7:1;
+  for(const t of S.bt.filter(x=>x.fav)){const m=btMax(t),rem=m-btCnt(t,c),mul=t.cyc==='once'?1:days;for(const g of parseMat(t.give))add(g.n,g.c*m*mul,'물물교환: '+t.npc,g.c*(rem+(t.cyc==='once'?0:m*(days-1))))}
+  for(const g of S.goals||[]){if(!(g.name||'').trim())continue;const q=num(g.qty)||1;for(const x of parseMat(g.mats))add(x.n,x.c*q,'제작: '+g.name,x.c*q)}
+  for(const t of S.bt.filter(x=>x.fav))for(const g of parseMat(t.get))if(N[g.n])N[g.n].gain=(N[g.n].gain||0)+g.c*btMax(t)*(t.cyc==='once'?1:days);
+  return Object.values(N).sort((a,b)=>a.n.localeCompare(b.n,'ko'))}
+function btMatBox(){const L=matNeeds();if(!L.length)return '<p class="empty">고른 물물교환이나 제작 목표가 없습니다.</p>';const M=S.mat??={};
+  const lack=L.filter(o=>num(M[o.n])<o.left).length;
+  return `<p class="note" style="margin-top:0">${lack?`<b style="color:var(--coral)">${lack}가지 재료가 부족합니다.</b>`:'<b style="color:var(--teal)">재료가 모두 있습니다.</b>'} '남은 교환·제작에 필요'는 오늘 이미 체크한 교환을 뺀 양입니다. 보유 수량은 계정 공통으로 저장됩니다. '교환으로 얻음'은 고른 다른 교환에서 그 재료를 받는 양입니다.</p>
+  <div class="over"><table><thead><tr><th>재료</th><th class="n">${S.btSpan==='week'?'일주일':'하루'} 전체</th><th class="n">남은 교환·제작에 필요</th><th class="n">보유</th><th class="n">부족</th><th>어디에 쓰는지</th><th class="n">교환으로 얻음</th></tr></thead><tbody>
+  ${L.map(o=>{const h=num(M[o.n]),d=o.left-h;return `<tr><td><b>${esc(o.n)}</b></td><td class="n">${fmt(o.full)}</td><td class="n">${fmt(o.left)}</td><td class="n"><input type="number" min="0" value="${M[o.n]??''}" data-mat="${esc(o.n)}" style="width:84px" aria-label="${esc(o.n)} 보유"></td><td class="n">${d>0?`<span class="lack">${fmt(d)}</span>`:'<span class="okc">충분</span>'}</td><td class="note" style="margin:0;white-space:normal">${esc([...o.src].join(', '))}</td><td class="n">${o.gain?fmt(o.gain):''}</td></tr>`}).join('')}</tbody></table></div>`}
+function btGoals(){const G=S.goals??=[];
+  return `${G.length?G.map(g=>`<div class="erow4" style="grid-template-columns:1.2fr 80px 2fr 40px;align-items:start" data-glid="${g.id}"><input value="${esc(g.name||'')}" data-gl="${g.id}|name" placeholder="만들 것 (예: 은합금괴)"><input type="number" min="1" value="${esc(g.qty??1)}" data-gl="${g.id}|qty" placeholder="개수" aria-label="개수"><textarea rows="2" data-gl="${g.id}|mats" placeholder="1개당 재료, 한 줄에 하나&#10;예: 특수강괴 x3">${esc(g.mats||'')}</textarea><button class="b x" data-gldel="${g.id}" aria-label="삭제">✕</button></div>`).join(''):'<p class="note">아직 없습니다.</p>'}
+  <div class="bar"><button class="b sm" data-act="glAdd">+ 제작 목표 추가</button></div>`}
+function btListRows(){const q=(S.btQ||'').trim(),tw=S.btTown||'';const ed=!!window.__btEd;
+  const L=S.bt.filter(t=>(!tw||t.town===tw)&&(!q||[t.town,t.npc,t.give,t.get].join(' ').includes(q)));
+  if(!L.length)return '<p class="note">찾는 교환이 없습니다.</p>';
+  return `<div class="over"><table><thead><tr><th></th><th>마을</th><th>NPC</th><th>내는 것</th><th>받는 것</th><th class="n">하루 횟수</th>${ed?'<th></th>':''}</tr></thead><tbody>${L.map(t=>ed?`<tr><td><button class="b x" data-btfav="${t.id}" aria-label="고르기">${t.fav?'★':'☆'}</button></td>${['town','npc','give','get'].map(f=>`<td><input value="${esc(t[f])}" data-btf="${t.id}|${f}" style="min-width:90px"></td>`).join('')}<td class="n"><input type="number" min="0" value="${t.cyc==='once'?0:t.lim}" data-btf="${t.id}|lim" style="width:64px" title="0 = 계정 1회"></td><td><button class="b x" data-btdel="${t.id}" aria-label="삭제">✕</button></td></tr>`
+    :`<tr><td><button class="b x" data-btfav="${t.id}" aria-label="${t.fav?'빼기':'고르기'}" style="color:${t.fav?'var(--coral)':'inherit'}">${t.fav?'★':'☆'}</button></td><td>${esc(t.town)}</td><td><b>${esc(t.npc)}</b></td><td>${esc(t.give)}</td><td>${esc(t.get)}</td><td class="n">${t.cyc==='once'?'계정 1회':t.lim}</td></tr>`).join('')}</tbody></table></div>`}
+function renderBT(){const towns=[...new Set(S.bt.map(t=>t.town))];
+  return `<section class="card"><div class="head"><h2>오늘 할 물물교환</h2><span class="bar" style="margin:0"><select data-btscope aria-label="체크 범위"><option value="acct" ${S.btScope!=='char'?'selected':''}>계정 공통으로 체크</option><option value="char" ${S.btScope==='char'?'selected':''}>캐릭터별로 체크</option></select></span></div>
+   ${btToday()}<p class="note">NPC 이름이나 교환 내용을 누르면 한 번에 완료·해제됩니다. 횟수가 많은 교환은 −/+ 버튼으로 셉니다.</p></section>
+  <section class="card" style="margin-top:18px"><div class="head"><h2>필요한 재료</h2><span class="bar" style="margin:0"><button class="b sm ${S.btSpan!=='week'?'pri':''}" data-btspan="day">하루</button><button class="b sm ${S.btSpan==='week'?'pri':''}" data-btspan="week">일주일</button></span></div><div id="matBox">${btMatBox()}</div></section>
+  <section class="card" style="margin-top:18px"><h2>제작 목표</h2><p class="sub">만들려는 것과 1개당 재료를 적으면 위 '필요한 재료'에 더해집니다.</p><div id="glBox">${btGoals()}</div></section>
+  <section class="card" style="margin-top:18px"><div class="head"><h2>전체 물물교환 목록</h2><button class="b sm ${window.__btEd?'pri':''}" data-act="btEd">${window.__btEd?'편집 완료':'목록 편집'}</button></div>
+   <div style="display:grid;grid-template-columns:1fr 160px;gap:8px"><input id="btq" value="${esc(S.btQ||'')}" data-btq placeholder="검색 (예: 은합금괴, 케아라)"><select data-bttown aria-label="마을"><option value="">모든 마을</option>${towns.map(t=>`<option ${S.btTown===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+   <div id="btList" style="margin-top:8px">${btListRows()}</div>
+   ${window.__btEd?'<div class="bar"><button class="b sm" data-act="btAdd">+ 교환 추가</button><button class="b sm x" data-act="btReset">기본 목록으로 되돌리기</button></div>':''}
+   <p class="note">기본 목록은 <a href="${BT_SRC}" target="_blank" rel="noopener">인벤 'NPC 물물교환 총정리'</a>(2025년 4월)를 옮긴 것입니다. 원문에서 구분이 불분명한 몇 줄은 뺐고, 시즌2 이후 바뀐 내용은 반영되지 않았을 수 있습니다. 다르면 '목록 편집'에서 고쳐 주세요. 하루 횟수 0은 계정 1회입니다.</p></section>`}
 
 // ---- 룬 ----
 const runes=()=>(S.runes[cur().id]??=[]);
@@ -4121,9 +4286,43 @@ function renderConv(){const byN=n=>{const s=S.stats.find(x=>x.name===n);return s
    ${row('빠른 스킬',fs,`스킬 시간 −${fmt(fsCut)}%`,`캐스팅·발동 시간 × (1 − 빠른 스킬/13,500)`)}</tbody></table></div>
    <p class="note">에반갤 유저들이 실측으로 추정한 식입니다(공식 발표 아님). 강타 강화×강타 피해%, 연타 강화×연타 피해%, 치명타×치명타 피해%처럼 스탯과 같은 종류의 %는 곱해지고, '피해 증가%'는 따로 더해지는 구조로 알려져 있습니다. % 합계는 세팅 탭에 적은 효과 중 이름이 맞는 것을 더했습니다. 출처: <a href="https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1388207" target="_blank" rel="noopener">곱연산 정리</a> · <a href="https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1314563" target="_blank" rel="noopener">빠른 스킬 공식</a> · 더 자세한 계산은 바로가기의 '딜배율 / 룬밸류 계산기'</p>`}
 function cmpSummary(){const rows=S.stats.filter(s=>tgOf(s)!==null),lack=rows.filter(s=>curEff(s)<tgOf(s)).length;const el=$('#cmpSum');if(!el)return;el.textContent=rows.length?(lack?`${lack}개 부족`:'모두 달성'):'목표 미입력';el.style.color=lack?'var(--coral)':'var(--teal)'}
-function softStat(el){const rec=curRec();const cb=$('#convBox');if(cb)cb.innerHTML=renderConv();if(el&&(el.dataset.tg!==undefined||el.dataset.cur!==undefined)){const s=S.stats.find(x=>x.id===(el.dataset.tg||el.dataset.cur));const tr=el.closest('tr');if(s&&tr){const cells=cmpCells(s,rec);tr.querySelectorAll('td.dc').forEach((td,i)=>td.outerHTML=cells[i]);tr.classList.toggle('miss',!!(rec?.vals[s.name]&&tgOf(s)===null))}}
+function softStat(el){const rec=curRec();const cb=$('#convBox');if(cb)cb.innerHTML=renderConv();const fb=$('#fixBox');if(fb){const op=fb.querySelector('details')?.open;fb.innerHTML=renderFix();if(op)fb.querySelector('details')?.setAttribute('open','')}if(el&&(el.dataset.tg!==undefined||el.dataset.cur!==undefined)){const s=S.stats.find(x=>x.id===(el.dataset.tg||el.dataset.cur));const tr=el.closest('tr');if(s&&tr){const cells=cmpCells(s,rec);tr.querySelectorAll('td.dc').forEach((td,i)=>td.outerHTML=cells[i]);tr.classList.toggle('miss',!!(rec?.vals[s.name]&&tgOf(s)===null))}}
   else{const b=$('#cmpBody');if(b)b.innerHTML=cmpStats(rec).map(s=>cmpRow(s,rec)).join('')}cmpSummary()}
 function cmpStats(rec){if(S.showAllStats)return S.stats;const f=S.stats.filter(s=>rec?.vals[s.name]||tgOf(s)!==null);return f.length?f:S.stats}
+
+// ---- 3단계: 부족한 스탯 채우기 ----
+const FIX_KEEP=['공격력','방어력','추가 체력','힘','솜씨','지력','의지','행운'];
+function lowSet(cid,rec){const v=(S.lowStat??={})[cid];if(Array.isArray(v))return new Set(v);
+  return new Set(CANON.filter(n=>!FIX_KEEP.includes(n)&&n!=='마도저항'&&!rec?.vals[n]&&!S.stats.some(s=>s.name===n&&tgOf(s)!==null)))}
+function fixLines(g){const L=[];for(const d of PIECES){const q=piece(g,d.id);
+  const push=(kind,nm,t)=>{for(const f of parseFx(t))if(!f.pct&&CANON.includes(f.k))L.push({pc:d.id,pn:d.name,kind,nm,k:f.k,v:f.v})};
+  push('인챈트',q.ench,q.enchFx);for(let i=0;i<q.gemN;i++)push('보석'+(q.gemN>1?' '+(i+1):''),q.gems[i],q.gemFx[i]);}return L}
+function enchBook(stat){const M={};for(const cid of Object.keys(S.gear||{})){const g=S.gear[cid];if(!g?.pieces)continue;for(const d of PIECES){const q=piece(g,d.id);if(!(q.ench||'').trim())continue;
+  for(const f of parseFx(q.enchFx))if(!f.pct&&f.k===stat){const o=(M[q.ench]??={n:q.ench,max:0,parts:new Set()});o.max=Math.max(o.max,f.v);o.parts.add(d.name)}}}return Object.values(M).sort((a,b)=>b.max-a.max)}
+function renderFix(){const c=cur(),g=gearOf(c.id),rec=curRec(),T=fxTotals(g);
+  const rows=S.stats.filter(s=>tgOf(s)!==null).map(s=>({s,n:s.name,g:tgOf(s),c:curEff(s),sum:setSum(s),cap:curInput(s)!==null}));
+  const lack=rows.filter(r=>r.c<r.g).sort((a,b)=>a.c/a.g-b.c/b.g),over=rows.filter(r=>r.c>r.g);
+  if(!rows.length)return '<p class="empty">먼저 위 표에서 \'내 목표\'를 입력해 주세요.</p>';
+  const low=lowSet(c.id,rec),overMap=Object.fromEntries(over.map(r=>[r.n,r.c-r.g]));
+  const lines=fixLines(g),cand=lines.filter(l=>overMap[l.k]!=null||low.has(l.k));
+  const srcOf=n=>{const o=T.find(x=>x.k===n&&!x.pct);return o?Object.entries(o.src).map(([k,v])=>`${esc(k)} ${fmt(v)}`).join(' · '):''};
+  const lineTxt=l=>`<span class="tag">${esc(l.pn)} ${esc(l.kind)}</span> ${esc(l.k)} +${fmt(l.v)}${l.nm?` <span class="note" style="margin:0">(${esc(l.nm)})</span>`:''}`;
+  const cnt={};cand.forEach(l=>cnt[l.k]=(cnt[l.k]||0)+1);
+  const pieceRows=PIECES.map(d=>({d,a:cand.filter(l=>l.pc===d.id)})).filter(x=>x.a.length);
+  const candHtml=pieceRows.length?`<div class="bar" style="margin-top:4px">${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<span class="tag">${esc(k)} ${n}줄${overMap[k]!=null?` · 목표보다 ${fmt(overMap[k])} 많음`:''}</span>`).join('')}</div>
+   <div class="over" style="margin-top:6px"><table><thead><tr><th>부위</th><th>인챈트</th><th>보석</th></tr></thead><tbody>${pieceRows.map(({d,a})=>{const q=piece(g,d.id),cell=k=>a.filter(l=>l.kind.startsWith(k)).map(l=>`${esc(l.k)} +${fmt(l.v)}`).join(', ');
+     return `<tr><td><b>${esc(d.name)}</b></td><td style="white-space:normal">${cell('인챈트')?`${cell('인챈트')} <span class="note" style="margin:0">(${esc(q.ench||'')})</span>`:''}</td><td style="white-space:normal">${cell('보석')}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="note">해당하는 줄이 없습니다.</p>';
+  return `${lack.length?`<div class="over"><table><thead><tr><th>부족한 스탯</th><th class="n">현재 / 목표</th><th class="n">부족</th><th>지금 어디서 오는지</th></tr></thead><tbody>
+    ${lack.map(r=>{const etc=r.cap?r.c-r.sum:0;return `<tr><td><b>${esc(r.n)}</b></td><td class="n">${fmt(r.c)} / ${fmt(r.g)}</td><td class="n"><span class="lack">${fmt(r.g-r.c)}</span></td><td class="note" style="margin:0;white-space:normal">${srcOf(r.n)||'세팅에 적은 효과 없음'}${etc>0?` · 세팅에 없는 출처 ${fmt(etc)} <span title="소울스트림·타이틀 등. 세팅 탭 '소울스트림'·'기타' 분류의 메모·효과 칸에 '연타 강화 +300'처럼 적으면 합계에 들어갑니다.">ⓘ</span>`:''}</td></tr>`}).join('')}</tbody></table></div>`
+   :'<p class="note" style="color:var(--teal)">목표를 넣은 스탯은 모두 달성했습니다.</p>'}
+   ${lack.map(r=>{const b=enchBook(r.n);return b.length?`<div style="margin-top:10px"><b>'${esc(r.n)}'</b> 효과가 붙은 내 인챈트 <span class="note" style="margin:0">(입력한 기록 기준, 최고 수치)</span><div class="bar" style="margin-top:4px">${b.map(o=>`<span class="tag">${esc(o.n)} +${fmt(o.max)} · ${esc([...o.parts].join(', '))}</span>`).join('')}</div></div>`:''}).join('')}
+  <h3 style="margin:16px 0 4px">바꿔 볼 수 있는 줄 (인챈트·보석)</h3>
+  <p class="note" style="margin-top:0">목표를 넘긴 스탯과 아래에서 고른 '덜 필요한 스탯'이 붙은 줄입니다. 이 자리를 부족한 스탯으로 바꾸는 것을 검토해 보세요. 룬은 고유 효과로 고르므로 '세팅' 탭의 추천 룬 조합을 보세요.</p>
+  ${candHtml}
+  <details style="margin-top:12px"><summary><b>덜 필요한 스탯 고르기</b> <span class="note" style="margin:0">${Array.isArray(S.lowStat?.[c.id])?'직접 고름':'자동 (목표·권장에 없는 스탯)'}</span></summary>
+   <div class="bar" style="margin-top:6px">${CANON.filter(n=>!FIX_KEEP.includes(n)).map(n=>`<button class="b sm ${low.has(n)?'pri':''}" data-lowtog="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+   <div class="bar"><button class="b sm" data-lowauto>자동으로 되돌리기</button></div></details>
+  <p class="note">인챈트·보석에서 어떤 효과가 어떤 범위로 붙는지는 게임 정보가 확인되지 않아 계산하지 않았습니다. 이 화면은 '어디를 바꿀지' 찾는 용도입니다.</p>`}
 function renderStat(){const c=cur(),job=S.job[c.id]||'',sets=recSets(job),rec=curRec(),src=sources();setTimeout(cmpSummary,0);
   return `<section class="card"><div class="head"><div><h2>${esc(c.name)} · 목표 스탯</h2><p class="sub">권장 스탯을 참고해 내 목표를 정하고, 현재 스탯과 비교합니다.</p></div><span class="big" id="cmpSum"></span></div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px">
@@ -4134,6 +4333,7 @@ function renderStat(){const c=cur(),job=S.job[c.id]||'',sets=recSets(job),rec=cu
   <div class="over" style="margin-top:10px"><table><thead><tr><th>스탯</th><th class="n">권장</th><th class="n">내 목표</th><th class="n">현재</th><th class="n">세팅 합계</th><th class="n">차이</th><th>달성률</th></tr></thead><tbody id="cmpBody">${cmpStats(rec).map(s=>cmpRow(s,rec)).join('')}</tbody></table></div>
   ${(()=>{const n=S.stats.length-cmpStats(rec).length;return n||S.showAllStats?`<div class="bar"><button class="b sm" data-showall>${S.showAllStats?'권장·목표 있는 스탯만 보기':`나머지 스탯 ${n}개 더 보기`}</button></div>`:''})()}
   <p class="note">'현재'는 캐릭터 정보 화면 값(캡처로 읽거나 직접 입력)이고, '세팅 합계'는 세팅 탭에 적은 효과를 더한 값입니다. 현재 칸을 비우면 세팅 합계를 씁니다.${AI||OCR?' 내 정보 탭에서 스탯 화면 캡처를 올리고 \'스탯 읽기\'를 누르면 현재 칸이 채워집니다.':''} 권장값이 있는데 목표가 비어 있는 줄은 붉게 표시됩니다.</p></section>
+  <section class="card" style="margin-top:18px"><h2>부족한 스탯 채우기</h2><p class="sub">부족한 스탯과, 대신 바꿔 볼 수 있는 인챈트·보석·룬 줄을 보여 줍니다.</p><div id="fixBox">${renderFix()}</div></section>
   <section class="card" style="margin-top:18px"><h2>스탯이 실제로 주는 효과 (추정)</h2><div id="convBox">${renderConv()}</div></section>
   ${showOn('직업별 권장 스탯')?`<details class="card" style="margin-top:18px"><summary><b>권장 수치 근거와 내 권장 세팅</b></summary>${renderStatPreset()}</details>`:''}
   <details class="card" style="margin-top:18px" open><summary><b>스탯 출처 (세팅에서 자동으로 불러옴)</b></summary>
@@ -4337,7 +4537,7 @@ function gearSummary(g){const cnt={};let empty=0,noRune=0,noEnch=0;for(const d o
 // 효과 합계: 장비·룬·인챈트·보석·펫(장착)·아티팩트
 function fxTotals(g){const T={};const add=(src,t,mul=1)=>{for(const f of parseFx(t)){const k=f.k+(f.pct?' (%)':'');const o=(T[k]??={k:f.k,pct:f.pct,v:0,src:{}});o.v+=f.v*mul;o.src[src]=(o.src[src]||0)+f.v*mul}};
   for(const d of PIECES){const q=piece(g,d.id);add('장비',q.fx);add('축복',q.blessFx);add('룬',q.runeFx);add('인챈트',q.enchFx);for(let i=0;i<q.gemN;i++){if((q.gems[i]||'').trim()||q.gemFx[i])add('보석',q.gemFx[i])}}
-  g.pets.filter(x=>x.eq).forEach(x=>add('펫',x.m));g.arts.forEach(a=>{if((a.n||'').trim())add('아티팩트',artInfo(a).m)});
+  g.pets.filter(x=>x.eq).forEach(x=>add('펫',x.m));{const cid=Object.keys(S.gear||{}).find(k=>S.gear[k]===g);const E=cid?(S.elems[cid]||{}):{};for(const cat of S.elemCats||[])for(const x of E[cat.id]||[])if((x.n||'').trim()&&x.m)add(cat.name,x.m)}g.arts.forEach(a=>{if((a.n||'').trim())add('아티팩트',artInfo(a).m)});
   return Object.values(T).sort((a,b)=>{const i=CANON.indexOf(a.k),j=CANON.indexOf(b.k);return (i<0?99:i)-(j<0?99:j)||a.k.localeCompare(b.k,'ko')})}
 function renderFxTotals(g){let T=fxTotals(g);const all=T.find(o=>o.k==='모든 능력치'&&!o.pct);if(all){T=T.map(o=>o);for(const a of ATTR5){let o=T.find(x=>x.k===a&&!x.pct);if(!o){o={k:a,pct:false,v:0,src:{}};T.push(o)}else o={...o,src:{...o.src}},T[T.findIndex(x=>x.k===a&&!x.pct)]=o;o.v+=all.v;o.src['모든 능력치']=all.v}T.sort((a,b)=>{const i=CANON.indexOf(a.k),j=CANON.indexOf(b.k);return (i<0?99:i)-(j<0?99:j)||a.k.localeCompare(b.k,'ko')})}if(!T.length)return '<p class="empty">아직 입력한 효과 수치가 없습니다. 장비 카드의 \'효과\'를 펼쳐 수치를 넣어 주세요.</p>';
   return `<div class="over"><table><thead><tr><th>효과</th><th class="n">합계</th><th>어디서 오는지</th></tr></thead><tbody>${T.map(o=>`<tr><td>${esc(o.k)}</td><td class="n"><b>${esc(fmt(o.v))}${o.pct?'%':''}</b></td><td class="note" style="margin:0;white-space:normal">${Object.entries(o.src).map(([s,v])=>`${esc(s)} ${esc(fmt(v))}${o.pct?'%':''}`).join(' · ')}</td></tr>`).join('')}</tbody></table></div>`}
@@ -4467,7 +4667,7 @@ function renderData(){return `<div class="grid">
  ${(()=>{let ks=[];try{ks=Object.keys(localStorage).filter(k=>k.startsWith('mobi-auto-')).sort().reverse()}catch(e){}return ks.length?ks.map(k=>`<div class="pick"><span>${esc(k.slice(10))}</span><button class="b sm" data-restore="${esc(k)}">이 날로 되돌리기</button></div>`).join(''):'<p class="note">아직 자동 백업이 없습니다.</p>'})()}</section></div>`}
 
 function render(){renderTop();const m=$('#main');
-  const R={me:renderMe,gear:renderGear,admin:renderAdmin,rune:renderRune,stat:renderStat,data:renderData,s3:renderS3,raid:renderRaid,col:renderCol,link:renderLinks};m.innerHTML=(R[S.tab]||renderHW)();if(S.tab==='me')loadCapImgs()}
+  const R={me:renderMe,bt:renderBT,gear:renderGear,admin:renderAdmin,rune:renderRune,stat:renderStat,data:renderData,s3:renderS3,raid:renderRaid,col:renderCol,link:renderLinks};m.innerHTML=(R[S.tab]||renderHW)();if(S.tab==='me')loadCapImgs()}
 function softRune(){const rr=renderRuneResult();$('#runeRes').innerHTML=rr.html;
   document.querySelectorAll('.rune[data-rid]').forEach(el=>{el.classList.toggle('sel',rr.sel.has(el.dataset.rid));const r=runes().find(x=>x.id===el.dataset.rid);if(r)el.querySelector('.score').textContent=fmt(rscore(r))+'점'})}
 
@@ -4481,7 +4681,7 @@ function ask(msg,ok,fn,withInput){const f=$('#dlgf');f.innerHTML=`<h2 style="fon
 const sp=v=>v.split('|');
 function addItem(cid){const el=document.getElementById('ci-'+cid);const v=el?.value.trim();if(!v)return;S.cols.find(x=>x.id===cid).items.push({id:uid(),name:v,done:false});save();render();setTimeout(()=>document.getElementById('ci-'+cid)?.focus(),20)}
 document.addEventListener('keydown',e=>{const el=e.target;if(e.key!=='Enter'||e.isComposing)return;if(el.id?.startsWith('invadd-')){e.preventDefault();invAdd(el.id.slice(7));return}if(el.dataset?.addiIn){e.preventDefault();addItem(el.dataset.addiIn)}else if(el.id==='s3new'){e.preventDefault();document.querySelector('[data-act=addS3todo]').click()}});
-document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog]');if(!b||b.closest('dialog'))return;const ds=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog],[data-ht],[data-btt]');if(!b||b.closest('dialog'))return;const ds=b.dataset;
   if(ds.edit){EDIT[ek(ds.edit)]=snapGet(ds.edit);render();return}
   if(ds.esave){delete EDIT[ek(ds.esave)];save();render();return}
   if(ds.ecancel){const j=EDIT[ek(ds.ecancel)];if(j!==undefined)snapRestore(ds.ecancel,j);delete EDIT[ek(ds.ecancel)];save();render();return}
@@ -4510,14 +4710,27 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog
   if(ds.capai){const [c,k]=sp(ds.capai);readCap(c,k);return}
   if(ds.curedit){confirmStats(ds.curedit,curMap(ds.curedit),null,'게임의 캐릭터 정보 화면 숫자를 그대로 넣어 주세요. 비운 칸은 저장하지 않습니다.');return}
   if(ds.gostat){S.cur=ds.gostat;S.tab='stat';save();render();scrollTo(0,0);return}
+  if(ds.lowtog){const c=cur(),cur0=[...lowSet(c.id,curRec())],n=ds.lowtog;S.lowStat[c.id]=cur0.includes(n)?cur0.filter(x=>x!==n):[...cur0,n];save();const b=$('#fixBox');if(b)b.innerHTML=renderFix();b?.querySelector('details')?.setAttribute('open','');return}
+  if(ds.lowauto!==undefined){delete S.lowStat[cur().id];save();const b=$('#fixBox');if(b)b.innerHTML=renderFix();b?.querySelector('details')?.setAttribute('open','');return}
+  if(ds.hp){const [id,n]=sp(ds.hp);const t=S.hw.find(x=>x.id===id),c=cur();hwSet(t,c,hwCnt(t,c)>=+n?+n-1:+n);save();render();return}
+  if(ds.ht){const t=S.hw.find(x=>x.id===ds.ht),c=cur();hwSet(t,c,hwCnt(t,c)>=t.max?0:t.max);save();render();return}
+  if(ds.hc){const [id,cid]=sp(ds.hc);const t=S.hw.find(x=>x.id===id),c=S.chars.find(x=>x.id===cid);const n=hwCnt(t,c);hwSet(t,c,n>=t.max?0:n+1);save();render();return}
+  if(ds.hwadd){const k=ds.hwadd,t={id:uid(),name:'새 숙제',cyc:k==='event'?'daily':k,scope:'char',max:1};if(k==='event'){t.start=kstDay();t.end=new Date(Date.parse(kstDay())+13*864e5).toISOString().slice(0,10)}S.hw.push(t);save();render();setTimeout(()=>{const i=document.querySelector(`[data-hwf="${t.id}|name"]`);i?.focus();i?.select()},30);return}
+  if(ds.hwdel){const t=S.hw.find(x=>x.id===ds.hwdel);ask(`'${t?.name||''}' 숙제를 지울까요?`,'삭제',()=>{S.hw=S.hw.filter(x=>x.id!==t.id);save();render()});return}
+  if(ds.hwmv){const [id,d]=sp(ds.hwmv);const i=S.hw.findIndex(x=>x.id===id),j=i+ +d;if(j<0||j>=S.hw.length)return;[S.hw[i],S.hw[j]]=[S.hw[j],S.hw[i]];save();render();return}
+  if(ds.btt){const t=S.bt.find(x=>x.id===ds.btt),c=cur();btSet(t,c,btCnt(t,c)>=btMax(t)?0:btMax(t));save();render();return}
+  if(ds.btp){const [id,n]=sp(ds.btp);const t=S.bt.find(x=>x.id===id),c=cur();btSet(t,c,btCnt(t,c)>=+n?+n-1:+n);save();render();return}
+  if(ds.btn){const [id,d]=sp(ds.btn);const t=S.bt.find(x=>x.id===id),c=cur();btSet(t,c,btCnt(t,c)+ +d);save();render();return}
+  if(ds.btfav){const t=S.bt.find(x=>x.id===ds.btfav);t.fav=!t.fav;save();render();return}
+  if(ds.btdel){const t=S.bt.find(x=>x.id===ds.btdel);ask(`'${t.npc}: ${btLabel(t)}' 교환을 목록에서 지울까요?`,'삭제',()=>{S.bt=S.bt.filter(x=>x.id!==t.id);save();render()});return}
+  if(ds.btspan){S.btSpan=ds.btspan;save();render();return}
+  if(ds.gldel){const g=S.goals.find(x=>x.id===ds.gldel);ask(`'${g.name||'이름 없음'}' 제작 목표를 지울까요?`,'삭제',()=>{S.goals=S.goals.filter(x=>x.id!==g.id);save();render()});return}
   if(ds.showall!==undefined){S.showAllStats=!S.showAllStats;save();render();return}
   if(ds.recone){const r=curRec()?.vals[S.stats.find(x=>x.id===ds.recone)?.name];if(r){targets()[ds.recone]=r.v;save();render()}return}
   if(ds.fs){applyFS(FS+ +ds.fs);return}
   if(ds.fsset){applyFS(+ds.fsset);return}
   if(ds.c){S.cur=ds.c;save();render();return}
   if(ds.t){S.tab=ds.t;save();render();return}
-  if(ds.pip){const [k,id,n]=sp(ds.pip);const d=chk(cur().id,k);d[id]=(d[id]||0)>=+n?+n-1:+n;save();render();return}
-  if(ds.tog){const [k,id]=sp(ds.tog);const t=S.tasks[k].find(x=>x.id===id);const d=chk(cur().id,k);d[id]=(d[id]||0)>=t.max?0:t.max;save();render();return}
   if(ds.delS3todo){S.s3.todo=S.s3.todo.filter(t=>t.id!==ds.delS3todo);save();render();return}
   if(ds.delRes){S.s3.res[cur().id]=res().filter(r=>r.id!==ds.delRes);save();render();return}
   if(ds.delRaid){ask('이 레이드 카드를 지울까요?','삭제',()=>{S.raids.custom=S.raids.custom.filter(r=>r.id!==ds.delRaid);save();render()});return}
@@ -4529,8 +4742,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog
   if(ds.msdel){const j=S.job[cur().id];ask('이 권장 세팅을 지울까요?','삭제',()=>{S.myStat[j]=S.myStat[j].filter(x=>x.id!==ds.msdel);save();render()});return}
   if(ds.sp!==undefined){applyStatPreset(+ds.sp);save();render();return}
   if(ds.padd){const [g,n,v]=sp(ds.padd);addPresetRune(g,n,v);save();render();return}
-  if(ds.addTask){S.tasks[ds.addTask].push(T('새 숙제'));save();render();return}
-  if(ds.delTask){const [k,id]=sp(ds.delTask);const t=S.tasks[k].find(x=>x.id===id);ask(`'${t?.name||''}' 숙제를 지울까요?`,'삭제',()=>{S.tasks[k]=S.tasks[k].filter(x=>x.id!==id);save();render()});return}
   if(ds.delFx){S.fx=S.fx.filter(x=>x.id!==ds.delFx);save();render();return}
   if(ds.delPart){S.parts=S.parts.filter(x=>x.id!==ds.delPart);save();render();return}
   if(ds.delRune){S.runes[cur().id]=runes().filter(x=>x.id!==ds.delRune);save();render();return}
@@ -4542,7 +4753,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog
   if(a==='addChar')ask('새 캐릭터 이름','추가',v=>{if(!v)return;const c={id:uid(),name:v,server:ds.srv||cur()?.server||S.servers[0].id};S.chars.push(c);S.cur=c.id;save();render()},'예: 음유시인 부캐');
   if(a==='addServer')ask('새 서버 이름','추가',v=>{if(!v)return;S.servers.push({id:uid(),name:v});save();render()},'예: 데이안');
   if(a==='editHW'){editHW=!editHW;render()}
-  if(a==='resetHW')ask(`${cur().name}의 이번 일간·주간 체크를 모두 지울까요?`,'초기화',()=>{delete S.checks[cur().id];save();render()});
+  if(a==='btEd'){window.__btEd=!window.__btEd;render()}
+  if(a==='btAdd'){const t={id:uid(),town:S.btTown||'',npc:'',give:'',get:'',lim:1,cyc:'daily',fav:true};S.bt.unshift(t);S.btQ='';save();render();setTimeout(()=>document.querySelector(`[data-btf="${t.id}|npc"]`)?.focus(),30)}
+  if(a==='btReset')ask('물물교환 목록을 기본 목록으로 되돌릴까요? 직접 추가·수정한 줄과 ☆ 선택이 사라집니다.','되돌리기',()=>{S.bt=btSeed();save();render()});
+  if(a==='glAdd'){S.goals.push({id:uid(),name:'',qty:1,mats:''});save();render()}
+  if(a==='resetHW')ask(`${cur().name}의 이번 체크(캐릭터별 숙제)를 모두 지울까요? 서버·계정 공통 숙제는 그대로 둡니다.`,'초기화',()=>{delete S.hwChk[cur().id];save();render()});
   if(a==='undo'){if(!UNDO.length)return;UNDO_LOCK=true;S=JSON.parse(UNDO.pop());migrate();LASTC=snapC();save();UNDO_LOCK=false;for(const k in EDIT)delete EDIT[k];render();return}
   if(ds.restore){ask(`${ds.restore.slice(10)} 자동 백업으로 되돌릴까요? 지금 내용은 사라집니다.`,'되돌리기',()=>{try{const o=JSON.parse(localStorage.getItem(ds.restore));UNDO.push(snapC());S=o;migrate();save();render()}catch(e){}});return}
   if(a==='statDefault'){S.stats.sort((x,y)=>{const i=CANON.indexOf(x.name),j=CANON.indexOf(y.name);return (i<0?99:i)-(j<0?99:j)});window.__statOpen=true;save();render();return}
@@ -4567,7 +4782,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog
   if(a==='addStat'){S.stats.push({id:uid(),name:'새 스탯'});save();render()}
   if(a==='addSrc'){sources().unshift({id:uid(),name:'',cat:'장비',on:true,val:{}});save();render();setTimeout(()=>document.querySelector('[data-sf=name]')?.focus(),20)}
   if(a==='copyBk'){const t=JSON.stringify(S);$('#bk').value=t;navigator.clipboard?.writeText(t).then(()=>$('#bkmsg').textContent='복사했습니다. 다른 기기에서 붙여 넣으세요.',()=>{$('#bk').select();$('#bkmsg').textContent='위 코드를 길게 눌러 복사해 주세요.'})}
-  if(a==='loadBk'){try{const o=JSON.parse($('#bk').value);if(!o.chars||!o.tasks)throw 0;ask('지금 데이터를 백업 코드로 덮어쓸까요?','불러오기',()=>{S=o;migrate();save();render()})}catch(err){$('#bkmsg').textContent='백업 코드가 올바르지 않습니다.'}}
+  if(a==='loadBk'){try{const o=JSON.parse($('#bk').value);if(!o.chars)throw 0;ask('지금 데이터를 백업 코드로 덮어쓸까요?','불러오기',()=>{S=o;migrate();save();render()})}catch(err){$('#bkmsg').textContent='백업 코드가 올바르지 않습니다.'}}
   if(a==='wipe')ask('모든 데이터를 지우고 처음 상태로 돌릴까요?','전체 초기화',()=>{S=defaults();seedRunes();migrate();save();render()});
 });
 document.addEventListener('input',e=>{const el=e.target,ds=el.dataset,v=el.value;let soft=null;
@@ -4576,8 +4791,10 @@ document.addEventListener('input',e=>{const el=e.target,ds=el.dataset,v=el.value
   if(ds.cfgl){cfgSet(ds.cfgl,v.split('\n').map(s=>s.trim()).filter(Boolean));return}
   if(ds.cfgv){cfgSet(ds.cfgv,v.split('\n').map(s=>s.split('|').map(x=>x.trim())).filter(a=>a[0]&&isFinite(parseFloat(String(a[1]||'').replace(/,/g,'')))).map(([k,n,t])=>t?[k,parseFloat(n.replace(/,/g,'')),t]:[k,parseFloat(n.replace(/,/g,''))]));return}
   if(ds.cfgg){const g=getPath(CFG,ds.cfgg)[0];cfgSet(ds.cfgg,[g,v.split('\n').map(s=>s.split('|').map(x=>x.trim())).filter(a=>a[0]).map(([n,x])=>[n,parseFloat(String(x||'0').replace(/,/g,''))||0])]);return}
-  if(ds.tn){const [k,id]=sp(ds.tn);S.tasks[k].find(x=>x.id===id).name=v}
-  else if(ds.tm){const [k,id]=sp(ds.tm);S.tasks[k].find(x=>x.id===id).max=Math.max(1,Math.min(20,parseInt(v)||1))}
+  if(ds.btq!==undefined){S.btQ=v;const b=$('#btList');if(b)b.innerHTML=btListRows();return}
+  if(ds.btf){const [id,f]=sp(ds.btf);const t=S.bt.find(x=>x.id===id);if(f==='lim'){if(v==='')return;const n=Math.max(0,parseInt(v)||0);t.cyc=n?'daily':'once';t.lim=n||1}else t[f]=v;save();return}
+  if(ds.gl){const [id,f]=sp(ds.gl);const g=S.goals.find(x=>x.id===id);g[f]=v;save();const mb=$('#matBox');if(mb&&f!=='name'||mb)mb.innerHTML=btMatBox();return}
+  if(ds.hwf){const [id,f]=sp(ds.hwf);const t=S.hw.find(x=>x.id===id);if(f==='max'){if(v==='')return;t.max=Math.max(1,Math.min(30,parseInt(v)||1))}else t.name=v}
   else if(ds.fxn){S.fx.find(x=>x.id===ds.fxn).name=v;soft='rune'}
   else if(ds.fxw){S.fx.find(x=>x.id===ds.fxw).w=num(v);soft='rune'}
   else if(ds.pn){S.parts.find(x=>x.id===ds.pn).name=v;soft='rune'}
@@ -4623,6 +4840,12 @@ document.addEventListener('change',e=>{const el=e.target,ds=el.dataset;
   if(ds.cfginfo){cfgEdit(c=>{c['시즌3']['미확정정보'][+ds.cfginfo].show=el.checked});return}
   if(el.matches('[data-cfgopen]')){cfgEdit(c=>{c['시즌3']['오픈일']=el.value});return}
   if(ds.cfgk){cfgEdit(c=>{c[ds.cfgk]=el.value});return}
+  if(ds.mat!==undefined){(S.mat??={})[ds.mat]=el.value===''?'':num(el.value);save();const mb=$('#matBox');if(mb)mb.innerHTML=btMatBox();return}
+  if(el.matches('[data-btscope]')){S.btScope=el.value;save();render();return}
+  if(el.matches('[data-bttown]')){S.btTown=el.value;save();const b=$('#btList');if(b)b.innerHTML=btListRows();return}
+  if(ds.hws){const [id,f]=sp(ds.hws);S.hw.find(x=>x.id===id)[f]=el.value;save();render();return}
+  if(ds.hwd){const [id,f]=sp(ds.hwd);S.hw.find(x=>x.id===id)[f]=el.value;save();render();return}
+  if(ds.hwskip){const c=cur();const m=(S.hwSkip[c.id]??={});if(el.checked)m[ds.hwskip]=true;else delete m[ds.hwskip];save();render();return}
   if(el.matches('[data-job]')){S.job[cur().id]=el.value;save();render();return}
   if(ds.gp&&/\|(rune|rar)$/.test(ds.gp)){const g=gearOf(cur().id),job=S.job[cur().id]||'';const rb=$('#recBox'),ib=$('#invBox');if(rb)rb.innerHTML=renderRec(g,job);if(ib)ib.innerHTML=renderInv(g,job);return}
   if(el.matches('[data-mythic]')){S.mythicFirst=el.checked;save();render();return}
