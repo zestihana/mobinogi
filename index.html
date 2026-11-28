@@ -92,10 +92,19 @@ details.card>summary{cursor:pointer;font-size:17px;padding:4px 0;list-style-posi
 .srv>.head input{font:700 22px Paperlogy,'Noto Sans KR',sans-serif;border-color:transparent;background:transparent;padding-left:0;max-width:320px}
 .chip small{opacity:.7;font-size:12px;margin-right:4px}
 .slot{display:grid;grid-template-columns:88px minmax(0,1fr) 64px auto;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
-.use{font-size:12px;padding:2px 7px;border-radius:99px;white-space:nowrap;background:var(--plum2)}.use.hi{background:color-mix(in srgb,var(--teal) 22%,transparent)}.use.lo{color:var(--mute)}
+.use:empty{display:none}.use{font-size:12px;padding:2px 7px;border-radius:99px;white-space:nowrap;background:var(--plum2)}.use.hi{background:color-mix(in srgb,var(--teal) 22%,transparent)}.use.lo{color:var(--mute)}
 .miss-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.miss-list .tag{background:color-mix(in srgb,var(--coral) 15%,transparent)}
 .erow4{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1.4fr) 36px;gap:6px;margin-bottom:6px;align-items:center}
 @media(max-width:600px){.slot{grid-template-columns:70px minmax(0,1fr) 54px}.slot .use{grid-column:2/4}.erow4{grid-template-columns:1fr 1fr 36px}.erow4 input:nth-child(3){grid-column:1/3;grid-row:2}}
+.pc{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
+.pc h3{margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.pc h3 small{font:400 13px 'Noto Sans KR',sans-serif;color:var(--mute)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.g3{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:6px;align-items:end}
+.gems{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.pc input,.pc select{min-height:38px;font-size:15px;padding:6px 8px}
+.sumrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.art{display:grid;grid-template-columns:28px minmax(0,1fr) 92px;gap:6px;align-items:center;margin-bottom:6px}
+.petrow{display:grid;grid-template-columns:minmax(0,1.3fr) 64px minmax(0,1.6fr) auto 36px;gap:6px;align-items:center;margin-bottom:6px}
+@media(max-width:600px){.petrow{grid-template-columns:minmax(0,1fr) 60px 36px}.petrow .pm{grid-column:1/3}.art{grid-template-columns:24px minmax(0,1fr) 80px}}
 .empty{color:var(--mute);text-align:center;padding:24px 8px}
 dialog{border:0;border-radius:16px;padding:20px;background:var(--card);color:var(--ink);width:min(560px,92vw)}
 dialog::backdrop{background:rgba(20,10,30,.5)}
@@ -3832,6 +3841,10 @@ let FS=100;try{FS=+localStorage.getItem('mobi-fs')||100}catch(e){}
 function applyFS(v){FS=Math.max(80,Math.min(150,v));document.body.style.zoom=FS/100;try{localStorage.setItem('mobi-fs',FS)}catch(e){}const r=document.getElementById('fsr');if(r){r.value=FS;document.getElementById('fsv').textContent=FS+'%'}}
 
 const T=(name,max=1)=>({id:uid(),name,max});
+const PIECES=[{id:'wpn',name:'무기',part:'무기',gems:3},{id:'neck',name:'목걸이',part:'장신구',gems:1},{id:'ring1',name:'반지 1',part:'장신구',gems:1},{id:'ring2',name:'반지 2',part:'장신구',gems:1},{id:'emb',name:'엠블럼',part:'엠블럼',gems:1},
+  {id:'head',name:'투구',part:'방어구',gems:3},{id:'top',name:'상의',part:'방어구',gems:3},{id:'bot',name:'하의',part:'방어구',gems:3},{id:'glv',name:'장갑',part:'방어구',gems:3},{id:'shoe',name:'신발',part:'방어구',gems:3}];
+function gearOf(cid){const g=(S.gear[cid]??={});g.pieces??={};g.arts??=[];while(g.arts.length<5)g.arts.push({n:'',col:'',m:''});g.pets??=[];g.gemInv??=[];g.mod??='';g.craft??='';return g}
+function piece(g,id){const d=PIECES.find(x=>x.id===id);const q=(g.pieces[id]??={});q.gemN??=d.gems;q.gems??=[];return q}
 const CANON=['힘','솜씨','지력','의지','행운','공격력','방어력','브레이크','강타 강화','콤보 강화','스킬 위력','광역 강화','회복력','급소 회피','추가타','피해 감소','빠른 공격','연타 강화','빠른 스킬','추가 체력','궁극기','치명타','마도저항'];
 const ADMIN=location.hash==='#admin';
 const CFG_PUB=JSON.parse(document.getElementById('mobi-config').textContent);
@@ -3883,7 +3896,15 @@ function migrate(){S.tasks.shop??=[T('모험가 길드 보급상점 (1차 판매
   S.links??=[];S.job??={};S.myStat??={};S.caps??={};S.curStat??={};S.recSel??={};
   if(!S.servers?.length){S.servers=[{id:uid(),name:'서버 1'}]}for(const c of S.chars)if(!S.servers.some(s=>s.id===c.server))c.server=S.servers[0].id;
   S.runeSlots??=[['무기',1],['엠블럼',1],['장신구',3],['방어구',5]].flatMap(([pt,n])=>Array.from({length:n},(_,i)=>({id:uid(),part:pt,label:n>1?`${pt} ${i+1}`:pt})));
-  S.elemCats??=['보석','아티팩트','펫','소울스트림','기타'].map(n=>({id:uid(),name:n}));S.equip??={};S.elems??={};
+  S.elemCats??=['보석','아티팩트','펫','소울스트림','기타'].map(n=>({id:uid(),name:n}));S.equip??={};S.elems??={};S.gear??={};
+  if(!S.statsV4){const lf=S.stats.find(s=>s.name==='생명력');if(lf)S.stats=S.stats.filter(s=>s!==lf);S.statsV4=1}
+  if(!S.gearV1){const byName=n=>S.elemCats.find(c=>c.name===n);const ca=byName('아티팩트'),cp=byName('펫'),cg=byName('보석');
+    for(const c of S.chars){const g=gearOf(c.id),E=S.equip[c.id];if(E){g.mod=E.mod||'';g.craft=E.craft||'';const bp={};for(const sl of S.runeSlots){const r=E.runes?.[sl.id];(bp[sl.part]??=[]).push(r)}
+      for(const [part,list] of Object.entries(bp)){const ps=PIECES.filter(x=>x.part===part);list.forEach((r,i)=>{if(r&&ps[i]&&(r.n||r.g)){const q=piece(g,ps[i].id);q.rune=r.n||'';q.runeG=r.g||''}})}}
+      const el=S.elems[c.id]||{};if(ca)(el[ca.id]||[]).slice(0,5).forEach((x,i)=>{g.arts[i]={n:x.n||'',col:'',m:[x.g,x.m].filter(Boolean).join(' / ')}});
+      if(cp)(el[cp.id]||[]).forEach(x=>g.pets.push({id:uid(),n:x.n||'',lv:'',eq:false,m:[x.g,x.m].filter(Boolean).join(' / ')}));
+      if(cg)(el[cg.id]||[]).forEach(x=>g.gemInv.push({id:uid(),n:x.n||'',cnt:'',m:[x.g,x.m].filter(Boolean).join(' / ')}))}
+    S.elemCats=S.elemCats.filter(c=>!['보석','아티팩트','펫'].includes(c.name));S.gearV1=1}
   if(!S.statsV3){for(const s of S.stats){if(s.name==='강타')s.name='강타 강화';if(s.name==='연타')s.name='연타 강화'}for(const n of CANON)if(!S.stats.some(x=>x.name===n))S.stats.push({id:uid(),name:n});
     S.stats.sort((a,b)=>{const i=CANON.indexOf(a.name),j=CANON.indexOf(b.name);return (i<0?99:i)-(j<0?99:j)});S.statsV3=1}if(!S.statsV2){for(const n of ['브레이크','추가타','빠른 스킬','스킬 위력'])if(!S.stats.some(x=>x.name===n))S.stats.push({id:uid(),name:n});S.statsV2=1}S.runes??={};S.sources??={};S.targets??={};S.checks??={};S.v=2}
 load();if(S._seedRunes)seedRunes();migrate();
@@ -4251,35 +4272,55 @@ const eq=()=>(S.equip[cur().id]??={runes:{},mod:'',craft:''});
 const elems=cid=>(S.elems[cid]??={});
 const RUNE_ALL=()=>{const o={};for(const P of Object.values(PRESETS))for(const [g,items] of P.groups){const pt=PART_OF(g);(o[pt]??=new Set());items.forEach(([n])=>o[pt].add(n))}return o};
 function useOf(job,part,name){const P=PRESETS[job];if(!P||!name)return null;let best=null;for(const [g,items] of P.groups)if(PART_OF(g)===part)for(const [n,v] of items)if(n===name.trim())best=Math.max(best??0,v);return best}
-function renderGear(){const c=cur(),job=S.job[c.id]||'',E=eq(),P=PRESETS[job],all=RUNE_ALL(),parts=[...new Set(S.runeSlots.map(s=>s.part))];
-  const using=new Set(Object.values(E.runes).map(r=>(r?.n||'').trim()).filter(Boolean));
-  const sug=(CFG['세팅제안']||{});
-  return `<section class="card"><div class="head"><div><h2>${esc(c.name)}의 세팅</h2><p class="sub">${job?`${esc(job)} · `:'직업을 고르면 추천과 비교됩니다 · '}${esc(srvName(c.server))}</p></div>
+const koSort=a=>[...a].sort((x,y)=>x.localeCompare(y,'ko'));
+const gemNames=()=>{const s=new Set(['온전한 스타프리즘','투박한 스타프리즘']);for(const g of Object.values(S.gear||{})){for(const q of Object.values(g.pieces||{}))(q.gems||[]).forEach(n=>n&&s.add(n.trim()));(g.gemInv||[]).forEach(x=>x.n&&s.add(x.n.trim()))}return koSort(s)};
+const enchNames=()=>{const s=new Set(['라이온헌터']);for(const g of Object.values(S.gear||{}))for(const q of Object.values(g.pieces||{}))if(q.ench)s.add(q.ench.trim());return koSort(s)};
+function gearSummary(g){const cnt={};let empty=0,noRune=0,noEnch=0;for(const d of PIECES){const q=piece(g,d.id);for(let i=0;i<q.gemN;i++){const n=(q.gems[i]||'').trim();if(n)cnt[n]=(cnt[n]||0)+1;else empty++}if(!(q.rune||'').trim())noRune++;if(!(q.ench||'').trim())noEnch++}
+  const list=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+  return `<div class="sumrow"><b>장착 보석</b>${list.length?list.map(([n,c])=>`<span class="tag">${esc(n)} ×${c}</span>`).join(''):'<span class="note" style="margin:0">없음</span>'}</div>
+   <div class="sumrow" style="margin-top:6px">${empty?`<span class="tag" style="background:color-mix(in srgb,var(--coral) 15%,transparent)">빈 보석 칸 ${empty}</span>`:'<span class="okc">보석 칸 모두 채움</span>'}${noRune?`<span class="tag">룬 빈 장비 ${noRune}</span>`:''}${noEnch?`<span class="tag">인챈트 빈 장비 ${noEnch}</span>`:''}</div>`}
+function renderGear(){const c=cur(),job=S.job[c.id]||'',g=gearOf(c.id),P=PRESETS[job],all=RUNE_ALL(),sug=(CFG['세팅제안']||{});
+  const using=new Set(PIECES.map(d=>(piece(g,d.id).rune||'').trim()).filter(Boolean));
+  const miss=pt=>P?P.groups.filter(([gg])=>PART_OF(gg)===pt).flatMap(([gg,items])=>items.filter(([n,v])=>v>=50&&!using.has(n)).map(([n,v])=>[n,v,gg])):[];
+  const pets=[...g.pets].sort((a,b)=>(b.eq?1:0)-(a.eq?1:0));const peq=g.pets.filter(x=>x.eq).length;
+  return `<section class="card"><div class="head"><div><h2>${esc(c.name)}의 세팅</h2><p class="sub">${job?`${esc(job)} · `:'직업을 고르면 추천 룬과 비교됩니다 · '}${esc(srvName(c.server))}</p></div>
     <label style="min-width:170px"><span class="lbl">직업</span><select data-job>${jobOpts(job)}</select></label></div>
-  <p class="sub">지금 끼고 있는 것을 기록합니다. 룬 옆 숫자는 같은 직업 유저들의 채용률(시즌2 공지 기준)이고, 아래에 내가 안 쓰는 인기 룬이 표시됩니다.</p></section>
+   <p class="sub">이 캐릭터가 지금 장착한 장비·룬·인챈트·보석을 기록합니다. 입력한 내용은 캐릭터마다 따로 저장됩니다.</p>
+   <div id="gearSum">${gearSummary(g)}</div></section>
+  ${['무기','장신구','엠블럼','방어구'].map(pt=>`<datalist id="dlr-${pt}">${koSort(all[pt]||[]).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`).join('')}
+  <datalist id="dl-gem">${gemNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist><datalist id="dl-ench">${enchNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+  <section class="card" style="margin-top:18px"><h2>장비</h2><p class="note" style="margin-top:0">등급은 ★(예: ★10), 강화는 +숫자(예: +14). 룬 옆 숫자는 같은 직업 유저들의 채용률(시즌2 공지 기준)입니다.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px">
+  ${PIECES.map(d=>{const q=piece(g,d.id),u=useOf(job,d.part,q.rune);return `<div class="pc" data-pc="${d.id}"><h3>${esc(d.name)} <small>${esc(d.part)} 룬 · 보석 ${q.gemN}칸</small></h3>
+    <div class="g2"><label><span class="lbl">등급</span><input value="${esc(q.g||'')}" data-gp="${d.id}|g" placeholder="예: ★10"></label><label><span class="lbl">강화</span><input value="${esc(q.up||'')}" data-gp="${d.id}|up" placeholder="예: +14"></label></div>
+    <span class="lbl" style="margin-top:6px">룬</span><div class="g3"><input list="dlr-${d.part}" value="${esc(q.rune||'')}" data-gp="${d.id}|rune" placeholder="룬 이름"><input value="${esc(q.runeG||'')}" data-gp="${d.id}|runeG" placeholder="★등급"></div>
+    <span class="use ${u>=50?'hi':u==null?'lo':''}" data-use="${d.id}" style="display:inline-block;margin-top:4px">${!q.rune?'':u==null?'추천 목록 없음':`채용 ${u}%`}</span>
+    <span class="lbl" style="margin-top:6px">인챈트</span><div class="g3"><input list="dl-ench" value="${esc(q.ench||'')}" data-gp="${d.id}|ench" placeholder="예: 라이온헌터"><input value="${esc(q.enchG||'')}" data-gp="${d.id}|enchG" placeholder="★등급"></div>
+    <div class="head" style="margin-top:6px"><span class="lbl" style="margin:0">보석</span><label class="note" style="margin:0">칸 수 <select data-gemn="${d.id}" style="width:auto;min-height:30px;padding:2px 6px">${[0,1,2,3,4].map(n=>`<option ${n===q.gemN?'selected':''}>${n}</option>`).join('')}</select></label></div>
+    <div class="gems">${Array.from({length:q.gemN},(_,i)=>`<input list="dl-gem" value="${esc(q.gems[i]||'')}" data-gem="${d.id}|${i}" placeholder="보석 ${i+1}">`).join('')}</div></div>`}).join('')}</div>
+  ${['무기','장신구','엠블럼','방어구'].map(pt=>{const m=miss(pt);return m.length?`<div class="miss-list"><span class="note" style="margin:0">${pt}: 많이 쓰는데 내가 안 쓰는 룬</span>${m.map(([n,v,gg])=>`<span class="tag">${esc(n)} ${v}%${gg!==pt?` · ${esc(gg)}`:''}</span>`).join('')}</div>`:''}).join('')}</section>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-top:18px">
-  <section class="card"><h2>룬</h2>
-   ${parts.map(pt=>{const slots=S.runeSlots.filter(s=>s.part===pt);const miss=P?P.groups.filter(([g])=>PART_OF(g)===pt).flatMap(([g,items])=>items.filter(([n,v])=>v>=50&&!using.has(n)).map(([n,v])=>[n,v,g])):[];
-     return `<h3>${esc(pt)}</h3><datalist id="dl-${esc(pt)}">${[...(all[pt]||[])].map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
-     ${slots.map(sl=>{const r=E.runes[sl.id]||{},u=useOf(job,pt,r.n);return `<div class="slot"><span class="note" style="margin:0">${esc(sl.label)}</span><input list="dl-${esc(pt)}" value="${esc(r.n||'')}" data-rn="${sl.id}" placeholder="룬 이름"><input value="${esc(r.g||'')}" data-rg="${sl.id}" placeholder="★"><span class="use ${u>=50?'hi':u==null?'lo':''}">${!r.n?'':u==null?'추천 목록 없음':`채용 ${u}%`}</span></div>`}).join('')}
-     ${miss.length?`<div class="miss-list"><span class="note" style="margin:0">많이 쓰는데 내가 안 쓰는 룬:</span>${miss.map(([n,v,g])=>`<span class="tag">${esc(n)} ${v}%${g!==pt?` · ${esc(g)}`:''}</span>`).join('')}</div>`:''}`}).join('')}
-   <details style="margin-top:12px"><summary class="note">룬 칸 구성 바꾸기</summary><p class="note">부위별 칸 수를 게임에 맞게 조정하세요. (모든 캐릭터 공통)</p>
-    ${['무기','엠블럼','장신구','방어구'].map(pt=>`<div class="erow" style="grid-template-columns:1fr 84px"><span>${pt}</span><input type="number" min="0" max="10" value="${S.runeSlots.filter(s=>s.part===pt).length}" data-slotn="${pt}"></div>`).join('')}</details></section>
   <section class="card"><h2>개조 · 세공</h2>
-   <label><span class="lbl">내 개조</span><input value="${esc(E.mod||'')}" data-eqf="mod" placeholder="예: 456"></label>
-   ${P?`<p class="note" style="margin-top:4px">추천: <b>${esc(P['개조']||'—')}</b></p>`:''}
-   <label><span class="lbl" style="margin-top:8px">내 세공</span><input value="${esc(E.craft||'')}" data-eqf="craft" placeholder="예: 강타·보조·이동"></label>
-   ${P?`<p class="note" style="margin-top:4px">추천: <b>${esc(P['세공']||'—')}</b></p>`:''}
+   <label><span class="lbl">내 개조</span><input value="${esc(g.mod||'')}" data-gf="mod" placeholder="예: 456"></label>${P?`<p class="note" style="margin-top:4px">추천: <b>${esc(P['개조']||'—')}</b></p>`:''}
+   <label><span class="lbl" style="margin-top:8px">내 세공</span><input value="${esc(g.craft||'')}" data-gf="craft" placeholder="예: 강타·보조·이동"></label>${P?`<p class="note" style="margin-top:4px">추천: <b>${esc(P['세공']||'—')}</b></p>`:''}
    <p class="note">추천은 에반갤 공지(11/19) 기준입니다.</p></section>
-  ${S.elemCats.map(cat=>{const L=(elems(c.id)[cat.id]??=[]);const dl=sug[cat.name]||[];
+  <section class="card"><h2>아티팩트 <span class="tag">장착 ${g.arts.filter(a=>a.n).length}/5</span></h2><datalist id="dl-art">${koSort(sug['아티팩트']||[]).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+   ${g.arts.map((a,i)=>`<div class="art"><b>${i+1}</b><input list="dl-art" value="${esc(a.n||'')}" data-art="${i}|n" placeholder="예: 순수"><select data-artc="${i}">${['','무색','적색','청색','녹색'].map(x=>`<option value="${x}" ${x===(a.col||'')?'selected':''}>${x||'색'}</option>`).join('')}</select></div>
+     <input value="${esc(a.m||'')}" data-art="${i}|m" placeholder="효과 메모 (예: 추가 체력 +781, 공격력 2%)" style="margin:-2px 0 10px 34px;width:calc(100% - 34px);min-height:36px;font-size:14px">`).join('')}
+   <p class="note">아티팩트 색(팔라딘 색)을 적어 두면 조화 같은 색 조합 효과를 확인하기 쉽습니다.</p></section>
+  <section class="card"><h2>펫 <span class="tag">장착 ${peq} · 보유 ${g.pets.length-peq}</span></h2>
+   ${pets.map(x=>`<div class="petrow" data-petid="${x.id}"><input value="${esc(x.n||'')}" data-pet="n" placeholder="이름 (예: 갈색 고양이)"><input value="${esc(x.lv||'')}" data-pet="lv" placeholder="Lv"><input class="pm" value="${esc(x.m||'')}" data-pet="m" placeholder="동행 능력치 메모 (예: 치명타 +1424)"><label class="flags" style="margin:0;white-space:nowrap"><input type="checkbox" data-peteq ${x.eq?'checked':''}>장착</label><button class="b x" data-petdel="${x.id}" aria-label="삭제">✕</button></div>`).join('')}
+   <div class="bar"><button class="b sm" data-act="addPet">+ 펫 추가</button></div></section>
+  <section class="card"><h2>보유 보석 (미장착) <span class="tag">${g.gemInv.length}종</span></h2>
+   ${g.gemInv.map(x=>`<div class="erow4" data-giid="${x.id}"><input list="dl-gem" value="${esc(x.n||'')}" data-gi="n" placeholder="보석 이름"><input type="number" value="${esc(x.cnt??'')}" data-gi="cnt" placeholder="개수"><input value="${esc(x.m||'')}" data-gi="m" placeholder="메모"><button class="b x" data-gidel="${x.id}" aria-label="삭제">✕</button></div>`).join('')}
+   <div class="bar"><button class="b sm" data-act="addGemInv">+ 보석 추가</button></div></section>
+  ${S.elemCats.map(cat=>{const L=(elems(c.id)[cat.id]??=[]);
    return `<section class="card"><div class="head" style="flex-wrap:nowrap"><input value="${esc(cat.name)}" data-catn="${cat.id}" aria-label="분류 이름" style="font:700 22px Paperlogy,'Noto Sans KR',sans-serif;border-color:transparent;background:transparent;padding-left:0;flex:1;width:auto"><span class="tag">${L.length}개</span></div>
-    ${dl.length?`<datalist id="dl-c${cat.id}">${dl.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`:''}
-    ${L.length?`<div class="erow4 note" style="margin:0 0 2px"><span>이름</span><span>등급·레벨</span><span>메모</span><span></span></div>`:''}
-    ${L.map(x=>`<div class="erow4" data-elid="${x.id}" data-elcat="${cat.id}"><input value="${esc(x.n||'')}" data-elf="n" ${dl.length?`list="dl-c${cat.id}"`:''} placeholder="이름"><input value="${esc(x.g||'')}" data-elf="g" placeholder="예: 전설, ★8"><input value="${esc(x.m||'')}" data-elf="m" placeholder="메모"><button class="b x" data-eldel="${cat.id}|${x.id}" aria-label="삭제">✕</button></div>`).join('')}
+    ${L.map(x=>`<div class="erow4" data-elid="${x.id}" data-elcat="${cat.id}"><input value="${esc(x.n||'')}" data-elf="n" placeholder="이름"><input value="${esc(x.g||'')}" data-elf="g" placeholder="등급·레벨"><input value="${esc(x.m||'')}" data-elf="m" placeholder="메모"><button class="b x" data-eldel="${cat.id}|${x.id}" aria-label="삭제">✕</button></div>`).join('')}
     <div class="bar"><button class="b sm" data-eladd="${cat.id}">+ ${esc(cat.name)} 추가</button><button class="b sm x" data-catdel="${cat.id}">분류 삭제</button></div></section>`}).join('')}
   </div>
-  <div class="bar"><button class="b" data-act="addCat">+ 분류 추가 (예: 장비, 인챈트)</button></div>
-  <p class="note">분류는 모든 캐릭터가 같이 쓰고, 내용은 캐릭터별로 따로 저장됩니다. 현재 스탯 숫자는 '내 정보'에서 캡처로 읽고, '목표 스탯'에서 권장 수치와 비교하세요.</p>`}
+  <div class="bar"><button class="b" data-act="addCat">+ 분류 추가 (예: 의상, 탈것)</button></div>
+  <p class="note">'분류 추가'로 만든 칸(소울스트림·기타 등)은 이름만 모든 캐릭터에 같이 생기고, 안에 적는 내용은 캐릭터마다 따로 저장됩니다.</p>`}
 
 // ---- 설정·백업 ----
 function renderData(){return `<div class="grid">
@@ -4312,6 +4353,8 @@ const sp=v=>v.split('|');
 function addItem(cid){const el=document.getElementById('ci-'+cid);const v=el?.value.trim();if(!v)return;S.cols.find(x=>x.id===cid).items.push({id:uid(),name:v,done:false});save();render();setTimeout(()=>document.getElementById('ci-'+cid)?.focus(),20)}
 document.addEventListener('keydown',e=>{const el=e.target;if(e.key!=='Enter'||e.isComposing)return;if(el.dataset?.addiIn){e.preventDefault();addItem(el.dataset.addiIn)}else if(el.id==='s3new'){e.preventDefault();document.querySelector('[data-act=addS3todo]').click()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog]');if(!b||b.closest('dialog'))return;const ds=b.dataset;
+  if(ds.petdel){const g=gearOf(cur().id);g.pets=g.pets.filter(x=>x.id!==ds.petdel);save();render();return}
+  if(ds.gidel){const g=gearOf(cur().id);g.gemInv=g.gemInv.filter(x=>x.id!==ds.gidel);save();render();return}
   if(ds.srvdel){S.servers=S.servers.filter(s=>s.id!==ds.srvdel);save();render();return}
   if(ds.eladd){(elems(cur().id)[ds.eladd]??=[]).push({id:uid(),n:'',g:'',m:''});save();render();return}
   if(ds.eldel){const [c,i]=sp(ds.eldel);elems(cur().id)[c]=(elems(cur().id)[c]||[]).filter(x=>x.id!==i);save();render();return}
@@ -4357,6 +4400,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog
   if(a==='addServer')ask('새 서버 이름','추가',v=>{if(!v)return;S.servers.push({id:uid(),name:v});save();render()},'예: 데이안');
   if(a==='editHW'){editHW=!editHW;render()}
   if(a==='resetHW')ask(`${cur().name}의 이번 일간·주간 체크를 모두 지울까요?`,'초기화',()=>{delete S.checks[cur().id];save();render()});
+  if(a==='addPet'){gearOf(cur().id).pets.push({id:uid(),n:'',lv:'',eq:!gearOf(cur().id).pets.length,m:''});save();render()}
+  if(a==='addGemInv'){gearOf(cur().id).gemInv.push({id:uid(),n:'',cnt:'',m:''});save();render()}
   if(a==='addCat')ask('새 분류 이름','추가',v=>{if(!v)return;S.elemCats.push({id:uid(),name:v});save();render()},'예: 장비');
   if(a==='exportCfg'){exportCfg()}
   if(a==='copyCfg'){const j=JSON.stringify(CFG,null,1);const t=$('#admjson');t.hidden=false;t.value=j;navigator.clipboard?.writeText(j).then(()=>$('#admmsg').textContent='설정 JSON을 복사했습니다.',()=>{})}
@@ -4397,6 +4442,12 @@ document.addEventListener('input',e=>{const el=e.target,ds=el.dataset,v=el.value
   else if(ds.tg){targets()[ds.tg]=v===''?'':num(v);soft='stat'}
   else if(ds.sv||ds.sf==='name'){const x=sources().find(y=>y.id===el.closest('[data-sid]').dataset.sid);if(ds.sv){x.val??={};x.val[ds.sv]=v===''?'':num(v)}else x.name=v;soft='stat'}
   else if(ds.cn){S.chars.find(x=>x.id===ds.cn).name=v;renderTop()}
+  else if(ds.gp){const [id,f]=sp(ds.gp);piece(gearOf(cur().id),id)[f]=v;if(f==='rune'){const d=PIECES.find(x=>x.id===id),u=useOf(S.job[cur().id]||'',d.part,v),b=document.querySelector(`[data-use="${id}"]`);if(b){b.className='use '+(u>=50?'hi':u==null?'lo':'');b.textContent=!v.trim()?'':u==null?'추천 목록 없음':`채용 ${u}%`}}if(f==='rune'||f==='ench'){const gs=$('#gearSum');if(gs)gs.innerHTML=gearSummary(gearOf(cur().id))}}
+  else if(ds.gem){const [id,i]=sp(ds.gem);piece(gearOf(cur().id),id).gems[+i]=v;const gs=$('#gearSum');if(gs)gs.innerHTML=gearSummary(gearOf(cur().id))}
+  else if(ds.gf){gearOf(cur().id)[ds.gf]=v}
+  else if(ds.art){const [i,f]=sp(ds.art);gearOf(cur().id).arts[+i][f]=v}
+  else if(ds.pet){const x=gearOf(cur().id).pets.find(y=>y.id===el.closest('[data-petid]').dataset.petid);if(x)x[ds.pet]=v}
+  else if(ds.gi){const x=gearOf(cur().id).gemInv.find(y=>y.id===el.closest('[data-giid]').dataset.giid);if(x)x[ds.gi]=v}
   else if(ds.srvn){S.servers.find(s=>s.id===ds.srvn).name=v;renderTop()}
   else if(ds.rn||ds.rg){const id=ds.rn||ds.rg;const r=(eq().runes[id]??={});if(ds.rn)r.n=v;else r.g=v}
   else if(ds.eqf){eq()[ds.eqf]=v}
@@ -4423,6 +4474,9 @@ document.addEventListener('change',e=>{const el=e.target,ds=el.dataset;
   if(el.matches('[data-cfgopen]')){cfgEdit(c=>{c['시즌3']['오픈일']=el.value});return}
   if(ds.cfgk){cfgEdit(c=>{c[ds.cfgk]=el.value});return}
   if(el.matches('[data-job]')){S.job[cur().id]=el.value;save();render();return}
+  if(ds.gemn){piece(gearOf(cur().id),ds.gemn).gemN=+el.value;save();render();return}
+  if(ds.artc!==undefined){gearOf(cur().id).arts[+ds.artc].col=el.value;save();return}
+  if(el.matches('[data-peteq]')){const x=gearOf(cur().id).pets.find(y=>y.id===el.closest('[data-petid]').dataset.petid);if(x){x.eq=el.checked;save();render()}return}
   if(ds.rn){const sl=S.runeSlots.find(s=>s.id===ds.rn),u=useOf(S.job[cur().id]||'',sl?.part,el.value),b=el.parentElement.querySelector('.use');if(b){b.className='use '+(u>=50?'hi':u==null?'lo':'');b.textContent=!el.value.trim()?'':u==null?'추천 목록 없음':`채용 ${u}%`}return}
   if(ds.slotn){const pt=ds.slotn,n=Math.max(0,Math.min(10,parseInt(el.value)||0));const cur_=S.runeSlots.filter(s=>s.part===pt);let rest=S.runeSlots.filter(s=>s.part!==pt);const keep=cur_.slice(0,n);while(keep.length<n)keep.push({id:uid(),part:pt});keep.forEach((s,i)=>s.label=n>1?`${pt} ${i+1}`:pt);
     const order=['무기','엠블럼','장신구','방어구'];S.runeSlots=[...rest,...keep].sort((a,b)=>order.indexOf(a.part)-order.indexOf(b.part));save();render();return}
