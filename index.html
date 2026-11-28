@@ -131,7 +131,7 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
   <nav class="tabs" id="tabs">
     <button class="tab" data-t="me">내 정보</button>
     <button class="tab" data-t="hw">숙제</button>
-    <button class="tab" data-t="bt">물물교환</button>
+    <button class="tab" data-t="bt">물물교환·임무</button>
     <button class="tab" data-t="gear">세팅</button>
     <button class="tab" data-t="stat">목표 스탯</button>
     <button class="tab" data-t="s3">시즌3 준비</button>
@@ -157,8 +157,7 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     체크로 고른 뒤 '공유용 index.html 내려받기'로 새 파일을 받을 수 있습니다.
   ============================================================
 -->
-<script id="mobi-config" type="application/json">
-{
+<script id="mobi-config" type="application/json">{
  "제목": "모비 도우미",
  "부제": "마비노기 모바일 숙제 · 룬 · 스탯",
  "공지": "",
@@ -493,7 +492,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "246",
-   "세공": "강타·방해·이동 / 강타·방해·생존 (2줄은 강타·방해)"
+   "세공": "강타·방해·이동 / 강타·방해·생존 (2줄은 강타·방해)",
+   "세공_컨닝": "강타 › 방해 › 이동 · 2줄은 강타·방해",
+   "개조_컨닝": "246"
   },
   "대검전사": {
    "groups": [
@@ -626,7 +627,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "456 권장 / 156 대안",
-   "세공": "강타=보조·보조쿨>강타쿨"
+   "세공": "강타=보조·보조쿨>강타쿨",
+   "세공_컨닝": "강타 › 보조 › 강타쿨·보조쿨",
+   "개조_컨닝": "156"
   },
   "검술사": {
    "groups": [
@@ -764,7 +767,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "456",
-   "세공": "강타 > 보조 > 이동 (2줄은 강타·보조)"
+   "세공": "강타 > 보조 > 이동 (2줄은 강타·보조)",
+   "세공_컨닝": "강타 › 보조 › 이동 · 2줄은 강타·보조",
+   "개조_컨닝": "456"
   },
   "기사": {
    "groups": [
@@ -889,7 +894,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "156",
-   "세공": "강타 > 보조 > 연타"
+   "세공": "강타 > 보조 > 연타",
+   "세공_컨닝": "강타 › 보조 › 연타",
+   "개조_컨닝": "156"
   },
   "궁수": {
    "groups": [
@@ -1014,7 +1021,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "156",
-   "세공": "연타 > 강타 > 방해 (2줄은 연타·강타)"
+   "세공": "연타 > 강타 > 방해 (2줄은 연타·강타)",
+   "세공_컨닝": "연타 › 강타 › 방해 · 2줄은 연타·강타",
+   "개조_컨닝": "156"
   },
   "석궁사수": {
    "groups": [
@@ -1139,7 +1148,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "34 + 1/2/6 중 하나",
-   "세공": "강타 > 원소 > 연타"
+   "세공": "강타 > 원소 > 연타",
+   "세공_컨닝": "원소 › 강타 › 연타 · 2줄은 원소·강타",
+   "개조_컨닝": "34 + 1/2/6"
   },
   "장궁병": {
    "groups": [
@@ -1264,7 +1275,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "23 + 6 또는 4",
-   "세공": "강타·방해·연타"
+   "세공": "강타·방해·연타",
+   "세공_컨닝": "강타·방해·연타",
+   "개조_컨닝": "23 6,4"
   },
   "마법사": {
    "groups": [
@@ -1393,7 +1406,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "123",
-   "세공": "원소·방해·강타"
+   "세공": "원소·방해·강타",
+   "세공_컨닝": "원소·방해·강타",
+   "개조_컨닝": "123"
   },
   "화염술사": {
    "groups": [
@@ -1531,7 +1546,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "136",
-   "세공": "원소·강타 > 연타·방해"
+   "세공": "원소·강타 > 연타·방해",
+   "세공_컨닝": "원소·강타 › 연타·방해",
+   "개조_컨닝": "136"
   },
   "빙결술사": {
    "groups": [
@@ -1656,7 +1673,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "456",
-   "세공": "원소 > 소환 > 생존 > 강타"
+   "세공": "원소 > 소환 > 생존 > 강타",
+   "세공_컨닝": "원소 › 소환 › 생존 › 강타",
+   "개조_컨닝": "456"
   },
   "전격술사": {
    "groups": [
@@ -1797,7 +1816,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "245",
-   "세공": "원소 > 강타 > 보조"
+   "세공": "원소 > 강타 > 보조",
+   "세공_컨닝": "원소 › 강타 › 보조",
+   "개조_컨닝": "245"
   },
   "힐러": {
    "groups": [
@@ -1922,7 +1943,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "345",
-   "세공": "보조·연타 > 보조쿨·소환"
+   "세공": "보조·연타 > 보조쿨·소환",
+   "세공_컨닝": "보조·연타 › 보조쿨·소환",
+   "개조_컨닝": "345"
   },
   "사제": {
    "groups": [
@@ -2047,7 +2070,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "235",
-   "세공": "강타 > 보조 > 방해"
+   "세공": "강타 > 보조 > 방해",
+   "세공_컨닝": "강타 › 보조 › 방해",
+   "개조_컨닝": "235"
   },
   "수도사": {
    "groups": [
@@ -2172,7 +2197,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "123",
-   "세공": "보조 > 연타 > 이동"
+   "세공": "보조 > 연타 > 이동",
+   "세공_컨닝": "보조 › 연타 › 이동",
+   "개조_컨닝": "123"
   },
   "암흑술사": {
    "groups": [
@@ -2297,7 +2324,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "135",
-   "세공": "방해 > 소환 > 보조"
+   "세공": "방해 > 소환 > 보조",
+   "세공_컨닝": "방해 › 소환 › 보조",
+   "개조_컨닝": "135"
   },
   "음유시인": {
    "groups": [
@@ -2422,7 +2451,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "346",
-   "세공": "방해 > 보조 > 강타·연타"
+   "세공": "방해 > 보조 > 강타·연타",
+   "세공_컨닝": "방해 › 보조 › 강타·연타",
+   "개조_컨닝": "346"
   },
   "댄서": {
    "groups": [
@@ -2551,7 +2582,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "356(고정) / 135(오토)",
-   "세공": "연이강 > 연이보 > 이보강 >= 연보강 > 연이 > 연강 > 연보"
+   "세공": "연이강 > 연이보 > 이보강 >= 연보강 > 연이 > 연강 > 연보",
+   "세공_컨닝": "이동 › 연타·강타 › 보조",
+   "개조_컨닝": "35 1/6"
   },
   "악사": {
    "groups": [
@@ -2676,7 +2709,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "345",
-   "세공": "방해 > 강타 > 보조 ≥ 연타"
+   "세공": "방해 > 강타 > 보조 ≥ 연타",
+   "세공_컨닝": "방해·강타·연타",
+   "개조_컨닝": "345"
   },
   "도적": {
    "groups": [
@@ -2813,7 +2848,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "34 + 1 또는 2",
-   "세공": "방해 > 강타 > 이동"
+   "세공": "방해 > 강타 > 이동",
+   "세공_컨닝": "방해 › 강타 › 이동",
+   "개조_컨닝": "34 1/2"
   },
   "격투가": {
    "groups": [
@@ -2955,7 +2992,9 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "456 >= 245 > 145 (4·5 필수, 나머지 자유)",
-   "세공": "강타·이동·보조"
+   "세공": "강타·이동·보조",
+   "세공_컨닝": "강타·이동·보조",
+   "개조_컨닝": "45 6/1"
   },
   "듀얼블레이드": {
    "groups": [
@@ -3093,11 +3132,35 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ]
    ],
    "개조": "145",
-   "세공": "연타 > 이동·보조·강타"
+   "세공": "연타 > 이동·보조·강타",
+   "세공_컨닝": "연타 › 이동·보조·강타",
+   "개조_컨닝": "145"
   }
  },
  "권장스탯": {
   "전사": [
+   {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "스킬 위력",
+      4900,
+      "4,900 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(스킬 위력)을 최대로 받는 최소치 4,900. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 브레이크. 특수 옵션: 브레이크 익스텐드 시 받는 피해 증가 20%."
+   },
    {
     "n": "추추타 세팅 (11월)",
     "k": "댓글",
@@ -3152,6 +3215,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
   ],
   "대검전사": [
    {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "강타 강화",
+      4294,
+      "4,294 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(강타 강화)을 최대로 받는 최소치 4,294. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 강타 강화. 특수 옵션: 브레이크 1칸."
+   },
+   {
     "n": "브익·치비 메타",
     "k": "댓글",
     "src": [
@@ -3199,6 +3284,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
    }
   ],
   "검술사": [
+   {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "연타 강화",
+      4850,
+      "4,850 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(연타 강화)을 최대로 받는 최소치 4,850. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 치명타."
+   },
    {
     "n": "노스트레스 (추가타 50% 이상)",
     "k": "공략글",
@@ -3257,6 +3364,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
   ],
   "기사": [
    {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "빠른 스킬",
+      5000,
+      "5,000 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(빠른 스킬)을 최대로 받는 최소치 5,000. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 추가타. 특수 옵션: 브레이크 익스텐드 시 받는 피해 증가 20%."
+   },
+   {
     "n": "추천",
     "k": "댓글",
     "src": [
@@ -3287,6 +3416,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
    }
   ],
   "궁수": [
+   {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "연타 강화",
+      4294,
+      "4,294 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(연타 강화)을 최대로 받는 최소치 4,294. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 연타 강화."
+   },
    {
     "n": "추천",
     "k": "댓글",
@@ -3319,6 +3470,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
   ],
   "석궁사수": [
    {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "스킬 위력",
+      4900,
+      "4,900 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(스킬 위력)을 최대로 받는 최소치 4,900. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 연타 강화."
+   },
+   {
     "n": "추천 (의견 적음)",
     "k": "댓글",
     "src": [
@@ -3346,6 +3519,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
   ],
   "장궁병": [
    {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "강타 강화",
+      4850,
+      "4,850 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(강타 강화)을 최대로 받는 최소치 4,850. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 치명타."
+   },
+   {
     "n": "방향만 있음",
     "k": "댓글",
     "src": [
@@ -3357,6 +3552,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
    }
   ],
   "마법사": [
+   {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "빠른 스킬",
+      5000,
+      "5,000 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(빠른 스킬)을 최대로 받는 최소치 5,000. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 광역 강화."
+   },
    {
     "n": "카브락 매어·일반",
     "k": "공략글+댓글",
@@ -3377,6 +3594,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
    }
   ],
   "화염술사": [
+   {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "스킬 위력",
+      4900,
+      "4,900 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(스킬 위력)을 최대로 받는 최소치 4,900. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 광역 강화. 특수 옵션: 치명타 확률 10%."
+   },
    {
     "n": "추천",
     "k": "댓글",
@@ -3429,6 +3668,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
   ],
   "빙결술사": [
    {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "스킬 위력",
+      4900,
+      "4,900 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(스킬 위력)을 최대로 받는 최소치 4,900. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 광역 강화. 특수 옵션: 브레이크 익스텐드 시 받는 피해 증가 20%."
+   },
+   {
     "n": "추천",
     "k": "댓글",
     "src": [
@@ -3449,6 +3710,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
    }
   ],
   "전격술사": [
+   {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "강타 강화",
+      4294,
+      "4,294 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(강타 강화)을 최대로 받는 최소치 4,294. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 강타 강화. 특수 옵션: 추가타 10%."
+   },
    {
     "n": "추천",
     "k": "댓글",
@@ -3480,6 +3763,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
   ],
   "힐러": [
    {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "스킬 위력",
+      4900,
+      "4,900 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(스킬 위력)을 최대로 받는 최소치 4,900. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 빠른 스킬."
+   },
+   {
     "n": "추천",
     "k": "댓글",
     "src": [
@@ -3508,6 +3813,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
    }
   ],
   "사제": [
+   {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "강타 강화",
+      4850,
+      "4,850 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(강타 강화)을 최대로 받는 최소치 4,850. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 빠른 스킬. 특수 옵션: 아군 이동 속도 + 최종 피해 5%."
+   },
    {
     "n": "추천",
     "k": "댓글",
@@ -3542,6 +3869,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
   ],
   "수도사": [
    {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "빠른 스킬",
+      5000,
+      "5,000 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(빠른 스킬)을 최대로 받는 최소치 5,000. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 스킬 위력. 특수 옵션: 아군 이동 속도 + 받는 피해 감소 10%."
+   },
+   {
     "n": "방향만 있음",
     "k": "댓글",
     "src": [
@@ -3559,6 +3908,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
    }
   ],
   "암흑술사": [
+   {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "연타 강화",
+      4850,
+      "4,850 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(연타 강화)을 최대로 받는 최소치 4,850. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 브레이크. 특수 옵션: 치명타 확률 10% + 브레이크 저항."
+   },
    {
     "n": "기갱 세팅",
     "k": "공략글",
@@ -3614,6 +3985,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
   ],
   "음유시인": [
    {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "연타 강화",
+      4850,
+      "4,850 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(연타 강화)을 최대로 받는 최소치 4,850. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 광역 강화."
+   },
+   {
     "n": "어비스 기준",
     "k": "댓글",
     "src": [
@@ -3644,6 +4037,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
   ],
   "댄서": [
    {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "연타 강화",
+      4850,
+      "4,850 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(연타 강화)을 최대로 받는 최소치 4,850. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 빠른 스킬."
+   },
+   {
     "n": "참고 (의견 적음)",
     "k": "댓글",
     "src": [
@@ -3670,6 +4085,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
    }
   ],
   "악사": [
+   {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "스킬 위력",
+      4900,
+      "4,900 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(스킬 위력)을 최대로 받는 최소치 4,900. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 빠른 스킬. 특수 옵션: 캐스팅 속도 10%, 스킬 사용 속도 10%."
+   },
    {
     "n": "일반",
     "k": "댓글",
@@ -3713,6 +4150,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
    }
   ],
   "도적": [
+   {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "연타 강화",
+      4850,
+      "4,850 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(연타 강화)을 최대로 받는 최소치 4,850. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 추가타."
+   },
    {
     "n": "시즌2 도적 가이드",
     "k": "공략글",
@@ -3762,6 +4221,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
   ],
   "격투가": [
    {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "강타 강화",
+      4850,
+      "4,850 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(강타 강화)을 최대로 받는 최소치 4,850. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 스킬 위력. 특수 옵션: 직접 피해(치명타 확정)."
+   },
+   {
     "n": "시즌2 추천",
     "k": "공략글",
     "src": [
@@ -3793,6 +4274,28 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
    }
   ],
   "듀얼블레이드": [
+   {
+    "n": "종합 시트 V2.99 (6월)",
+    "k": "시트",
+    "src": [
+     "https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1106566",
+     "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing"
+    ],
+    "date": "06/25",
+    "v": [
+     [
+      "연타 강화",
+      4850,
+      "4,850 이상"
+     ],
+     [
+      "치명타",
+      8000,
+      "8,000 이상"
+     ]
+    ],
+    "note": "시즌스킬 '보조스탯 비례 옵션'(연타 강화)을 최대로 받는 최소치 4,850. 시트 정리: 해당 스탯 5,000 (연타·강타 직업은 응원 카드로 4,850, 스킬 위력 직업은 음식 +100으로 4,900, 대검·궁수·전격은 파티 보너스 포함 4,300) → 치명타 8,000 이상 → 나머지는 추가타. 파티 4인 보너스 스탯: 콤보 강화."
+   },
    {
     "n": "추추타 세팅",
     "k": "공략글",
@@ -3865,6 +4368,120 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
    "강치냥이",
    "라쿤"
   ]
+ },
+ "마도저항표": {
+  "출처": "https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing",
+  "행": [
+   [
+    "일반/심층",
+    "",
+    0,
+    0
+   ],
+   [
+    "룬다 어비스",
+    "입문",
+    0,
+    1000
+   ],
+   [
+    "룬다 어비스",
+    "어려움",
+    1000,
+    1600
+   ],
+   [
+    "룬다 어비스",
+    "매우 어려움",
+    2200,
+    2700
+   ],
+   [
+    "룬다 어비스",
+    "매우 어려움2",
+    2500,
+    3000
+   ],
+   [
+    "룬다 어비스",
+    "지옥1",
+    3500,
+    4400
+   ],
+   [
+    "룬다 어비스",
+    "지옥2",
+    6000,
+    6600
+   ],
+   [
+    "룬다 어비스",
+    "지옥3",
+    7200,
+    7800
+   ],
+   [
+    "룬다 어비스",
+    "지옥4",
+    8500,
+    9000
+   ],
+   [
+    "레이드 카브락",
+    "입문",
+    2000,
+    2500
+   ],
+   [
+    "레이드 카브락",
+    "어려움",
+    3100,
+    3700
+   ],
+   [
+    "레이드 카브락",
+    "매우 어려움",
+    3900,
+    4400
+   ],
+   [
+    "레이드 에이렐",
+    "매우 어려움",
+    3000,
+    3500
+   ],
+   [
+    "레이드 적월의 스카스",
+    "매우 어려움",
+    3400,
+    4000
+   ],
+   [
+    "나이트메어/드릴",
+    "25 구역",
+    6800,
+    7800
+   ]
+  ],
+  "메모": "룬 1개 마도저항: 잔영 140~420, 해연 420~840 (무기는 2배). 3,000 = 10성 10개 / 4,400 = 잔영 10개(최저) / 7,200 = 잔영 10개(최고) = 해연 10개(최저) / 10,000 = 해연 10개(최고). 시뮬레이터: https://mobilay.kr/calculator/magic-resistance"
+ },
+ "보석세공순위": {
+  "격투가": [
+   [
+    "#강타 대미지",
+    "#이동 대미지"
+   ],
+   [
+    "#보조 대미지"
+   ],
+   [
+    "#강타 쿨감",
+    "#이동 쿨감"
+   ],
+   [
+    "#방해 대미지"
+   ]
+  ]
  }
 }
 </script>
@@ -3933,7 +4550,7 @@ function migrate(){if(!S.hw){const old=S.tasks||{};S.hw=[];const acct=/캐시샵
    S.hwChk={};for(const cid of Object.keys(S.checks||{})){const ch=S.chars.find(x=>x.id===cid);if(!ch)continue;for(const [kind,o] of Object.entries(S.checks[cid]||{})){if(!o?.done)continue;
      for(const [tid,n] of Object.entries(o.done)){const t=S.hw.find(x=>x.id===tid);if(!t||!n)continue;const key=t.scope==='acct'?'acct':ch.id;const m=(S.hwChk[key]??={});const cyc=t.cyc;if(!m[cyc]||m[cyc].p!==o.period)m[cyc]={p:o.period,done:{}};m[cyc].done[tid]=Math.max(m[cyc].done[tid]||0,n)}}}
    S.hwSkip??={}}
-  S.hwSkip??={};S.hwChk??={};S.bt??=btSeed();S.mat??={};S.goals??=[];
+  S.hwSkip??={};S.hwChk??={};S.bt??=btSeed();S.mb??=mbSeed();S.mat??={};S.goals??=[];
 S.tasks.shop??=[T('모험가 길드 보급상점 (1차 판매분 먼저)'),T('마물 퇴치 증표 교환'),T('에린 여정 상점 (12/16 종료 전)')];
   S.s3??={todo:S3_TODO.map(t=>({id:uid(),name:t})),done:{},res:{}};
   S.raids??={memo:{},log:{}};
@@ -4127,7 +4744,7 @@ function btDefStr(){return `티르코네일|노라|말콤의 폭신한 양털 �
 반호르|길모어|최상급 목재 x10|최상급 실크 x5|1
 반호르|이비|정성이 담긴 꽃다발|낙엽 나방 x10|1`}
 function btSeed(){return btDefStr().split('\n').map(l=>{const [town,npc,give,get,lim]=l.split('|');return {id:uid(),town,npc,give,get,lim:+lim||1,cyc:+lim?'daily':'once',fav:false}})}
-const parseMat=t=>String(t||'').split(/\n|,|\+(?=\s)/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.*?)\s*[x×*]\s*(\d+)\s*$/i);return m?{n:m[1].trim(),c:+m[2]}:{n:x,c:1}});
+const parseMat=t=>String(t||'').split(/\n|,|\s\+\s/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.*?)\s*[x×*]\s*(\d+)\s*$/i);return m?{n:m[1].trim(),c:+m[2]}:{n:x,c:1}});
 const btKey=c=>S.btScope==='char'?c.id:'acct';
 const btMax=t=>t.cyc==='once'?1:t.lim;
 const btCnt=(t,c)=>Math.min(hwDone('bt:'+btKey(c),t.cyc)[t.id]||0,btMax(t));
@@ -4142,12 +4759,13 @@ function btToday(){const c=cur(),l=S.bt.filter(t=>t.fav);if(!l.length)return '<p
 function matNeeds(){const c=cur(),N={},add=(n,v,src,left)=>{const o=(N[n]??={n,full:0,left:0,src:new Set()});o.full+=v;o.left+=left;o.src.add(src)};
   const days=S.btSpan==='week'?7:1;
   for(const t of S.bt.filter(x=>x.fav)){const m=btMax(t),rem=m-btCnt(t,c),mul=t.cyc==='once'?1:days;for(const g of parseMat(t.give))add(g.n,g.c*m*mul,'물물교환: '+t.npc,g.c*(rem+(t.cyc==='once'?0:m*(days-1))))}
+  for(const t of (S.mb||[]).filter(x=>x.fav)){const rem=t.max-mbCnt(t,c);for(const g of parseMat(t.mats))add(g.n,g.c,'임무: '+t.name,g.c*rem/t.max)}
   for(const g of S.goals||[]){if(!(g.name||'').trim())continue;const q=num(g.qty)||1;for(const x of parseMat(g.mats))add(x.n,x.c*q,'제작: '+g.name,x.c*q)}
   for(const t of S.bt.filter(x=>x.fav))for(const g of parseMat(t.get))if(N[g.n])N[g.n].gain=(N[g.n].gain||0)+g.c*btMax(t)*(t.cyc==='once'?1:days);
   return Object.values(N).sort((a,b)=>a.n.localeCompare(b.n,'ko'))}
 function btMatBox(){const L=matNeeds();if(!L.length)return '<p class="empty">고른 물물교환이나 제작 목표가 없습니다.</p>';const M=S.mat??={};
   const lack=L.filter(o=>num(M[o.n])<o.left).length;
-  return `<p class="note" style="margin-top:0">${lack?`<b style="color:var(--coral)">${lack}가지 재료가 부족합니다.</b>`:'<b style="color:var(--teal)">재료가 모두 있습니다.</b>'} '남은 교환·제작에 필요'는 오늘 이미 체크한 교환을 뺀 양입니다. 보유 수량은 계정 공통으로 저장됩니다. '교환으로 얻음'은 고른 다른 교환에서 그 재료를 받는 양입니다.</p>
+  return `<p class="note" style="margin-top:0">${lack?`<b style="color:var(--coral)">${lack}가지 재료가 부족합니다.</b>`:'<b style="color:var(--teal)">재료가 모두 있습니다.</b>'} '남은 교환·제작에 필요'는 오늘 체크한 교환과 이번 주 끝낸 임무를 뺀 양입니다. 임무 재료는 하루·일주일 보기와 상관없이 이번 주(3회) 기준입니다. 보유 수량은 계정 공통으로 저장됩니다. '교환으로 얻음'은 고른 다른 교환에서 그 재료를 받는 양입니다.</p>
   <div class="over"><table><thead><tr><th>재료</th><th class="n">${S.btSpan==='week'?'일주일':'하루'} 전체</th><th class="n">남은 교환·제작에 필요</th><th class="n">보유</th><th class="n">부족</th><th>어디에 쓰는지</th><th class="n">교환으로 얻음</th></tr></thead><tbody>
   ${L.map(o=>{const h=num(M[o.n]),d=o.left-h;return `<tr><td><b>${esc(o.n)}</b></td><td class="n">${fmt(o.full)}</td><td class="n">${fmt(o.left)}</td><td class="n"><input type="number" min="0" value="${M[o.n]??''}" data-mat="${esc(o.n)}" style="width:84px" aria-label="${esc(o.n)} 보유"></td><td class="n">${d>0?`<span class="lack">${fmt(d)}</span>`:'<span class="okc">충분</span>'}</td><td class="note" style="margin:0;white-space:normal">${esc([...o.src].join(', '))}</td><td class="n">${o.gain?fmt(o.gain):''}</td></tr>`}).join('')}</tbody></table></div>`}
 function btGoals(){const G=S.goals??=[];
@@ -4161,6 +4779,7 @@ function btListRows(){const q=(S.btQ||'').trim(),tw=S.btTown||'';const ed=!!wind
 function renderBT(){const towns=[...new Set(S.bt.map(t=>t.town))];
   return `<section class="card"><div class="head"><h2>오늘 할 물물교환</h2><span class="bar" style="margin:0"><select data-btscope aria-label="체크 범위"><option value="acct" ${S.btScope!=='char'?'selected':''}>계정 공통으로 체크</option><option value="char" ${S.btScope==='char'?'selected':''}>캐릭터별로 체크</option></select></span></div>
    ${btToday()}<p class="note">NPC 이름이나 교환 내용을 누르면 한 번에 완료·해제됩니다. 횟수가 많은 교환은 −/+ 버튼으로 셉니다.</p></section>
+  ${renderMB()}
   <section class="card" style="margin-top:18px"><div class="head"><h2>필요한 재료</h2><span class="bar" style="margin:0"><button class="b sm ${S.btSpan!=='week'?'pri':''}" data-btspan="day">하루</button><button class="b sm ${S.btSpan==='week'?'pri':''}" data-btspan="week">일주일</button></span></div><div id="matBox">${btMatBox()}</div></section>
   <section class="card" style="margin-top:18px"><h2>제작 목표</h2><p class="sub">만들려는 것과 1개당 재료를 적으면 위 '필요한 재료'에 더해집니다.</p><div id="glBox">${btGoals()}</div></section>
   <section class="card" style="margin-top:18px"><div class="head"><h2>전체 물물교환 목록</h2><button class="b sm ${window.__btEd?'pri':''}" data-act="btEd">${window.__btEd?'편집 완료':'목록 편집'}</button></div>
@@ -4168,6 +4787,71 @@ function renderBT(){const towns=[...new Set(S.bt.map(t=>t.town))];
    <div id="btList" style="margin-top:8px">${btListRows()}</div>
    ${window.__btEd?'<div class="bar"><button class="b sm" data-act="btAdd">+ 교환 추가</button><button class="b sm x" data-act="btReset">기본 목록으로 되돌리기</button></div>':''}
    <p class="note">기본 목록은 <a href="${BT_SRC}" target="_blank" rel="noopener">인벤 'NPC 물물교환 총정리'</a>(2025년 4월)를 옮긴 것입니다. 원문에서 구분이 불분명한 몇 줄은 뺐고, 시즌2 이후 바뀐 내용은 반영되지 않았을 수 있습니다. 다르면 '목록 편집'에서 고쳐 주세요. 하루 횟수 0은 계정 1회입니다.</p></section>`}
+
+// ---- 임무게시판 (주간) ----
+const MB_SRC_NOTE='보내 주신 임무게시판 정리표 기준';
+function mbDefStr(){return `티르코네일|요리|달걀프라이|달걀프라이 만들기 ×5|달걀 x15, 소금 x15|요리|171
+티르코네일|채집|거미줄|거미줄 보유 10개|거미줄 x30|일상 채집|171
+티르코네일|채집|양털|양털 보유 20개|양털 x60|양털 깎기|225
+티르코네일|채집|블러디 허브|블러디 허브 보유 20개|블러디 허브 x60|약초 채집|171
+티르코네일|채집|밀|밀 보유 10개|밀 x30|추수|171
+티르코네일|채집|감자|감자 보유 10개|감자 x30|호미질|171
+티르코네일|제작|전문 캠프파이어 키트|전문 캠프파이어 키트 만들기 3번|나뭇가지 x45, 상급 통나무+ x36, 돌멩이 x90|핸디크래프트|266
+티르코네일|제작|마법 유탄 부품|마법 유탄 부품 만들기 2번|분해된 장비 부품 x300, 마나 허브 x60, 협곡의 마나석 x6, 연금술 부스러기 x300|핸디크래프트|304
+던바튼|요리|사과 주스|사과 주스 만들기 ×5|사과 x60, 허브 x30, 물이 든 병 x15, 설탕 x30|요리|225
+던바튼|채집|쑥쑥 버섯|쑥쑥 버섯 보유 20개|쑥쑥 버섯 x60|약초 채집|225
+던바튼|채집|우유|우유 보유 10개|우유 x30|일상 채집|225
+던바튼|채집|철광석|철광석 보유 20개|철광석 x60|광석 캐기|171
+던바튼|채집|옥수수|옥수수 보유 10개|옥수수 x30|추수|171
+던바튼|채집|양파|양파 보유 10개|양파 x30|호미질|171
+던바튼|제작|크레센트 엣지소드|크레센트 엣지소드 만들기 2번|가죽+ x12, 강철괴 x12|대장 기술|341
+던바튼|제작|그랜드 크로스보우|그랜드 크로스보우 만들기 2번|목재+ x12, 강철괴 x12|목공|341
+던바튼|제작|로터스 힐링 완드|로터스 힐링 완드 만들기 2번|목재+ x12, 강철괴 x12|매직 크래프트|341
+콜헨|요리|조개찜|조개찜 만들기 ×5 (캠프파이어 불가)|조개 x150, 물이 든 병 x75, 레몬 x60, 허브 x45|요리|281
+콜헨|채집|화살꽃|화살꽃 보유 20개|화살꽃 x60|약초 채집|171
+콜헨|채집|달걀|달걀 보유 10개|달걀 x30|일상 채집|171
+콜헨|채집|상급 통나무+|상급 통나무+ 보유 20개|상급 통나무+ x60|나무 베기|281
+콜헨|채집|조개|조개 보유 10개|조개 x30|호미질|171
+콜헨|제작|사슬 갑옷 신발|사슬 갑옷 신발 만들기 2번|가죽+ x6, 강철괴 x12|중갑 제작|255
+콜헨|제작|두꺼운 가죽 갑옷 신발|두꺼운 가죽 갑옷 신발 만들기 2번|가죽+ x12, 강철괴 x6|경갑 제작|255
+콜헨|제작|두꺼운 전투복 신발|두꺼운 전투복 신발 만들기 2번|옷감+ x12, 강철괴 x6|천옷 제작|255
+반호르|채집|콩|콩 보유 10개|콩 x30|추수|198
+반호르|채집|파스닙|파스닙 보유 10개|파스닙 x30|호미질|198
+반호르|요리|통감자구이|통감자구이 만들기 ×5|감자 x60, 허브 x30, 설탕 x30|요리|225
+반호르|제작|론 엣지소드S|론 엣지소드S 만들기 2번|가죽+ x18, 합금강괴 x18|대장 기술|381
+반호르|제작|라이트 크로스보우S|라이트 크로스보우S 만들기 2번|상급 목재 x18, 강철괴 x18|목공|381
+반호르|제작|마블 힐링 완드S|마블 힐링 완드S 만들기 2번|상급 목재 x18, 강철괴 x18|매직 크래프트|381
+이멘마하|요리|마요네즈 고기볶음|마요네즈 고기볶음 만들기 ×5 (양배추는 이멘마하 호미질, 마요네즈는 달걀 50+식용유 10)|고기 x60, 양배추 x15, 마요네즈 x15|요리|225
+이멘마하|채집|쌀|쌀 보유 10개|쌀 x30|추수|213
+이멘마하|채집|호박|호박 보유 10개|호박 x30|호미질|213
+이멘마하|제작|비늘 갑옷 신발S|비늘 갑옷 신발S 만들기 2번|가죽+ x12, 합금강괴 x18|중갑 제작|290
+이멘마하|제작|가죽 갑옷 신발S|가죽 갑옷 신발S 만들기 2번|상급 가죽 x18, 강철괴 x12|경갑 제작|290
+이멘마하|제작|전투복 신발S|전투복 신발S 만들기 2번|상급 옷감 x18, 강철괴 x12|천옷 제작|290`}
+function mbSeed(){return mbDefStr().split('\n').map(l=>{const [town,kind,name,desc,mats,xp,x1]=l.split('|');return {id:uid(),town,kind,name,desc,mats,xp,x1:+x1,max:3,fav:false}})}
+const mbCnt=(t,c)=>Math.min(hwDone('mb:'+c.id,'weekly')[t.id]||0,t.max);
+const mbSet=(t,c,n)=>{hwDone('mb:'+c.id,'weekly')[t.id]=Math.max(0,Math.min(t.max,n))};
+const MBK={요리:'#e8f5e0',채집:'transparent',제작:'#e3e9fb'};
+function mbToday(){const c=cur(),l=S.mb.filter(t=>t.fav);if(!l.length)return '<p class="empty">아래 \'전체 임무 목록\'에서 ☆를 눌러 하는 임무를 고르세요.</p>';
+  const tot=l.length*3,got=l.reduce((a,t)=>a+mbCnt(t,c),0),r=tot?got/tot:1;const towns=[...new Set(l.map(t=>t.town))];
+  return `<div class="head" style="margin-top:0"><p class="sub" style="margin:0">${nextReset('weekly')} · ${esc(c.name)} 기준</p><span class="big">${Math.round(r*100)}%</span></div><div class="prog"><i style="width:${r*100}%"></i></div>
+  ${towns.map(tw=>`<h3 style="margin:12px 0 2px">${esc(tw)}</h3>${l.filter(t=>t.town===tw).map(t=>{const n=mbCnt(t,c);return `<div class="task ${n>=t.max?'done':''}"><span class="nm" data-mbt="${t.id}"><span class="tag">${esc(t.kind)}</span> <b>${esc(t.name)}</b> <span class="note" style="margin:0">${esc(t.desc)}</span></span><div class="pips">${Array.from({length:t.max},(_,i)=>`<button class="pip ${i<n?'on':''}" data-mbp="${t.id}|${i+1}" aria-label="${i+1}회">${i<n?'✓':''}</button>`).join('')}</div></div>`}).join('')}`).join('')}`}
+function mbListRows(){const tw=S.mbTown||'',ed=!!window.__mbEd;const L=S.mb.filter(t=>!tw||t.town===tw);
+  return `<div class="over"><table><thead><tr><th></th><th>마을</th><th>종류</th><th>임무</th><th>3회 재료 합계</th><th>보상 경험치 (1회)</th>${ed?'<th></th>':''}</tr></thead><tbody>${L.map(t=>`<tr style="background:${MBK[t.kind]||'transparent'}"><td><button class="b x" data-mbfav="${t.id}" style="color:${t.fav?'var(--coral)':'inherit'}" aria-label="고르기">${t.fav?'★':'☆'}</button></td><td>${esc(t.town)}</td><td>${esc(t.kind)}</td>
+   ${ed?`<td><input value="${esc(t.name)}" data-mbf="${t.id}|name"><input value="${esc(t.desc)}" data-mbf="${t.id}|desc" style="margin-top:4px"></td><td><input value="${esc(t.mats)}" data-mbf="${t.id}|mats" style="min-width:220px"></td><td>${esc(t.xp)} ${t.x1||''}</td><td><button class="b x" data-mbdel="${t.id}" aria-label="삭제">✕</button></td>`
+   :`<td><b>${esc(t.name)}</b><div class="note" style="margin:0">${esc(t.desc)}</div></td><td style="white-space:normal">${esc(t.mats)}</td><td>${esc(t.xp)} ${t.x1?fmt(t.x1):''}</td>`}</tr>`).join('')}</tbody></table></div>`}
+function renderMB(){const towns=[...new Set(S.mb.map(t=>t.town))];
+  return `<section class="card" style="margin-top:18px"><div class="head"><h2>임무게시판 (주간)</h2></div>${mbToday()}
+   <details style="margin-top:10px"><summary><b>임무게시판 규칙</b></summary><div class="note" style="white-space:normal">
+   · 스크롤 재고는 매주 월요일 06시에 바뀝니다. 산 스크롤은 기간제가 아니라 나중에 써도 됩니다.<br>
+   · 완료·납품은 그 스크롤을 산 마을 게시판에서만 됩니다.<br>
+   · 요리·제작 임무는 스크롤을 쓴 뒤에 만들어야 합니다(미리 만든 것은 안 됨). 채집 임무는 갖고 있던 재료로 납품됩니다.<br>
+   · 콜헨 조개찜을 뺀 요리는 캠프파이어에서도 만들 수 있습니다.<br>
+   · 1회 공통 보상: 모험가 포인트 30, 지역별 랜덤 재료 상자. 사냥터 토벌 임무는 목록에서 뺐습니다(4번 완료 시 바로 보상).</div></details>
+   <details style="margin-top:8px" ${window.__mbOpen?'open':''} id="mbAll"><summary><b>전체 임무 목록</b> <span class="note" style="margin:0">${S.mb.filter(t=>t.fav).length}개 고름</span></summary>
+    <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px"><select data-mbtown aria-label="마을"><option value="">모든 마을</option>${towns.map(t=>`<option ${S.mbTown===t?'selected':''}>${esc(t)}</option>`).join('')}</select><button class="b sm ${window.__mbEd?'pri':''}" data-act="mbEd">${window.__mbEd?'편집 완료':'목록 편집'}</button></div>
+    <div id="mbList" style="margin-top:8px">${mbListRows()}</div>
+    <div class="bar"><button class="b sm" data-act="mbAllFav">이 마을 전부 고르기</button>${window.__mbEd?'<button class="b sm" data-act="mbAdd">+ 임무 추가</button><button class="b sm x" data-act="mbReset">기본 목록으로 되돌리기</button>':''}</div>
+    <p class="note">기본 목록은 ${MB_SRC_NOTE}입니다. 고른 임무의 재료는 위 '필요한 재료'에 이번 주 남은 횟수만큼 더해집니다.</p></details></section>`}
 
 // ---- 룬 ----
 const runes=()=>(S.runes[cur().id]??=[]);
@@ -4290,6 +4974,28 @@ function softStat(el){const rec=curRec();const cb=$('#convBox');if(cb)cb.innerHT
   else{const b=$('#cmpBody');if(b)b.innerHTML=cmpStats(rec).map(s=>cmpRow(s,rec)).join('')}cmpSummary()}
 function cmpStats(rec){if(S.showAllStats)return S.stats;const f=S.stats.filter(s=>rec?.vals[s.name]||tgOf(s)!==null);return f.length?f:S.stats}
 
+
+// ---- 종합 시트: 마도저항표 ----
+function renderMado(){const T=CFG['마도저항표'];if(!T?.['행']?.length)return '';const st=S.stats.find(x=>x.name==='마도저항');const m=st?curEff(st):0;
+  return `<section class="card" style="margin-top:18px"><div class="head"><div><h2>콘텐츠별 마도저항</h2><p class="sub">내 마도저항 <b>${fmt(m)}</b> 기준</p></div></div>
+  <div class="over"><table><thead><tr><th>콘텐츠</th><th>난이도</th><th class="n">필요</th><th class="n">압도</th><th>내 상태</th></tr></thead><tbody>
+  ${T['행'].map(([c,d,need,over])=>`<tr><td>${esc(c)}</td><td>${esc(d)}</td><td class="n">${fmt(need)}</td><td class="n">${fmt(over)}</td><td>${m>=over?'<span class="okc">압도</span>':m>=need?`<span class="surplus" style="color:#b7791f">필요 충족 · 압도까지 ${fmt(over-m)}</span>`:`<span class="lack">필요까지 ${fmt(need-m)} 부족</span>`}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">수치 출처: <a href="${esc(T['출처']||'')}" target="_blank" rel="noopener">마비노기 모바일 종합 시트 V2.99</a>(에반갤, 2026년 6월). 시트 계산상 마도저항이 '압도' 수치보다 낮으면 공격 배율이 떨어지고, 일부 콘텐츠는 받는 피해가 늘어납니다. 시즌3 이후 콘텐츠는 들어 있지 않습니다.${T['메모']?'<br>'+esc(T['메모']):''}</p></section>`}
+// ---- 종합 시트: 보석 세공 점검 ----
+const GEMTAG=k=>{let m=k.match(/^(.+?) 스킬 대미지$/);if(m)return '#'+m[1]+' 대미지';m=k.match(/^(.+?) 스킬 재사용 대기 시간 감소$/);if(m)return '#'+m[1]+' 쿨감';return null};
+function gemRank(job){const own=(S.gemRank||{})[job];if(own&&own.trim())return {own:true,r:own.split('\n').map(l=>l.replace(/^\s*\d+\s*순위\s*[:：]?/,'').split(/[,·]/).map(x=>x.trim()).filter(Boolean).map(x=>x.startsWith('#')?x:'#'+x)).filter(a=>a.length)};const c=(CFG['보석세공순위']||{})[job];if(c)return {own:false,r:c,src:'종합 시트'};const t=PRESETS[job]?.['세공_컨닝'];if(t){const r=t.split('·  2줄')[0].split(/\s·\s2줄/)[0].split(/[›>]/).map(g=>g.split('·').map(x=>x.trim()).filter(Boolean).map(x=>x.endsWith('쿨')?'#'+x.slice(0,-1)+' 쿨감':'#'+x+' 대미지'));return {own:false,r,src:'컨닝페이퍼'}}return null}
+function renderGemCheck(g,job){const T={},cnt={};for(const d of PIECES){const q=piece(g,d.id);for(let i=0;i<q.gemN;i++)for(const f of parseFx(q.gemFx[i]||'')){if(!f.pct)continue;const t=GEMTAG(f.k);if(!t)continue;T[t]=(T[t]||0)+f.v;cnt[t]=(cnt[t]||0)+1}}
+  const R=gemRank(job),rankOf=t=>R?R.r.findIndex(a=>a.includes(t))+1:0;
+  const rows=Object.keys(T).sort((a,b)=>(rankOf(a)||99)-(rankOf(b)||99)||T[b]-T[a]);
+  const outN=R?rows.filter(t=>!rankOf(t)).reduce((a,t)=>a+cnt[t],0):0;
+  return `<section class="card" style="margin-top:18px"><h2>보석 세공 점검</h2><p class="sub">장착한 보석의 #태그 옵션을 모아 보고, 직업별 세공 순위와 비교합니다.</p>
+  ${(()=>{const P=PRESETS[job]||{};const L=[P['세공_컨닝']&&`컨닝페이퍼(10월): 세공 ${P['세공_컨닝']} · 개조 ${P['개조_컨닝']||'-'}`,P['세공']&&`에반갤 정리: 세공 ${P['세공']} · 개조 ${P['개조']||'-'}`].filter(Boolean);return L.length?`<p class="note" style="margin-top:0">${L.map(esc).join('<br>')}</p>`:''})()}
+  ${R?`<div class="bar" style="margin-top:0">${R.r.map((a,i)=>`<span class="tag">${i+1}순위: ${esc(a.join(', '))}</span>`).join('')}</div>${R.src&&!R.own?`<p class="note" style="margin-top:0">순위 기준: ${R.src}</p>`:''}`:`<p class="note">${job?esc(job)+'의':'이 직업의'} 세공 순위 자료가 없습니다. 아래 '내 세공 순위'에 직접 적으면 비교할 수 있습니다.</p>`}
+  ${rows.length?`<div class="over"><table><thead><tr><th>옵션</th><th class="n">줄 수</th><th class="n">합계</th>${R?'<th>순위</th>':''}</tr></thead><tbody>${rows.map(t=>`<tr><td><b>${esc(t)}</b></td><td class="n">${cnt[t]}</td><td class="n">${fmt(T[t])}%</td>${R?`<td>${rankOf(t)?`${rankOf(t)}순위`:'<span class="lack">순위 밖</span>'}</td>`:''}</tr>`).join('')}</tbody></table></div>
+   ${R?`<p class="note">${outN?`<b style="color:var(--coral)">순위 밖 옵션 ${outN}줄</b>은 다시 세공할 후보입니다.`:'모든 옵션이 순위 안에 있습니다.'}</p>`:''}`:'<p class="note">세팅에 입력한 보석 효과 중 #태그 옵션이 없습니다.</p>'}
+  <details style="margin-top:8px"><summary><b>내 세공 순위</b> <span class="note" style="margin:0">${R?.own?'직접 입력함':'비우면 기본 자료 사용'}</span></summary>
+   <textarea rows="4" data-gemrank="${esc(job)}" placeholder="한 줄에 한 순위, 쉼표로 구분&#10;예: #연타 대미지, #이동 대미지&#10;#보조 대미지&#10;#연타 쿨감" style="margin-top:6px">${esc((S.gemRank||{})[job]||'')}</textarea></details>
+  <p class="note">유료 보석(시트 평가): 헬리오도르(피해 증가 5.4%)와 그린 헬리오도르(모든 #태그 대미지 2.2%)는 '있으면 무조건'. 기본 순위는 <a href="https://erinndata.pages.dev/cheatsheet/" target="_blank" rel="noopener">황산갈매기 컨닝페이퍼</a>(10월)의 직업별 세공 우선순위로 만들었고, 격투가만 <a href="${RUNE_DB_SRC}" target="_blank" rel="noopener">종합 시트 V2.99</a>의 더 자세한 순위를 씁니다.</p></section>`}
 // ---- 3단계: 부족한 스탯 채우기 ----
 const FIX_KEEP=['공격력','방어력','추가 체력','힘','솜씨','지력','의지','행운'];
 function lowSet(cid,rec){const v=(S.lowStat??={})[cid];if(Array.isArray(v))return new Set(v);
@@ -4334,6 +5040,7 @@ function renderStat(){const c=cur(),job=S.job[c.id]||'',sets=recSets(job),rec=cu
   ${(()=>{const n=S.stats.length-cmpStats(rec).length;return n||S.showAllStats?`<div class="bar"><button class="b sm" data-showall>${S.showAllStats?'권장·목표 있는 스탯만 보기':`나머지 스탯 ${n}개 더 보기`}</button></div>`:''})()}
   <p class="note">'현재'는 캐릭터 정보 화면 값(캡처로 읽거나 직접 입력)이고, '세팅 합계'는 세팅 탭에 적은 효과를 더한 값입니다. 현재 칸을 비우면 세팅 합계를 씁니다.${AI||OCR?' 내 정보 탭에서 스탯 화면 캡처를 올리고 \'스탯 읽기\'를 누르면 현재 칸이 채워집니다.':''} 권장값이 있는데 목표가 비어 있는 줄은 붉게 표시됩니다.</p></section>
   <section class="card" style="margin-top:18px"><h2>부족한 스탯 채우기</h2><p class="sub">부족한 스탯과, 대신 바꿔 볼 수 있는 인챈트·보석·룬 줄을 보여 줍니다.</p><div id="fixBox">${renderFix()}</div></section>
+  ${renderMado()}
   <section class="card" style="margin-top:18px"><h2>스탯이 실제로 주는 효과 (추정)</h2><div id="convBox">${renderConv()}</div></section>
   ${showOn('직업별 권장 스탯')?`<details class="card" style="margin-top:18px"><summary><b>권장 수치 근거와 내 권장 세팅</b></summary>${renderStatPreset()}</details>`:''}
   <details class="card" style="margin-top:18px" open><summary><b>스탯 출처 (세팅에서 자동으로 불러옴)</b></summary>
@@ -4555,11 +5262,11 @@ function recommend(g,job,pt){const P=PRESETS[job];const awaken=new Set(P?P.group
 function renderRec(g,job){const parts=['무기','장신구','엠블럼','방어구'];let changes=0;
   const rows=parts.map(pt=>{const cur_=equippedOf(g,pt),rec=recommend(g,job,pt);const inA=rec.filter(n=>!cur_.includes(n)),outA=cur_.filter(n=>!rec.includes(n));changes+=inA.length;
     return `<tr><td><b>${pt}</b><div class="note" style="margin:0">${PART_N(pt)}칸</div><label class="note" style="margin:4px 0 0;display:flex;gap:4px;align-items:center;white-space:nowrap"><input type="checkbox" data-mypart="${pt}" ${(S.mythicPart||{})[pt]!==false?'checked':''} style="width:16px;height:16px">신화 우선</label></td><td>${cur_.length?cur_.map(n=>`<span class="${outA.includes(n)?'out':''}">${esc(n)}</span>`).join(', '):'<span class="note" style="margin:0">비어 있음</span>'}</td>
-     <td>${rec.length?rec.map(n=>`<span class="${inA.includes(n)?'add':''}">${esc(n)}${isMythic(n)?' <span class="use my">신화</span>':useOf(job,pt,n)!=null?` <span class="note" style="margin:0">${useOf(job,pt,n)}%</span>`:''}</span>`).join('<br>'):'<span class="note" style="margin:0">보유 룬 없음</span>'}</td></tr>`}).join('');
+     <td>${rec.length?rec.map(n=>`<span class="${inA.includes(n)?'add':''}" title="${esc(runeTip(n))}">${esc(n)}${isMythic(n)?' <span class="use my">신화</span>':useOf(job,pt,n)!=null?` <span class="note" style="margin:0">${useOf(job,pt,n)}%</span>`:''}</span>`).join('<br>'):'<span class="note" style="margin:0">보유 룬 없음</span>'}</td></tr>`}).join('');
   return `<div class="head"><span>${job?'':'<span class="lack">직업을 먼저 고르세요</span>'}</span><span class="big" style="font-size:22px;color:${changes?'var(--coral)':'var(--teal)'}">${changes?`바꿀 곳 ${changes}`:'지금 세팅이 추천과 같음'}</span></div>
    <div class="over"><table class="rec"><thead><tr><th>부위</th><th>지금 장착</th><th>추천 (보유 룬 기준)</th></tr></thead><tbody>${rows}</tbody></table></div>
    <p class="note"><span class="add">초록</span>은 새로 끼면 좋은 룬, <span class="out">빨간 줄</span>은 빼도 되는 룬입니다. 채용률이 높은 순으로 고르고, 각성 룬은 한 개만 고릅니다.</p>
-   <p class="note">부위마다 '신화 우선'을 켜면 그 부위에 가진 신화 룬을 채용률과 상관없이 먼저 고릅니다. (신화는 얻기 어려워 채용률이 낮게 나옴)</p>`}
+   <p class="note">룬 이름에 마우스를 올리면(휴대폰은 길게 누르면) 룬 도감 효과가 보입니다. 부위마다 '신화 우선'을 켜면 그 부위에 가진 신화 룬을 채용률과 상관없이 먼저 고릅니다. (신화는 얻기 어려워 채용률이 낮게 나옴)</p>`}
 function renderInv(g,job){const P=PRESETS[job];const all=RUNE_ALL();
   return ['무기','장신구','엠블럼','방어구'].map(pt=>{const names=new Set();if(P)P.groups.filter(([gg])=>PART_OF(gg)===pt).forEach(([,it])=>it.forEach(([n])=>names.add(n)));inv().filter(x=>x.part===pt).forEach(x=>names.add(rnorm(x.n)));const eqd=equippedOf(g,pt);eqd.forEach(n=>names.add(n));
     return `<h3>${pt}</h3><div class="chips">${koSort(names).map(n=>{const own=inv().some(x=>x.part===pt&&rnorm(x.n)===n),e_=eqd.includes(n);return `<label class="rchip ${own||e_?'on':''} ${e_?'eq':''}"><input type="checkbox" data-inv="${esc(pt)}|${esc(n)}" ${own||e_?'checked':''} ${e_?'disabled':''}>${esc(n)}${isMythic(n)?' <span class="use my">신화</span>':''}${e_?' <span class="note" style="margin:0">장착</span>':''}</label>`}).join('')||'<span class="note">직업을 고르면 추천 룬 목록이 나옵니다.</span>'}</div>
@@ -4581,11 +5288,17 @@ const chipsFor=(taId,kind)=>{const L=freqLines(kind),K=freqKeys(kind);return `<d
   ${L.length?`<div class="chips" style="margin-top:4px;align-items:center"><span class="note" style="margin:0">자주 쓴 줄:</span>${L.map(l=>`<button ${chipBtn} data-ins="${esc(taId)}|${esc(l)}" title="눌러서 한 줄 추가">+ ${esc(l)}</button>`).join('')}</div>`:''}`};
 function pieceTop(q){const T={};const add=t=>parseFx(t).forEach(f=>{if(f.pct)return;T[f.k]=(T[f.k]||0)+f.v});add(q.fx);add(q.blessFx);add(q.runeFx);add(q.enchFx);for(let i=0;i<q.gemN;i++)add(q.gemFx[i]);
   return Object.entries(T).filter(([k])=>CANON.includes(k)||k==='모든 능력치').sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>`${k} +${fmt(v)}`).join(' · ')}
+const RUNE_DB=[["무기", "신화", "불꽃으로 새긴 문장", "", "", "전투 시작 시, 3분 동안 불의 인장을 활성화해 적에게 주는 피해가 20%, 재사용 대기 시간 회복 속도가 15% 증가한다.\n밤의 흔적이 45레벨 이상일 경우, 불의 인장이 사라지는 대신 강화되어 공격 적중 시 전방의 적들에게 (공격력×16%)의 피해를 주는 불길을 내뿜는다. (재사용 대기 시간: 3초)", "", ""], ["무기", "신화", "죽음", "", "", "공격력이 20%, 치명타 피해가 20% 증가한다.\n행동 불능을 방지하는 룬의 효과를 받을 수 없게 된다.\n행동 불능 상태가 될 경우, 30초 동안 공격력이 10% 감소한다.", "", ""], ["무기", "전설", "계시", "빛", "", "공격력이 24/26/?% 증가하고, 캐스팅 및 차지 속도가 25% 증가한다.", "", ""], ["무기", "전설", "광채+", "빛", "", "적에게 주는 피해가 20/22/?% 증가한다.\n지속 피해: 화상, 빙결, 감전, 심판을 보유한 적 공격 시, 15초 동안 치명타 피해가 15% 증가한다.", "", ""], ["무기", "전설", "눈부신 잔영", "빛", "", "스킬 사용 시, 다음 기본 공격 적중 시 타겟 주변 3m 범위 내의 적들에게 (공격력×147/?/?%)의 피해를 추가로 입히고, 다음 1회의 공격 속도가 10% 증가한다.", "", ""], ["무기", "전설", "타오르는 영광", "빛", "", "공격력이 23.5/25.5/?% 증가한다.\n전투 시, 5초마다 불씨를 얻는다. 이 효과는 최대 12회까지 중첩된다.\n궁극기 사용 시, 모든 불씨를 소모하여 15초 동안 공격력이 소모한 중첩 당 3.5% 증가한다.", "", "최대 추가 42%"], ["무기", "전설", "햇살+", "빛", "", "공격력이 16/18/?% 증가하고, 재사용 대기 시간 회복 속도가 15% 증가한다.", "", ""], ["무기", "전설", "억눌린 충동", "어둠", "저주", "공격력이 30/32/?% 증가하며, 치명타 피해가 5% 증가한다.\n이동 속도가 15% 감소한다.", "", ""], ["무기", "전설", "오랜 광기", "어둠", "저주", "적에게 주는 피해가 20/22/?% 증가하며 공격 속도, 캐스팅 및 차지 속도, 스킬 사용 속도가 10% 증가한다.\n전투 중, 5초마다 최대 체력의 10% 만큼 피해를 입는다.", "", ""], ["무기", "전설", "부패+", "어둠", "", "공격력이 15/17/?% 증가한다.\n전투 중 6초마다 1개씩, 최대 2개까지 충전되는 맹독의 정수를 얻는다.\n공격 적중 시, 맹독의 정수를 1개 소모하여 타겟 주변 4m 범위 내의 적들에게 (공격력×77%)의 피해와 (공격력×116%)의 지속 피해: 중독을 준다. (재사용 대기 시간: 0.5초)", "", "연타트리거"], ["무기", "전설", "암운+", "어둠", "", "강타 피해가 15/17/?% 증가한다.\n지속 피해: 중독, 상처, 두려움, 절망이 부여된 적 공격 시, 타겟 주변 3m 내의 적들에게 (공격력×43%)의 피해를 주고 15초 동안 스킬 피해가 10% 증가한다. (재사용 대기 시간: 5초)", "", ""], ["무기", "전설", "창백한 기수", "어둠", "", "궁극기 스킬로 주는 피해가 20% 증가하고, 궁극기 게이지 회복량이 20% 감소한다.\n공격력이 17/18/?%, 적에게 주는 피해가 17/18/?% 증가한다.", "", ""], ["무기", "전설", "거대한 분노", "용", "", "적에게 주는 피해가 21/23/?% 증가한다.\n강타 적중 시, 스킬 피해가 3% 증가하며 해당 효과는 최대 4회까지 중첩된다. 강타가 아닌 공격 적중 시, 효과가 즉시 해제된다.", "", ""], ["무기", "전설", "대군주+", "용", "", "궁극기 스킬로 주는 피해가 20% 증가한다.\n궁극기 게이지 회복량이 20% 증가한다.\n공격력이 16/18/?% 증가한다.", "", ""], ["무기", "전설", "두 갈래 뿔", "용", "", "공격력이 16/18/?% 증가한다.\n기본 공격 사용 시, 스킬 사용 속도가 5초 동안 15% 증가한다.\n스킬 사용 시, 공격 속도가 5초 동안 15% 증가한다.", "", ""], ["무기", "전설", "바위 칼날", "용", "", "공격이 적중할 때마다 10초 동안 공격력이 0.7/0.77/?%, 치명타 확률이 0.5% 증가한다. 해당 효과는 최대 30회까지 중첩되며 지속 시간은 스택마다 개별로 가진다.", "", ""], ["무기", "전설", "추적자", "용", "", "강타 피해가 35/37/?% 증가한다.\n스킬 8회 사용 시 주변 10m 범위 내의 적들에게 (공격력×117%)의 피해를 주고, 강타 피해가 6초 동안 20% 감소한다.", "", ""], ["방어구", "신화", "유폐된 어둠", "", "", "적에게 주는 피해가 10% 증가한다.\n3초마다 타겟 주변 적 최대 3명에게 어둠의 화살을 발사하여 (공격력×21%)의 피해를 주고 약화 효과: 방어구 파괴를 부여해 10초 동안 받는 피해를 10% 증가시킨다.\n밤의 축복 스킬이 활성화된 동안 발사 횟수가 2배로 증가한다.\n방어구 파괴는 중복 적용되지 않는다.", "#방어구파괴\n#밤의 축복", ""], ["방어구", "신화", "여신", "", "", "적에게 주는 피해가 29.0% 증가한다.\n적색,청색,녹색,무색,황금색 팔라딘 아티팩트를 모두 1개 이상 장착했을 경우, 받는 피해가 10% 감소한다.\n행동 불능에 이르는 공격을 1회 막아주고 체력을 대량 회복한다. 이 후 3초 동안 받는 피해가 80% 감소한다.\n동일한 행동 불능에 저항하는 효과와 재사용 대기 시간을 공유한다. (재사용 대기 시간: 180초)", "#행동불능방지", ""], ["방어구", "신화", "가라앉은 왕국", "", "", "공격력이 15%, 궁극기 스킬로 주는 피해가 10% 증가한다.\n궁극기 사용 시, 30초 동안 재사용 대기 시간 회복 속도가 8% 증가하며, 10초 동안 속박 상태가 된다.", "", ""], ["방어구", "신화", "무형", "", "", "저주 룬 착용 시, 적에게 주는 피해와 받는 피해가 30% 증가하고 이동 속도 감소 효과가 사라진다.\n침식 룬 착용 시, 5초마다 타겟 방향의 적들에게 (공격력×157%)의 피해를 준다.\n용의 문장 룬 착용 시, 스킬 피해가 27% 증가한다.\n순서대로 하나의 효과만 적용되며, 활성화되지 않은 경우 공격력이 30% 증가한다.", "#저주\n#침식\n#용의 문장", ""], ["방어구", "신화", "사슬로 묶은 법전", "", "", "도발 시, 적에게 주는 피해가 26%, 무방비 피해가 16% 증가한다.\n아군 치유 시, 공격력이 25%, 재사용 대기 시간 회복 속도가 4% 증가한다.\n하나의 효과만 적용되며, 활성화되지 않은 경우 적에게 주는 피해가 29.0% 증가한다.", "", ""], ["방어구", "신화", "용 사냥꾼", "", "", "치명타 확률이 10%, 치명타 피해가 10% 증가한다.\n퀵슬롯의 회복 물약 개수가 2개 증가하며, 붕대 개수가 2개 증가한다.\n퀵슬롯 아이템 사용 시, 마력탄을 발사해 타겟 방향의 적들에게 (공격력×29%)의 피해를 주고 60초 동안 적에게 주는 피해가 5% 증가한다. (재사용 대기 시간: 3초)", "", ""], ["방어구", "전설", "첫 번째 서약", "빛", "각성", "공격력이 15/17/19% 증가한다.\n밤의 축복 스킬 활성화 시, 강타 피해와 치명타 확률, 공격력이 11% 증가한다.", "#밤의 축복", ""], ["방어구", "전설", "공세+", "빛", "공세", "스킬 사용 시, 6초 동안 적에게 주는 피해가 5.5/6/6.4% 증가한다. 해당 효과는 최대 5회까지 중첩되며 지속 시간은 스택마다 개별로 가진다.", "", ""], ["방어구", "전설", "빛살+", "빛", "빛살", "적에게 주는 피해가 5.5/7.5/9.5%, 캐스팅 및 차지 속도와 스킬 사용 속도가 5% 증가한다.\n무방비 공격 적중 시, 10초 동안 캐스팅 및 차지 속도와 스킬 사용 속도가 추가로 20% 증가한다.", "", ""], ["방어구", "전설", "열의+", "빛", "열의", "적에게 주는 피해가 7/9/11% 증가한다.\n공격 속도가 30% 증가하며, 기본 공격으로 주는 피해가 30% 증가한다.", "", ""], ["방어구", "전설", "정복자+", "빛", "정복자", "공격력이 5/7/9%, 적에게 주는 피해가 9% 증가한다.\n주위에서 적이 5/10/20명 처치될 경우, 적에게 주는 피해가 3%/6%/12% 증가한다.", "", ""], ["방어구", "전설", "긍지", "빛", "", "전투 숙련: 지원 보유 시 공격력이 25/27/?%, 회복량이 10% 증가한다.\n공격 시, 약화 효과: 방어구 파괴를 부여해 10초 동안 받는 피해를 10% 증가시킨다. 방어구 파괴는 중복 적용되지 않는다. (재사용 대기 시간: 1초)", "#방어구파괴", "지원"], ["방어구", "전설", "등대지기", "빛", "", "적에게 주는 피해가 24/26/27% 증가한다.\n무방비 공격 적중 시, 약화 효과: 방어구 파괴를 부여해 10초 동안 받는 피해를 10% 증가시킨다. 방어구 파괴는 중복 적용되지 않는다. (재사용 대기 시간: 1초)", "#방어구파괴", ""], ["방어구", "전설", "녹슨 방패", "빛", "", "적에게 주는 피해가 22/24/26% 증가한다.\n행동 불능에 이르는 공격을 1회 막아주고 체력을 대량 회복한다. 이 후 3초 동안 받는 피해가 80% 감소한다.\n동일한 행동 불능에 저항하는 효과와 재사용 대기 시간을 공유한다. (재사용 대기 시간: 180초)", "#행동불능방지", ""], ["방어구", "전설", "그믐달", "빛", "", "적에게 주는 피해가 15/17/19% 증가한다.\n보유한 자원이 50% 미만일 경우, 공격력이 10% 증가한다.", "", ""], ["방어구", "전설", "기사단장", "빛", "", "적에게 주는 피해가 5/7/9%, 공격 속도 및 스킬 사용 속도가 6% 증가한다.\n주위에서 적이 5/10/20명 처치될 경우, 공격 속도 및 스킬 사용 속도가 3%/6%/12% 증가한다.", "", ""], ["방어구", "전설", "맹세+", "빛", "", "공격력이 10/12/?% 증가한다.\n체력이 50% 이하일 경우 받는 피해가 10% 감소하며, 2초마다 맹세 효과를 얻어 12초 동안 적에게 주는 피해가 3% 증가한다. 이 효과는 최대 5회까지 중첩된다.", "", ""], ["방어구", "전설", "서광", "빛", "", "공격력이 20/22/24% 증가한다.\n브레이크 익스텐드 스킬 사용 시, 10초 동안 적에게 주는 피해가 20% 증가한다.", "", "탱커"], ["방어구", "전설", "수호자", "빛", "", "궁극기 게이지 획득량이 20% 감소한다.\n공격력이 24/26/28% 증가한다.\n궁극기 스킬로 주는 피해가 20% 증가한다.", "", ""], ["방어구", "전설", "승전", "빛", "", "적에게 주는 피해가 5/7/9%, 치명타 피해가 10% 증가한다.\n주위에서 적이 5/10/20명 처치될 경우, 치명타 피해가 3%/6%/12% 증가한다.", "", ""], ["방어구", "전설", "위엄", "빛", "", "전투 숙련: 수호 보유 시 공격력이 16/18/20%, 무방비 피해가 32% 증가하며 적에게 받는 피해가 5% 감소한다.", "", "탱커"], ["방어구", "전설", "은빛 찬가", "빛", "", "공격력이 5/7/9%, 재사용 대기 시간 회복 속도가 6% 증가한다.\n주위에서 적이 5/10/20명 처치될 경우, 재사용 대기시간 회복속도가 3%/6%/12% 증가한다.", "", ""], ["방어구", "전설", "작열", "빛", "거신의 파편", "거신의 파편\n공격 속도가 18/21/24%, 기본 공격으로 주는 피해와 기본 공격 추가타 확률이 18/21/24% 증가한다.\n재사용 대기 시간 회복 속도가 5% 감소한다.\n기본 공격 시, 장착한 빛 계열 룬의 수에 따라 10초동안 치명타 확률이 3%/7%/12%/18% 증가한다.", "#카브락", ""], ["방어구", "전설", "오팔 성배", "빛", "거신의 파편", "거신의 파편\n공격력이 17.5% 증가한다.\n빛, 어둠, 용 계열 룬을 각각 2개 이상 장착한 경우, 빠른 스킬 500마다 치명타 피해가 1.5% 증가한다. (최대 6%)\n추가로, 스킬 사용 시 8초 동안 치명타 피해가 1% 증가한다. 해당 효과는 최대 5회까지 중첩된다.", "#카브락", ""], ["방어구", "전설", "교차하는 사슬", "어둠", "각성", "공격력이 15/17/19% 증가한다.\n밤의 축복 스킬 활성화 시, 연타 피해와 추가타 확률, 공격력이 11% 증가한다.", "#밤의 축복", ""], ["방어구", "전설", "무덤지기+", "어둠", "무덤지기", "공격력이 16% 증가한다. 자신과 전투 중인 적이 처치되었을 경우, 자신의 체력을 (최대HP×14.1%)만큼 회복한다.", "", ""], ["방어구", "전설", "복수+", "어둠", "복수", "피해를 입을 경우 12초 동안 공격력이 5/5.4/?%, 받는 회복량이 2% 증가한다.\n이 효과는 최대 5회까지 중첩된다.", "", ""], ["방어구", "전설", "끓는 피", "어둠", "저주", "스킬 사용 시, 최대 체력의 4% 만큼 피해를 입고 5초 동안 스킬 피해가 24/26/27% 증가한다.\n이 효과는 남은 체력이 30% 이상일 때만 발동한다.", "", ""], ["방어구", "전설", "날 선 적의", "어둠", "저주", "공격력이 6/8/10%, 치명타 확률, 추가타 확률, 적에게 주는 피해가 6% 증가한다.\n이동 속도가 15% 감소한다.", "", ""], ["방어구", "전설", "금 간 봉인", "어둠", "", "전투 시, 1초마다 침식 수치가 5 증가한다.\n침식이 부여된 동안 치명타 확률이 16.5/17.8/19.1% 증가한다.\n침식 수치가 100 이상일 경우, 효과가 두 배로 증가한다. 침식 수치가 300에 도달하면 오염되며, 15초 동안 모든 효과를 잃는다.\n침식과 오염은 전투 중에만 진행된다.", "#침식\n#오염", ""], ["방어구", "전설", "무너진 경계", "어둠", "", "전투 시, 1초마다 침식 수치가 5 증가한다.\n침식이 부여된 동안 추가타 확률이 16.5/17.8/19.1% 증가한다.\n침식 수치가 100 이상일 경우, 효과가 두 배로 증가한다. 침식 수치가 300에 도달하면 오염되며, 15초 동안 모든 효과를 잃는다.\n침식과 오염은 전투 중에만 진행된다.", "#침식\n#오염", ""], ["방어구", "전설", "잿빛 장막", "어둠", "", "전투 시, 1초마다 침식 수치가 5 증가한다.\n침식이 부여된 동안 연타 피해가 18/19.5/21% 증가한다.\n침식 수치가 100 이상일 경우, 효과가 두 배로 증가한다. 침식 수치가 300에 도달하면 오염되며, 15초 동안 모든 효과를 잃는다.\n침식과 오염은 전투 중에만 진행된다.", "#침식\n#오염", ""], ["방어구", "전설", "흐릿한 형상", "어둠", "", "전투 시, 1초마다 침식 수치가 5 증가한다.\n침식이 부여된 동안 강타 피해가 18/19.5/21% 증가한다.\n침식 수치가 100 이상일 경우, 효과가 두 배로 증가한다. 침식 수치가 300에 도달하면 오염되며, 15초 동안 모든 효과를 잃는다.\n침식과 오염은 전투 중에만 진행된다.", "#침식\n#오염", ""], ["방어구", "전설", "거두는 손길", "어둠", "", "전투 시작 시, 15초 동안 적에게 주는 피해가 26/28/30% 증가한다.\n자신과 전투 중인 적이 처치되었을 경우 재발동한다.", "", ""], ["방어구", "전설", "공허", "어둠", "", "스킬 8회 사용 시, 모든 스킬의 재사용 대기 시간이 3초 감소한다.\n공격력이 5/7/9% 증가한다.", "", ""], ["방어구", "전설", "무한한 탐욕", "어둠", "", "스킬 자원을 소모하는 스킬로 주는 피해가 38/40/42% 증가한다.\n재사용 대기 시간 회복 속도가 10% 감소한다.", "", ""], ["방어구", "전설", "부서진 왕관", "어둠", "", "전투 중, 5초마다 자신 주위 5m 범위 내에 15초 동안 지속되는 마력의 원을 생성한다.\n마력의 원에 올라설 경우, 15초 동안 공격력이 4/4.4/4.8%, 강타 피해가 4.5/4.7/5% 증가한다. 최대 3회까지 중첩된다.", "", ""], ["방어구", "전설", "뼈 인장", "어둠", "", "액티브 3번 슬롯 스킬로 주는 피해가 53/58/63% 증가한다.", "", ""], ["방어구", "전설", "아귀", "어둠", "", "매 5초마다, 다음 공격 시 (공격력×21%)의 피해와 (공격력×53%)의 지속 피해: 상처를 추가로 준다.\n공격력이 15/17/19%, 무방비 피해가 12% 증가한다.", "", "연타트리거"], ["방어구", "전설", "악몽", "어둠", "", "전투 중 4초마다 1개씩, 최대 3개까지 충전되는 불의 정수를 얻는다.\n스킬 사용 시, 불의 정수를 1개 소모하여 타겟의 위치에 화염 지대를 소환한다.\n화염 지대는 3초 동안 주변 2m 범위 내의 적들에게 0.5초마다 (공격력×14/16/17%)의 화염 피해를 준다. (재사용 대기 시간 0.5초)\n전투 시작 시, 3중첩을 즉시 획득한다.", "", ""], ["방어구", "전설", "삼키는 모래", "어둠", "거신의 파편", "거신의 파편\n침식 효과를 부여하는 룬 장착 시 활성화된다.\n연타 피해가 10% 증가하며, 연타 강화 500마다 적에게 주는 피해가 2% 증가한다. (최대 8%)\n침식 수치가 100미만이거나 오염 상태일 때, 연타 피해가 추가로 17% 증가한다.", "#카브락\n#침식", ""], ["방어구", "전설", "신기루", "어둠", "거신의 파편", "거신의 파편\n강타 강화 500마다 적에게 주는 피해가 2.5% 증가한다. (최대 10%)\n전투 중 5초마다 신기루 효과를 얻어, 적에게 주는 피해가 1%, 강타 피해가 1% 증가한다.\n해당 효과는 최대 10회까지 중첩되며 전투 시작 시 즉시 5중첩을 얻는다. 적에게 피해를 입을 경우 중첩이 1감소한다.", "#카브락", ""], ["방어구", "전설", "잊힌 맹약", "용", "각성", "공격력이 15/17/19% 증가한다.\n밤의 축복 스킬 활성화 시, 스킬 사용 속도와 캐스팅 및 차지 속도, 재사용 대기 시간 회복 속도가 13% 증가한다.", "#밤의 축복", ""], ["방어구", "전설", "바다뱀+", "용", "바다뱀", "공격력이 5%, 스킬 사용 속도가 5% 증가한다.\n채널링 스킬로 주는 피해가 31/34/37% 증가한다.", "", ""], ["방어구", "전설", "돌 심장", "용", "용의 문장", "적에게 주는 피해가 10/12/14% 증가한다.\n용의 문장이 활성화된 동안 재사용 대기 시간 회복 속도가 20%, 연타 피해가 18% 증가한다.", "", ""], ["방어구", "전설", "번개 숨결", "용", "용의 문장", "적에게 주는 피해가 10/12/14% 증가한다.\n용의 문장이 활성화된 동안 스킬 사용 속도와 캐스팅 및 차지 속도가 17%, 강타 피해가 18% 증가한다.", "", ""], ["방어구", "전설", "별바라기", "용", "용의 문장", "적에게 주는 피해가 10/12/14% 증가한다.\n공격 시, 10초 동안 용의 문장을 활성화한다. (재사용 대기 시간: 20초)\n용의 문장이 활성화된 동안 공격력이 14.0% 증가한다.", "", "🐉활성화"], ["방어구", "전설", "용암 비늘", "용", "용의 문장", "적에게 주는 피해가 10/12/14% 증가한다.\n공격 시, 10초 동안 용의 문장을 활성화한다. (재사용 대기 시간: 20초)\n용의 문장이 활성화된 동안 1초마다 가장 가까운 적에게 (공격력×10%)의 피해를 준다.", "", "🐉활성화"], ["방어구", "전설", "황동 날개", "용", "용의 문장", "적에게 주는 피해가 10/12/14% 증가한다.\n궁극기 사용 시, 10초 동안 용의 문장을 활성화한다. (재사용 대기 시간: 20초)\n용의 문장이 활성화된 동안 적에게 주는 피해가 14.0% 증가한다.", "", "🐉활성화"], ["방어구", "전설", "얼음 발톱", "용", "용의 문장", "적에게 주는 피해가 10/12/14% 증가한다.\n용의 문장의 지속 시간이 10초만큼 증가한다.\n용의 문장이 활성화된 동안 추가타 확률이 12.5% 증가한다.", "", "🐉연장"], ["방어구", "전설", "잠들지 않는 불", "용", "용의 문장", "적에게 주는 피해가 10/12/14% 증가한다.\n용의 문장의 지속 시간이 10초만큼 증가한다.\n용의 문장이 활성화된 동안 치명타 확률이 12.5% 증가한다.", "", "🐉연장"], ["방어구", "전설", "폭염+", "용", "폭염", "적에게 주는 피해가 5/7/9% 증가한다.\n전투 시, 2초마다 자신 주변 4m 범위 내의 모든 적에게 (공격력×45%)의 피해와 (공격력×21%)의 지속 피해: 화상을 준다.", "", "연타트리거"], ["방어구", "전설", "계승자", "용", "", "적에게 주는 피해가 13/15/17% 증가한다.\n스킬 사용 시, 스킬 피해가 6.5% 증가한다. 이 효과는 최대 5회까지 중첩되며, 최대 중첩을 초과하여 발동 시 효과가 초기화된다.", "", ""], ["방어구", "전설", "봉인술사", "용", "", "캐스팅 및 차지 속도가 15% 증가한다.\n캐스팅 및 차지 스킬로 주는 피해가 25/28/31% 증가한다.", "", ""], ["방어구", "전설", "비늘 덮인 현자", "용", "", "아군 치유 시, 15초 동안 자신의 공격력이 20/22/?% 증가한다.\n추가로, 회복된 아군 근처에 10초 동안 지속되는 회복 구슬을 생성한다. (재사용 대기시간: 5초)\n회복 구슬을 획득한 대상의 최대 체력을 2% 회복시키고, 15초 동안 공격력을 5%만큼 증가시킨다.", "", "지원"], ["방어구", "전설", "숲 길잡이", "용", "", "이동 속도가 10% 증가한다.\n공격 10회 적중 혹은 5m를 이동할 경우, 10초 동안 이동 속도를 추가로 5%, 적에게 주는 피해를 21/23/25% 증가시킨다.", "", ""], ["방어구", "전설", "잠든 땅", "용", "", "받는 회복량이 60% 감소한다.\n연타 피해가 13/14/15%, 강타 피해가 13/14/15% 증가한다.", "", ""], ["방어구", "전설", "칼바람", "용", "", "브레이크 스킬로 주는 피해가 29.0/33.0/?% 증가한다.\n브레이크 스킬 사용 시, 7초 동안 치명타 피해가 10% 증가한다.", "", ""], ["방어구", "전설", "황혼 숨결", "용", "거신의 파편", "거신의 파편\n용 계열 룬 2개 이상 장착 시 활성화된다.\n공격력이 10%, 스킬 사용 속도가 10% 증가한다. 스킬 위력 500마다 공격력이 1% 추가 증가한다. (최대 4%)\n공격 적중 시, 타겟 주변의 적 5명에게 바위 쐐기를 발사해 (공격력×32%)의 피해와 (공격력×36%)의 지속 피해: 신성, 절망을 준다. (재사용 대기시간: 10초)", "#카브락", "연타트리거"], ["방어구", "전설", "두 영웅", "용", "거신의 파편", "거신의 파편\n동일한 무기를 양손에 장착한 클래스일 경우 활성화된다.\n적에게 주는 피해가 22% 증가한다.\n공격 적중 시 타겟 주변의 적들을 끌어당기며 (공격력×1%) ~ (공격력×13%)의 피해를 2회 준다.\n피해량은 마도 저항에 비례하여 증가하며, 마도저항이 3000이상일 때 최대 피해를 준다. (재사용 대기시간: 4초)\n(듀얼블레이드, 댄서, 격투가 클래스 전용)", "#카브락", "듀블, 댄서, 격가"], ["방어구", "전설", "쐐기돌", "", "거신의 파편", "거신의 파편\n적에게 주는 피해가 9% 증가한다.\n서로 다른 계열의 룬을 장착했을 때, 1종마다 공격력이 5% 증가한다. (최대 15%)\n빛, 어둠, 용 계열의 룬을 모두 장착한 경우, 치명타 500마다 공격력이 1% 추가 증가한다. (최대 4%)", "#카브락", ""], ["방어구", "전설", "기본기+", "", "", "적에게 주는 피해가 20/22/24% 증가한다", "", ""], ["엠블럼", "전설", "고결함", "빛", "", "스킬 사용 속도가 15%, 재사용 대기 시간 회복 속도가 10% 증가한다.\n밤의 축복 스킬 활성화 시, 15초 동안 적에게 주는 피해가 48/56/64% 증가한다.", "#밤의 축복", ""], ["엠블럼", "전설", "백금 천칭", "빛", "", "스킬 사용 시, 기본 공격의 추가타 확률이 10초 동안 21% 증가한다.\n기본 공격 사용 시, 적에게 주는 피해가 10초 동안 21/22.5/?% 증가한다.\n두 효과가 모두 활성화될 경우, 증가량이 1.5배가 된다.", "", ""], ["엠블럼", "전설", "초월", "빛", "", "추가타를 5회 적중시킬 경우, 다음 공격 적중 시 (공격력×41%)의 피해를 주고, 적에게 주는 피해가 10초 동안 15% 증가한다.\n치명타를 5회 적중시킬 경우, 다음 공격 적중 시 (공격력×41%)의 피해를 주고, 치명타 피해가 10초 동안 15/17/?% 증가한다.\n( 재사용 대기 시간: 각 4초 )", "", ""], ["엠블럼", "전설", "침묵", "어둠", "", "적에게 주는 피해가 33/35/?% 증가한다.\n밤의 축복 스킬 활성화 시, 자신 주변 12m 범위 내의 모든 적에게 (공격력×389%)의 피해를 준다.", "#밤의 축복", ""], ["엠블럼", "전설", "해방", "어둠", "", "연타 피해가 25/27/29% 증가한다.\n밤의 축복 스킬 활성화 시, 15초 동안 연타 피해가 40% 추가로 증가하며, 공격 적중 시 타겟에게 (공격력×22%)의 피해를 준다. (재사용 대기 시간: 1초)", "#밤의 축복", ""], ["엠블럼", "전설", "영원한 밤", "어둠", "", "공격력이 7.0/9.0/?%, 강타 피해, 연타 피해, 치명타 확률, 추가타 확률이 7.0% 증가한다.\n오염의 지속 시간이 33% 감소한다.", "#오염", ""], ["엠블럼", "전설", "위대함", "용", "", "강타 피해가 25/27/29% 증가한다.\n밤의 축복 스킬 활성화 시, 15초 동안 강타 피해가 40% 추가로 증가하며, 공격 적중 시 타겟 주변 3m 범위 내의 적들에게 (공격력×17%)의 피해를 준다. (재사용 대기 시간: 1초)", "#밤의 축복", ""], ["엠블럼", "전설", "태초", "용", "", "스킬 피해가 20/22/?% 증가한다.\n밤의 축복 스킬 활성화 시, 모든 스킬의 재사용 대기 시간이 초기화된다.", "#밤의 축복", ""], ["엠블럼", "전설", "빛바랜 별", "용", "", "적에게 주는 피해가 31/33/?% 증가한다.\n무방비 피해가 31% 증가한다.", "", ""], ["엠블럼", "전설", "원정대", "", "", "공격력이 34/34/34% 증가한다.", "", ""]];
+const RUNE_DB_SRC='https://docs.google.com/spreadsheets/d/1G1qCQGoJXbqFOa29KlL9JgS53jOVQDKJj-JjlqgbF4w/edit?usp=sharing';
+const rkey=n=>rnorm(n).replace(/\+$/,'').replace(/\s+/g,'');
+function runeInfo(n){const k=rkey(n||'');if(!k)return null;const r=RUNE_DB.find(x=>x[2].replace(/\+$/,'').replace(/\s+/g,'')===k);return r?{part:r[0],rar:r[1],name:r[2],tag:r[3],uniq:r[4],fx:r[5],n1:r[6],n2:r[7]}:null}
+const runeTip=n=>{const i=runeInfo(n);return i?[i.tag&&'['+i.tag+']',i.uniq&&'('+i.uniq+')',i.fx].filter(Boolean).join(' '):''};
 function pcView(d,q,job){const [uc,ut]=useBadge(job,d.part,q.rune,q.rar);const gl=q.gems.slice(0,q.gemN).map(x=>(x||'').trim());const gc={};gl.filter(Boolean).forEach(n=>gc[n]=(gc[n]||0)+1);const emp=gl.filter(x=>!x).length+Math.max(0,q.gemN-gl.length);
   const ln=(lab,val,extra='')=>`<div class="pick" style="padding:5px 0"><span class="note" style="margin:0;min-width:58px">${lab}</span><span style="flex:1;text-align:right">${val}${extra}</span></div>`;
   return `<div class="pc" data-pc="${d.id}"><h3>${esc(d.name)} ${q.rar?`<span class="tag">${esc(q.rar)}</span>`:''}<span style="margin-left:auto">${edBtns('pc:'+d.id)}</span></h3>
    <div class="note" style="margin:0 0 4px">${esc([q.name,q.g,q.up].filter(Boolean).join(' · ')||'아직 입력 안 함')}</div>
    ${ln(d.part+' 룬',q.rune?`<b>${esc(q.rune)}</b>`:'<span class="note" style="margin:0">—</span>',ut?` <span class="use ${uc}">${esc(ut)}</span>`:'')}
+   ${(()=>{const ri=runeInfo(q.rune);return ri?`<details class="note" style="margin:0 0 4px"><summary>룬 효과${ri.tag?' · '+esc(ri.tag):''}${ri.uniq?' · '+esc(ri.uniq):''}</summary><div style="white-space:pre-line;margin-top:4px">${esc(ri.fx)}${ri.n2?'\n('+esc(ri.n2)+')':''}</div></details>`:''})()}
    ${ln('축복',q.bless||q.blessFx?`<b>${esc(q.bless||'')}</b> <span class="note" style="margin:0">${esc(parseFx(q.blessFx).map(f=>f.k+' +'+fmt(f.v)+(f.pct?'%':'')).join(', '))}</span>`:'<span class="note" style="margin:0">—</span>')}
    ${ln('인챈트',q.ench?`<b>${esc(q.ench)}</b>${q.enchG?' '+esc(q.enchG):''}`:'<span class="note" style="margin:0">—</span>')}
    ${ln('보석',Object.keys(gc).length?Object.entries(gc).map(([n,c])=>`${esc(n)} ×${c}`).join(', '):'<span class="note" style="margin:0">—</span>',emp?` <span class="tag" style="background:color-mix(in srgb,var(--coral) 15%,transparent)">빈 칸 ${emp}</span>`:'')}
@@ -4644,6 +5357,7 @@ function renderGear(){const c=cur(),job=S.job[c.id]||'',g=gearOf(c.id),P=PRESETS
      :`${secHead(esc(cat.name),k,` <span class="tag">${L.filter(x=>x.n).length}개</span>`)}${L.filter(x=>x.n).length?L.filter(x=>x.n).map(x=>`<div class="pick"><span><b>${esc(x.n)}</b> ${esc(x.g||'')}</span><span class="note" style="margin:0;text-align:right">${esc(x.m||'')}</span></div>`).join(''):'<p class="note">아직 없습니다.</p>'}`}</section>`}).join('')}
   </div>
   <div class="bar"><button class="b" data-act="addCat">+ 분류 추가 (예: 의상, 탈것)</button></div>
+  ${renderGemCheck(g,job)}
   <section class="card" style="margin-top:18px"><h2>장비·펫·아티팩트 효과 합계</h2><p class="note" style="margin-top:0">적어 둔 효과 수치를 모두 더한 값입니다. 목표 스탯 탭에도 자동으로 불러옵니다. 캐릭터 정보 화면의 최종 스탯과는 계산 방식이 달라 정확히 같지 않을 수 있습니다.</p><div id="fxTot">${renderFxTotals(g)}</div></section>
   <section class="card" style="margin-top:18px"><h2>② 보유 룬</h2><p class="note" style="margin-top:0">가지고 있는 룬에 체크하세요. 장착한 룬은 자동으로 포함됩니다(점선). 목록은 고른 직업의 추천 룬이며, 없는 룬은 직접 추가할 수 있습니다.</p><div id="invBox">${renderInv(g,job)}</div></section>
   <section class="card" style="margin-top:18px"><h2>③ 추천 룬 조합</h2><div id="recBox">${renderRec(g,job)}</div></section>
@@ -4681,7 +5395,7 @@ function ask(msg,ok,fn,withInput){const f=$('#dlgf');f.innerHTML=`<h2 style="fon
 const sp=v=>v.split('|');
 function addItem(cid){const el=document.getElementById('ci-'+cid);const v=el?.value.trim();if(!v)return;S.cols.find(x=>x.id===cid).items.push({id:uid(),name:v,done:false});save();render();setTimeout(()=>document.getElementById('ci-'+cid)?.focus(),20)}
 document.addEventListener('keydown',e=>{const el=e.target;if(e.key!=='Enter'||e.isComposing)return;if(el.id?.startsWith('invadd-')){e.preventDefault();invAdd(el.id.slice(7));return}if(el.dataset?.addiIn){e.preventDefault();addItem(el.dataset.addiIn)}else if(el.id==='s3new'){e.preventDefault();document.querySelector('[data-act=addS3todo]').click()}});
-document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog],[data-ht],[data-btt]');if(!b||b.closest('dialog'))return;const ds=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog],[data-ht],[data-btt],[data-mbt]');if(!b||b.closest('dialog'))return;const ds=b.dataset;
   if(ds.edit){EDIT[ek(ds.edit)]=snapGet(ds.edit);render();return}
   if(ds.esave){delete EDIT[ek(ds.esave)];save();render();return}
   if(ds.ecancel){const j=EDIT[ek(ds.ecancel)];if(j!==undefined)snapRestore(ds.ecancel,j);delete EDIT[ek(ds.ecancel)];save();render();return}
@@ -4725,6 +5439,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog
   if(ds.btdel){const t=S.bt.find(x=>x.id===ds.btdel);ask(`'${t.npc}: ${btLabel(t)}' 교환을 목록에서 지울까요?`,'삭제',()=>{S.bt=S.bt.filter(x=>x.id!==t.id);save();render()});return}
   if(ds.btspan){S.btSpan=ds.btspan;save();render();return}
   if(ds.gldel){const g=S.goals.find(x=>x.id===ds.gldel);ask(`'${g.name||'이름 없음'}' 제작 목표를 지울까요?`,'삭제',()=>{S.goals=S.goals.filter(x=>x.id!==g.id);save();render()});return}
+  if(ds.mbt){const t=S.mb.find(x=>x.id===ds.mbt),c=cur();mbSet(t,c,mbCnt(t,c)>=t.max?0:t.max);save();render();return}
+  if(ds.mbp){const [id,n]=sp(ds.mbp);const t=S.mb.find(x=>x.id===id),c=cur();mbSet(t,c,mbCnt(t,c)>=+n?+n-1:+n);save();render();return}
+  if(ds.mbfav){const t=S.mb.find(x=>x.id===ds.mbfav);t.fav=!t.fav;window.__mbOpen=true;save();render();return}
+  if(ds.mbdel){const t=S.mb.find(x=>x.id===ds.mbdel);ask(`'${t.name}' 임무를 목록에서 지울까요?`,'삭제',()=>{S.mb=S.mb.filter(x=>x.id!==t.id);window.__mbOpen=true;save();render()});return}
   if(ds.showall!==undefined){S.showAllStats=!S.showAllStats;save();render();return}
   if(ds.recone){const r=curRec()?.vals[S.stats.find(x=>x.id===ds.recone)?.name];if(r){targets()[ds.recone]=r.v;save();render()}return}
   if(ds.fs){applyFS(FS+ +ds.fs);return}
@@ -4754,6 +5472,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog
   if(a==='addServer')ask('새 서버 이름','추가',v=>{if(!v)return;S.servers.push({id:uid(),name:v});save();render()},'예: 데이안');
   if(a==='editHW'){editHW=!editHW;render()}
   if(a==='btEd'){window.__btEd=!window.__btEd;render()}
+  if(a==='mbEd'){window.__mbEd=!window.__mbEd;window.__mbOpen=true;render()}
+  if(a==='mbAllFav'){const L=S.mb.filter(t=>!S.mbTown||t.town===S.mbTown);const on=!L.every(t=>t.fav);L.forEach(t=>t.fav=on);window.__mbOpen=true;save();render()}
+  if(a==='mbAdd'){const t={id:uid(),town:S.mbTown||'',kind:'채집',name:'새 임무',desc:'',mats:'',xp:'',x1:0,max:3,fav:true};S.mb.push(t);window.__mbOpen=true;save();render()}
+  if(a==='mbReset')ask('임무 목록을 기본 목록으로 되돌릴까요? 직접 고친 내용과 ☆ 선택이 사라집니다.','되돌리기',()=>{S.mb=mbSeed();window.__mbOpen=true;save();render()});
   if(a==='btAdd'){const t={id:uid(),town:S.btTown||'',npc:'',give:'',get:'',lim:1,cyc:'daily',fav:true};S.bt.unshift(t);S.btQ='';save();render();setTimeout(()=>document.querySelector(`[data-btf="${t.id}|npc"]`)?.focus(),30)}
   if(a==='btReset')ask('물물교환 목록을 기본 목록으로 되돌릴까요? 직접 추가·수정한 줄과 ☆ 선택이 사라집니다.','되돌리기',()=>{S.bt=btSeed();save();render()});
   if(a==='glAdd'){S.goals.push({id:uid(),name:'',qty:1,mats:''});save();render()}
@@ -4791,7 +5513,9 @@ document.addEventListener('input',e=>{const el=e.target,ds=el.dataset,v=el.value
   if(ds.cfgl){cfgSet(ds.cfgl,v.split('\n').map(s=>s.trim()).filter(Boolean));return}
   if(ds.cfgv){cfgSet(ds.cfgv,v.split('\n').map(s=>s.split('|').map(x=>x.trim())).filter(a=>a[0]&&isFinite(parseFloat(String(a[1]||'').replace(/,/g,'')))).map(([k,n,t])=>t?[k,parseFloat(n.replace(/,/g,'')),t]:[k,parseFloat(n.replace(/,/g,''))]));return}
   if(ds.cfgg){const g=getPath(CFG,ds.cfgg)[0];cfgSet(ds.cfgg,[g,v.split('\n').map(s=>s.split('|').map(x=>x.trim())).filter(a=>a[0]).map(([n,x])=>[n,parseFloat(String(x||'0').replace(/,/g,''))||0])]);return}
+  if(ds.gemrank!==undefined){(S.gemRank??={})[ds.gemrank]=v;save();return}
   if(ds.btq!==undefined){S.btQ=v;const b=$('#btList');if(b)b.innerHTML=btListRows();return}
+  if(ds.mbf){const [id,f]=sp(ds.mbf);S.mb.find(x=>x.id===id)[f]=v;save();return}
   if(ds.btf){const [id,f]=sp(ds.btf);const t=S.bt.find(x=>x.id===id);if(f==='lim'){if(v==='')return;const n=Math.max(0,parseInt(v)||0);t.cyc=n?'daily':'once';t.lim=n||1}else t[f]=v;save();return}
   if(ds.gl){const [id,f]=sp(ds.gl);const g=S.goals.find(x=>x.id===id);g[f]=v;save();const mb=$('#matBox');if(mb&&f!=='name'||mb)mb.innerHTML=btMatBox();return}
   if(ds.hwf){const [id,f]=sp(ds.hwf);const t=S.hw.find(x=>x.id===id);if(f==='max'){if(v==='')return;t.max=Math.max(1,Math.min(30,parseInt(v)||1))}else t.name=v}
@@ -4840,7 +5564,9 @@ document.addEventListener('change',e=>{const el=e.target,ds=el.dataset;
   if(ds.cfginfo){cfgEdit(c=>{c['시즌3']['미확정정보'][+ds.cfginfo].show=el.checked});return}
   if(el.matches('[data-cfgopen]')){cfgEdit(c=>{c['시즌3']['오픈일']=el.value});return}
   if(ds.cfgk){cfgEdit(c=>{c[ds.cfgk]=el.value});return}
+  if(ds.gemrank!==undefined){render();return}
   if(ds.mat!==undefined){(S.mat??={})[ds.mat]=el.value===''?'':num(el.value);save();const mb=$('#matBox');if(mb)mb.innerHTML=btMatBox();return}
+  if(el.matches('[data-mbtown]')){S.mbTown=el.value;save();const b=$('#mbList');if(b)b.innerHTML=mbListRows();return}
   if(el.matches('[data-btscope]')){S.btScope=el.value;save();render();return}
   if(el.matches('[data-bttown]')){S.btTown=el.value;save();const b=$('#btList');if(b)b.innerHTML=btListRows();return}
   if(ds.hws){const [id,f]=sp(ds.hws);S.hw.find(x=>x.id===id)[f]=el.value;save();render();return}
