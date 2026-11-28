@@ -4554,7 +4554,7 @@ function migrate(){if(!S.hw){const old=S.tasks||{};S.hw=[];const acct=/캐시샵
    S.hwChk={};for(const cid of Object.keys(S.checks||{})){const ch=S.chars.find(x=>x.id===cid);if(!ch)continue;for(const [kind,o] of Object.entries(S.checks[cid]||{})){if(!o?.done)continue;
      for(const [tid,n] of Object.entries(o.done)){const t=S.hw.find(x=>x.id===tid);if(!t||!n)continue;const key=t.scope==='acct'?'acct':ch.id;const m=(S.hwChk[key]??={});const cyc=t.cyc;if(!m[cyc]||m[cyc].p!==o.period)m[cyc]={p:o.period,done:{}};m[cyc].done[tid]=Math.max(m[cyc].done[tid]||0,n)}}}
    S.hwSkip??={}}
-  S.hwSkip??={};S.hwChk??={};S.bt??=btSeed();{PLUS_USER=new Set();for(const L of Object.values(S.runeInv||{}))for(const x of L||[])if(/\+$/.test(x.n||''))PLUS_USER.add(x.n.replace(/\s*\+$/,''));{if(PLUS_USER.size)applyCfg();for(const L of Object.values(S.runeInv||{}))for(const x of L||[])x.n=rplus(x.n);for(const g of Object.values(S.gear||{}))for(const q of Object.values(g?.pieces||{}))if(q&&q.rune)q.rune=rplus(q.rune);const seen={};for(const k of Object.keys(S.runeInv||{}))S.runeInv[k]=S.runeInv[k].filter(x=>{const kk=x.part+'|'+x.n;if(seen[k+kk])return false;seen[k+kk]=1;return true})}}if(!S.plusV1){for(const L of Object.values(S.runeInv||{}))for(const x of L||[])x.n=rplus(x.n);for(const g of Object.values(S.gear||{}))for(const q of Object.values(g?.pieces||{}))if(q&&q.rune)q.rune=rplus(q.rune);S.plusV1=1}S.mb??=mbSeed();S.mat??={};S.goals??=[];
+  S.hwSkip??={};S.hwChk??={};S.bt??=btSeed();if(!S.btV2){const N=btSeed(),z=x=>(x||'').replace(/\s+/g,''),k=t=>z((t.npc||'').replace('엘빈','앨빈'))+'|'+z(t.get),k2=t=>k(t)+'|'+z(t.give);const used=new Set();for(const n of N){let o=S.bt.find(t=>!used.has(t)&&k2(t)===k2(n));if(!o){const c=S.bt.filter(t=>!used.has(t)&&k(t)===k(n));if(c.length===1&&N.filter(x=>k(x)===k(n)).length===1)o=c[0]}if(o){used.add(o);Object.assign(o,{town:n.town,npc:n.npc,give:n.give,lim:n.lim,cyc:n.cyc,srv:n.srv,note:n.note})}else S.bt.push(n)}const ord=N.map(k2);S.bt.sort((a,b)=>{const i=ord.indexOf(k2(a)),j=ord.indexOf(k2(b));return (i<0?999:i)-(j<0?999:j)});S.btV2=1}if(!S.btV3){const z=x=>(x||'').replace(/\s+/g,''),k=t=>z(t.npc)+'|'+z(t.get)+'|'+z(t.give);const have=new Set(S.bt.map(k));for(const n of btSeed())if(!have.has(k(n)))S.bt.push(n);S.btV3=1}if(!S.btV4){const z=x=>(x||'').replace(/\s+/g,''),k=t=>z(t.npc)+'|'+z(t.get)+'|'+z(t.give);const have=new Set(S.bt.map(k));for(const n of btSeed())if(!have.has(k(n)))S.bt.push(n);for(const t of S.bt){t.rec=btRecList().includes(t.npc+'|'+t.get);if(t.npc==='오슬라'&&t.get==='운철괴')t.cyc='weekly'}S.btV4=1}{PLUS_USER=new Set();for(const L of Object.values(S.runeInv||{}))for(const x of L||[])if(/\+$/.test(x.n||''))PLUS_USER.add(x.n.replace(/\s*\+$/,''));{if(PLUS_USER.size)applyCfg();for(const L of Object.values(S.runeInv||{}))for(const x of L||[])x.n=rplus(x.n);for(const g of Object.values(S.gear||{}))for(const q of Object.values(g?.pieces||{}))if(q&&q.rune)q.rune=rplus(q.rune);const seen={};for(const k of Object.keys(S.runeInv||{}))S.runeInv[k]=S.runeInv[k].filter(x=>{const kk=x.part+'|'+x.n;if(seen[k+kk])return false;seen[k+kk]=1;return true})}}if(!S.plusV1){for(const L of Object.values(S.runeInv||{}))for(const x of L||[])x.n=rplus(x.n);for(const g of Object.values(S.gear||{}))for(const q of Object.values(g?.pieces||{}))if(q&&q.rune)q.rune=rplus(q.rune);S.plusV1=1}S.mb??=mbSeed();S.mat??={};S.goals??=[];
 S.tasks.shop??=[T('모험가 길드 보급상점 (1차 판매분 먼저)'),T('마물 퇴치 증표 교환'),T('에린 여정 상점 (12/16 종료 전)')];
   S.s3??={todo:S3_TODO.map(t=>({id:uid(),name:t})),done:{},res:{}};
   S.raids??={memo:{},log:{}};
@@ -4636,13 +4636,31 @@ function hwCard(sec){const c=cur(),l=hwFor(c,sec);if(!l.length)return '';const r
   return `<section class="card"><div class="head"><div><h2>${SEC[sec]}</h2><p class="sub">${sub}</p></div><span class="big">${Math.round(r*100)}%</span></div>
   <div class="prog"><i style="width:${r*100}%"></i></div>
   ${l.map(t=>{const n=hwCnt(t,c);const tags=[t.scope!=='char'?`<span class="tag">${SCOPE[t.scope]}</span>`:'',sec==='event'?`<span class="tag">${CYC[t.cyc]}${t.end?` · ~${t.end.slice(5).replace('-','/')} ${dLeft(t.end)}`:''}</span>`:''].join('');
-    return `<div class="task ${n>=t.max?'done':''}"><span class="nm" data-ht="${t.id}">${esc(t.name)} ${tags}</span><div class="pips">${Array.from({length:t.max},(_,i)=>`<button class="pip ${i<n?'on':''}" data-hp="${t.id}|${i+1}" aria-label="${i+1}회">${i<n?'✓':''}</button>`).join('')}</div></div>`}).join('')}</section>`}
+    return `<div class="task ${n>=t.max?'done':''}"><span class="nm" data-ht="${t.id}">${esc(t.name)} ${tags}${t.note?`<span class="note" style="margin:0;display:block;text-decoration:none">${esc(t.note)}</span>`:''}</span><div class="pips">${Array.from({length:t.max},(_,i)=>`<button class="pip ${i<n?'on':''}" data-hp="${t.id}|${i+1}" aria-label="${i+1}회">${i<n?'✓':''}</button>`).join('')}</div></div>`}).join('')}</section>`}
 function hwMatrix(){const secs=['daily','weekly','monthly','event'].filter(s=>S.hw.some(t=>hwActive(t)&&hwSec(t)===s));const cs=S.chars;
   return secs.map(sec=>{const l=S.hw.filter(t=>hwActive(t)&&hwSec(t)===sec);
    return `<h3 style="margin:14px 0 6px">${SEC[sec]}</h3><div class="over"><table class="hwm"><thead><tr><th>숙제</th>${cs.map(c=>`<th class="n">${esc(c.name)}</th>`).join('')}</tr></thead><tbody>
    ${l.map(t=>`<tr><td>${esc(t.name)}${t.scope!=='char'?` <span class="tag">${SCOPE[t.scope]}</span>`:''}</td>${cs.map(c=>{if(hwSkip(c,t))return '<td class="n note" style="margin:0">—</td>';const n=hwCnt(t,c);
      return `<td class="n"><button class="b sm hwc ${n>=t.max?'ok':n?'part':'no'}" data-hc="${t.id}|${c.id}" title="${esc(c.name)} · ${esc(t.name)}">${n>=t.max?'✓':t.max>1?`${n}/${t.max}`:'·'}</button></td>`}).join('')}</tr>`).join('')}
    <tr><td><b>남은 숙제</b></td>${cs.map(c=>{const k=hwFor(c,sec).filter(t=>hwCnt(t,c)<t.max).length;return `<td class="n"><b style="color:${k?'var(--coral)':'var(--teal)'}">${k?k+'개':'완료'}</b></td>`}).join('')}</tr></tbody></table></div>`}).join('')}
+
+const HW_SUGGEST=[
+ ['심층 던전 매우 어려움 1회','weekly','char',1,'이번 주 위치는 성장 가이드 > 레벨 항목에서 확인'],
+ ['뱅가드 브리치','weekly','char',3,''],
+ ['모험가 길드 정기 의뢰 (심층 3·던전 5·사냥터 5)','weekly','char',1,'첫 완료 보상이 가장 좋음: 무색 미스틱 다이스, 공명의 도안 2개'],
+ ['멤버십 한정 아르바이트','weekly','char',1,'멤버십 보유 시'],
+ ['주말 국경 수비대 물자 보급 (이멘마하 아이던)','weekly','char',1,'토 06시~일 18시 수락, 월 06시까지 완료'],
+ ['소울스트림 주간 구입','weekly','server',1,'종류별 30개, 서버 내 공유'],
+ ['콜헨 어부 생선 납품','weekly','char',3,'월~화 은붕어 10 / 수~목 은어 10 / 금~일 고등어 10'],
+ ['생크림 주간 구입 (이멘마하 프레이저)','weekly','char',1,'캐릭터별 30개'],
+ ['진액 주간 구입 (치료소)','weekly','char',1,'캐릭터별 30개'],
+ ['지염 상자 (여관, 하트 토큰 40)','weekly','char',1,''],
+ ['데코 재료 구매','weekly','server',1,'모종(이멘마하 델), 데코 부품(잡화점), 액자(여관)'],
+ ['레어 연금술 재연소 촉매 (고양이 상인)','weekly','char',1,'캐릭터별 20개'],
+ ['길드 상점 연금술 촉매','weekly','server',1,''],
+ ['로나 물물교환 상점 확인 (던바튼 은행 옆)','daily','server',1,'매일 품목이 바뀜'],
+];
+const HW_SUG_SRC='https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1212775';
 function hwEditor(){const c=cur();const sel=(id,f,O,v)=>`<select data-hws="${id}|${f}">${Object.entries(O).map(([k,n])=>`<option value="${k}" ${v===k?'selected':''}>${n}</option>`).join('')}</select>`;
   return `<section class="card" style="margin-top:18px"><div class="head"><h2>숙제 목록 편집</h2><button class="b pri" data-act="editHW">편집 완료</button></div>
   <p class="note" style="margin-top:0">주기: 일간(매일 06시)·주간(월요일 06시)·월간(매월 1일 06시로 가정)·한 번. 범위: 캐릭터별은 캐릭터마다, 서버 공통은 같은 서버 캐릭터끼리 한 번, 계정 공통은 계정 전체에서 한 번 체크합니다. 시작·종료일을 넣으면 '이벤트·기간 한정'으로 옮겨지고, 종료일이 지나면 사라집니다. '안 함'은 지금 고른 캐릭터(${esc(c.name)})에만 적용됩니다.</p>
@@ -4653,7 +4671,8 @@ function hwEditor(){const c=cur();const sel=(id,f,O,v)=>`<select data-hws="${id}
    <td style="text-align:center"><input type="checkbox" data-hwskip="${t.id}" ${hwSkip(c,t)?'checked':''} aria-label="${esc(c.name)} 안 함" style="width:20px;height:20px"></td>
    <td style="white-space:nowrap"><button class="b x" data-hwmv="${t.id}|-1" aria-label="위로">▲</button><button class="b x" data-hwmv="${t.id}|1" aria-label="아래로">▼</button><button class="b x" data-hwdel="${t.id}" aria-label="삭제">✕</button></td></tr>`).join('')}</tbody></table></div>
   <div class="bar"><button class="b sm" data-hwadd="daily">+ 일간</button><button class="b sm" data-hwadd="weekly">+ 주간</button><button class="b sm" data-hwadd="monthly">+ 월간</button><button class="b sm" data-hwadd="event">+ 이벤트 (2주)</button></div>
-  <p class="note">흐리게 보이는 줄은 기간이 지났거나 아직 시작 전인 숙제입니다.</p></section>`}
+  <p class="note">흐리게 보이는 줄은 기간이 지났거나 아직 시작 전인 숙제입니다.</p>
+  ${(()=>{const has=n=>S.hw.some(t=>t.name===n);const L=HW_SUGGEST.filter(x=>!has(x[0]));return L.length?`<h3 style="margin:14px 0 4px">추천 숙제 (누르면 추가)</h3><div class="bar" style="margin-top:0">${L.map(x=>`<button class="b sm" data-hwsug="${esc(x[0])}" title="${esc(x[4])}">+ ${esc(x[0])} <span class="note" style="margin:0">${x[1]==='weekly'?'주간':'일간'}${x[2]==='server'?'·서버':''}${x[3]>1?' '+x[3]+'회':''}</span></button>`).join('')}</div><p class="note">출처: <a href="${HW_SUG_SRC}" target="_blank" rel="noopener">에반갤 '안해도 되지만 하면 좋은 주간 숙제들'</a>(2026.07)</p>`:''})()}</section>`}
 function renderHW(){const c=cur();const cards=['daily','weekly','monthly','event'].map(hwCard).join('');
   return `<div class="bar" style="margin-top:0"><button class="b ${editHW?'pri':''}" data-act="editHW">${editHW?'편집 완료':'숙제 목록 편집'}</button><button class="b" data-act="resetHW">${esc(c.name)} 이번 체크 초기화</button></div>
   ${editHW?hwEditor():''}
@@ -4663,109 +4682,149 @@ function renderHW(){const c=cur();const cards=['daily','weekly','monthly','event
 
 // ---- 5단계: 물물교환 ----
 const BT_SRC='https://www.inven.co.kr/board/mabimo/6366/66';
-function btDefStr(){return `티르코네일|노라|말콤의 폭신한 양털 베개|여행자 간식|3
-티르코네일|데이안|펫 먹이|상급 양털 x4|10
-티르코네일|딜리스|쑥쑥 버섯 x3|네잎클로버|1
-티르코네일|라사|사과 주스|고급 연금술 재연소 촉매|1
-티르코네일|라사|연금술 부스러기 x3|고급 연금술 재연소 촉매|1
-티르코네일|라사|고급 연금술 재연소 촉매 x15|레어 연금술 재연소 촉매|1
-티르코네일|레이널드|마요네즈 고기볶음 x2|치명타 비약|1
-티르코네일|말콤|양털 x50|빈 악보|1
-티르코네일|말콤|거미줄 x5|말콤의 폭신한 양털 베개|1
-티르코네일|메이븐|케이틴 특제 통밀빵|성수|0
-티르코네일|알리사|달걀 x10|연금술 부스러기|1
-티르코네일|알리사|라벤더 꽃|연금술 부스러기|1
-티르코네일|알리사|달걀 x3|밀가루|1
-티르코네일|알리사|라벤더 꽃|밀가루|1
-티르코네일|엔델리온|케이틴 특제 통밀빵 x10|성수 x10|0
-티르코네일|케이틴|우유 x10|케이틴 특제 통밀빵 x3|1
-티르코네일|케이틴|밀가루 x10|식재료 가공 시설 설계도 (3레벨)|1
-티르코네일|퍼거스|분해된 장비 부품|철광석|10
-티르코네일|퍼거스|분해된 장비 부품|석탄 x3|10
-티르코네일|퍼거스|강철괴 x2|합금강괴|4
-티르코네일|퍼거스|광석 x100|분해된 장비 부품 x10|1
-두갈드아일|엘빈|생가죽 x5|타닌 가루 x5|10
-두갈드아일|엘빈|상급 가죽|상급 통나무|10
-두갈드아일|엘빈|야채 볶음|상급 목재 x4|2
-두갈드아일|엘빈|옷감+ x5|가죽 가공 시설 설계도 (3레벨)|1
-두갈드아일|트레이시|통나무|생가죽|10
-두갈드아일|트레이시|통나무 x10|상급 생가죽|10
-두갈드아일|트레이시|상급 통나무|나무 진액 x4|5
-두갈드아일|트레이시|조개찜 x2|트레이시의 원목 오르골|1
-두갈드아일|트레이시|애벌레 x5|목재 가공 시설 설계도 (3레벨)|1
-던바튼|글리니스|포크 인 밀크|글리니스 수제 케이크|1
-던바튼|글리니스|생크림 x4|글리니스의 애플 밀크티|1
-던바튼|글리니스|사과 수플레|음식 제작대 설계도 (3레벨)|1
-던바튼|네리스|동광석|상급 생가죽|10
-던바튼|네리스|합금강괴 x2|특수강괴|4
-던바튼|마누스|펫 먹이 x10|생명의 마나석|2
-던바튼|발터|트레이시의 원목 오르골|가죽 x6|2
-던바튼|발터|참사랑어 x5|하트 토큰|2
-던바튼|발터|어둠 유령 고기 x5|화염 마법 유탄|3
-던바튼|발터|어둠 유령 고기 x5|번개 마법 유탄|3
-던바튼|발터|어둠 유령 고기 x5|바람 마법 유탄|3
-던바튼|발터|어둠 유령 고기 x5|산성 마법 유탄|3
-던바튼|스튜어트|연금술 부스러기|불꽃의 결정|5
-던바튼|스튜어트|연금술 부스러기|얼음의 결정|5
-던바튼|스튜어트|연금술 부스러기|전기의 결정|5
-던바튼|스튜어트|연금술 부스러기|광휘의 결정|5
-던바튼|스튜어트|연금술 부스러기|봉인의 결정|5
-던바튼|스튜어트|강화 재연소 촉매 x5|미가공 골드 원석 x7|1
-던바튼|스튜어트|레어 연금술 재연소 촉매 x50|미가공 골드 원석 x7|1
-던바튼|시몬|상급 실크 x10|염색약 베이스 x3|1
-던바튼|시몬|유령 반딧불이 x2|옷감 가공 시설 설계도 (3레벨)|1
-던바튼|시몬|완벽한 붕대 x100|옷감+ x10|1
-던바튼|아란웬|클래스 마스터 메달|정령의 흔적 x20|1
-던바튼|아란웬|감자 샐러드 x2|궁극기 비약|1
-던바튼|아이라|주인 없는 소설책|종이 x10|1
-던바튼|제롬|리코타 치즈 샐러드|실크 x4|2
-던바튼|제롬|크림소스 스테이크|상급 실크 x4|1
-던바튼|제이미|사과 수플레|상급 옷감 x4|2
-던바튼|제이미|사과 생크림 케이크|상급 옷감+ x4|1
-던바튼|칼릭스|글리니스의 애플 밀크티 x2|가죽+ x10|2
-던바튼|칼릭스|불사의 가루 x5|레몬 x3|1
-던바튼|칼릭스|불사의 가루 x5|후추 x2|1
-던바튼|플로라|글리니스 수제 케이크 x2|주인 없는 소설책|1
-콜헨|카린|감자수프 x3|펫 먹이 x10|1
-콜헨|아르미스|특수강괴 x2|은합금괴|3
-콜헨|아르미스|백동 광석|동광석 x10|1
-콜헨|아르미스|석탄 x20|금속 가공 시설 설계도 (3레벨)|1
-콜헨|아르미스|내열 붕대 x5|무기 제작대 설계도 (3레벨)|1
-콜헨|케아라|상급 목재+ x10|응축된 바람 x3|3
-콜헨|케아라|상급 목재+ x10|독주머니 x3|3
-콜헨|케아라|성수 x10|물이 든 병 x50|1
-콜헨|케아라|얼음 딸기주스 x2|상급 치명타 비약|1
-콜헨|코너|건강 드링크|네잎클로버 x3|3
-콜헨|코너|초롱아귀 x5|폐허의 마나석|3
-콜헨|킬리언|깔끔 버섯 포자 x5|건강 드링크|5
-가이레흐 언덕|셰이머스|물이 든 병 x10|고풍스러운 포장지|3
-반호르|아이데른|농어 매운탕|은합금괴 x10|1
-반호르|에일렌|특수강괴 x3|은합금괴|1
-반호르|에일렌|합금강괴 x30|은합금괴|1
-반호르|숀|생채기꽃 x10|물이 든 병 x10|1
-반호르|숀|고풍스러운 포장지|정성이 담긴 꽃다발|1
-반호르|제니퍼|콩 x10|담백한 고기 x15|1
-반호르|길모어|최상급 목재 x10|최상급 실크 x5|1
-반호르|이비|정성이 담긴 꽃다발|낙엽 나방 x10|1`}
-function btSeed(){return btDefStr().split('\n').map(l=>{const [town,npc,give,get,lim]=l.split('|');return {id:uid(),town,npc,give,get,lim:+lim||1,cyc:+lim?'daily':'once',fav:false}})}
+function btDefStr(){return `티르코네일|노라|말콤의 폭신한 양털 베개|여행자 간식|3|d|0|베개는 말콤에게 거미줄 5개로 교환
+티르코네일|데이안|펫 먹이|상급 양털 x4|10|d|0|
+티르코네일|딜리스|쑥쑥 버섯 x3|네잎클로버|1|d|0|
+티르코네일|라사|사과 주스|고급 연금술 재연소 촉매|1|d|1|사과 주스(1개): 사과 4, 허브 2, 물이 든 병 1, 설탕 2 / 구매: 던바튼 글리니스 주 3개(3,000G)
+티르코네일|라사|연금술 부스러기 x3|고급 연금술 재연소 촉매|1|d|0|
+티르코네일|라사|고급 연금술 재연소 촉매 x15|레어 연금술 재연소 촉매|1|d|0|
+티르코네일|레이널드|마요네즈 고기볶음 x2|치명타 비약|1|d|0|마요네즈 고기볶음(2개): 고기 8, 양배추 2, 마요네즈 2(달걀 20, 식용유 4)
+티르코네일|말콤|양털 x50|빈 악보|1|d|0|
+티르코네일|말콤|거미줄 x5|말콤의 폭신한 양털 베개|1|d|0|
+티르코네일|메이븐|케이틴 특제 통밀빵|성수|1|d|1|
+티르코네일|알리사|달걀 x10|연금술 부스러기|1|d|0|
+티르코네일|알리사|라벤더 꽃|연금술 부스러기|1|d|0|
+티르코네일|알리사|달걀 x3|밀가루|1|d|0|
+티르코네일|알리사|라벤더 꽃|밀가루|1|d|0|
+티르코네일|엔델리온|케이틴 특제 통밀빵 x10|성수 x10|1|d|1|
+티르코네일|케이틴|우유 x10|케이틴 특제 통밀빵 x3|1|d|0|
+티르코네일|케이틴|밀가루 x10|식재료 가공 시설 설계도 (3레벨)|1|d|0|밀가루(10개): 밀 60
+티르코네일|퍼거스|분해된 장비 부품|철광석|10|d|0|
+티르코네일|퍼거스|분해된 장비 부품|석탄 x3|10|d|0|
+티르코네일|퍼거스|강철괴 x2|합금강괴|4|d|0|강철괴(3개): 철괴 3, 석탄 4
+티르코네일|퍼거스|광석 x100|분해된 장비 부품 x10|1|d|0|
+티르코네일|말콤|전문 캠프파이어 키트|다목적 제작대 설계도 (3레벨)|1|d|0|전문 캠프파이어 키트(1개): 나뭇가지 5, 상급 통나무+ 4, 돌멩이 10
+두갈드아일|앨빈|생가죽 x5|타닌 가루 x5|10|d|0|
+두갈드아일|앨빈|상급 가죽|상급 통나무|10|d|0|
+두갈드아일|앨빈|야채 볶음|상급 목재 x4|2|d|0|야채 볶음(1개): 감자 8, 양파 3, 양배추 6, 허브 2
+두갈드아일|앨빈|옷감+ x5|가죽 가공 시설 설계도 (3레벨)|1|d|0|옷감+(3개): 옷감 6, 양털 8
+두갈드아일|트레이시|통나무|생가죽|10|d|0|
+두갈드아일|트레이시|통나무 x10|상급 생가죽|10|d|0|
+두갈드아일|트레이시|상급 통나무|나무 진액 x4|5|d|0|
+두갈드아일|트레이시|조개찜 x2|트레이시의 원목 오르골|1|d|0|조개찜(2개): 조개 20, 물이 든 병 10, 레몬 8, 허브 6
+두갈드아일|트레이시|애벌레 x5|목재 가공 시설 설계도 (3레벨)|1|d|0|
+던바튼|글리니스|포크 인 밀크|글리니스 수제 케이크|1|d|0|포크 인 밀크(1개): 고기 8, 우유 4, 마늘 2, 허브 2
+던바튼|글리니스|생크림 x4|글리니스의 애플 밀크티|1|d|0|생크림(4개): 우유 24, 달걀 12, 설탕 4 / 구매: 이멘마하 프레이저 주 30개(1,100G)
+던바튼|글리니스|사과 수플레|음식 제작대 설계도 (3레벨)|1|d|0|사과 수플레(1개): 사과 8, 밀가루 2, 달걀 4, 설탕 4
+던바튼|네리스|동광석|상급 생가죽|10|d|0|
+던바튼|네리스|합금강괴 x2|특수강괴|4|d|0|합금강괴(3개): 강철괴 3, 동광석 15, 석탄 8
+던바튼|마누스|펫 먹이 x10|생명의 마나석|2|d|0|
+던바튼|발터|트레이시의 원목 오르골|가죽 x6|2|d|0|오르골은 트레이시에게 조개찜 2개로 교환
+던바튼|발터|참사랑어 x5|하트 토큰|2|d|0|
+던바튼|발터|어둠 유령 고기 x5|화염 마법 유탄|3|d|0|
+던바튼|발터|어둠 유령 고기 x5|번개 마법 유탄|3|d|0|
+던바튼|발터|어둠 유령 고기 x5|바람 마법 유탄|3|d|0|
+던바튼|발터|어둠 유령 고기 x5|산성 마법 유탄|3|d|0|
+던바튼|스튜어트|연금술 부스러기|불꽃의 결정|5|d|0|
+던바튼|스튜어트|연금술 부스러기|얼음의 결정|5|d|0|
+던바튼|스튜어트|연금술 부스러기|전기의 결정|5|d|0|
+던바튼|스튜어트|연금술 부스러기|광휘의 결정|5|d|0|
+던바튼|스튜어트|연금술 부스러기|봉인의 결정|5|d|0|
+던바튼|스튜어트|강화 재연소 촉매 x5|미가공 골드 원석 x7|1|d|0|
+던바튼|스튜어트|레어 연금술 재연소 촉매 x50|미가공 골드 원석 x7|1|d|0|
+던바튼|시몬|상급 실크 x10|염색약 베이스 x3|1|d|0|상급 실크(2개): 실크 4, 튼튼버섯 진액 8
+던바튼|시몬|유령 반딧불이 x2|옷감 가공 시설 설계도 (3레벨)|1|d|0|
+던바튼|시몬|완벽한 붕대 x100|옷감+ x10|1|d|0|
+던바튼|아란웬|클래스 마스터 메달|정령의 흔적 x20|1|d|0|횟수 제한 없음
+던바튼|아란웬|감자 샐러드 x2|궁극기 비약|1|d|0|감자 샐러드(2개): 감자 8, 양배추 4, 마요네즈 2(달걀 20, 식용유 4)
+던바튼|아이라|주인 없는 소설책|종이 x10|1|d|0|소설책은 플로라에게 글리니스 수제 케이크 2개로 교환
+던바튼|제롬|리코타 치즈 샐러드|실크 x4|2|d|0|리코타 치즈 샐러드(1개): 양배추 4, 치즈 2(우유 6, 소금 1), 마요네즈 1(달걀 10, 식용유 2)
+던바튼|제롬|크림소스 스테이크|상급 실크 x4|1|d|0|크림소스 스테이크(1개): 고기 10, 생크림 2, 마늘 2, 후추 3
+던바튼|제이미|사과 수플레|상급 옷감 x4|2|d|0|사과 수플레(1개): 사과 8, 밀가루 2, 달걀 4, 설탕 4
+던바튼|제이미|사과 생크림 케이크|상급 옷감+ x4|1|d|0|사과 생크림 케이크(1개): 사과 12, 생크림 2, 밀가루 4, 설탕 9
+던바튼|칼릭스|글리니스의 애플 밀크티 x2|가죽+ x10|1|d|0|애플 밀크티는 글리니스에게 생크림 4개로 교환
+던바튼|칼릭스|불사의 가루 x5|레몬 x3|1|d|0|
+던바튼|칼릭스|불사의 가루 x5|후추 x2|1|d|0|
+던바튼|플로라|글리니스 수제 케이크 x2|주인 없는 소설책|1|d|0|케이크는 글리니스에게 포크 인 밀크로 교환
+던바튼|발터|포크 인 밀크|데코 제작 부품 x2|1|d|1|포크 인 밀크(1개): 고기 8, 우유 4, 마늘 2, 허브 2
+던바튼|시몬|세공된 페리도트S|방어구 제작대 설계도 (3레벨)|1|d|0|
+던바튼|시몬|꿈을 비추는 거울 조각|황금 주괴 더미(엘리트) x2|1|d|0|횟수 제한 없음
+콜헨|아르미스|특수강괴 x2|은합금괴|1|d|1|특수강괴(3개): 합금강괴 8, 백동 광석 40, 석탄 24 / 네리스 교환: 합금강괴 2개
+콜헨|아르미스|백동 광석|동광석 x10|1|d|0|
+콜헨|아르미스|석탄 x20|금속 가공 시설 설계도 (3레벨)|1|d|0|
+콜헨|아르미스|내열 붕대 x5|무기 제작대 설계도 (3레벨)|1|d|0|내열 붕대: 붕대 5, 튼튼 버섯 가루 1, 불꽃의 결정 1
+콜헨|케아라|상급 목재+ x10|응축된 바람 x3|3|d|0|상급 목재+(3개): 상급 목재 4, 상급 통나무+ 20, 나무 진액 12
+콜헨|케아라|상급 목재+ x10|독주머니 x3|3|d|0|
+콜헨|케아라|성수 x10|물이 든 병 x50|1|d|0|성수가 귀하므로 물은 우물에서 채집 권장
+콜헨|케아라|얼음 딸기주스 x2|상급 치명타 비약|1|d|0|얼음 딸기주스(2개): 얼음 20, 딸기 12, 허브 6, 설탕 8 / 얼음: 코너 주 30개(600G)
+콜헨|코너|건강 드링크|네잎클로버 x3|3|d|0|
+콜헨|코너|생명의 마나석|폐허의 마나석|5|d|1|
+콜헨|킬리언|깔끔 버섯 포자 x5|건강 드링크|5|d|0|깔끔 버섯 포자: 깔끔 버섯 30, 종이 3
+콜헨|킬리언|알리오 올리오|네잎클로버 x8|1|d|0|알리오 올리오: 마늘 7, 면 2(밀가루 3, 달걀 5, 물이 든 병 1), 양파 2, 후추 2
+콜헨|킬리언|독주머니 x3|약품 가공 시설 설계도 (3레벨)|1|d|0|
+콜헨|킬리언|석양나비|약품 제작대 설계도 (3레벨)|1|d|0|
+콜헨|코너|초롱아귀 x5|하트 토큰|3|d|0|
+콜헨|아르미스|저주 해제 물약 x100|성수 x10|1|d|0|
+얼음 협곡 임시 초소|카린|감자수프 x3|펫 먹이 x10|1|d|0|감자 수프(3개): 감자 36, 우유 15, 허브 9, 후추 18
+가이레흐 언덕|셰이머스|물이 든 병 x10|고풍스러운 포장지|3|d|0|
+가이레흐 언덕|셰이머스|샤와르마|뛰어난 붕대 x5|1|d|0|샤와르마(1개): 담백한 고기 10, 콩 12, 밀가루 3, 양배추 5, 레몬 2
+반호르|아이데른|농어 매운탕|은합금괴 x10|1|w|0|농어 매운탕(1개): 농어 6, 무 4, 양파 6, 물이 든 병 5, 고춧가루 4, 후추 2
+반호르|에일렌|특수강괴 x3|은합금괴|1|d|0|네리스 교환으로 특수강괴 마련
+반호르|에일렌|합금강괴 x30|은합금괴|1|d|0|네리스 교환으로 특수강괴 마련
+반호르|숀|생채기꽃 x10|물이 든 병 x10|1|d|0|
+반호르|숀|고풍스러운 포장지|정성이 담긴 꽃다발|1|d|0|포장지는 셰이머스에게 물이 든 병 10개로 교환
+반호르|제니퍼|콩 x10|담백한 고기 x15|1|d|0|
+반호르|길모어|최상급 목재 x10|최상급 실크 x5|1|d|0|최상급 목재(3개): 상급 목재+ 5, 최상급 통나무 20, 나무 진액 16
+반호르|이비|정성이 담긴 꽃다발|낙엽 나방 x10|1|d|0|꽃다발은 숀에게 고풍스러운 포장지로 교환
+반호르|컴건|두유 파스닙 케이크|뛰어난 회복 물약 x6|1|d|0|두유 파스닙 케이크(1개): 두유 4, 파스닙 6, 생크림 2, 밀가루 4, 설탕 9
+반호르|길모어|생명의 마나석|광산의 마나석|5|d|0|
+반호르|길모어|생명의 마나석|황야의 마나석|10|d|0|
+센마이 평원|일레인|운철 광석 x100|가죽+ x3|1|d|0|
+센마이 평원|일레인|최상급 통나무+ x100|부드러운 통나무 x3|1|d|0|
+이멘마하|크레이그|금은 매운탕|최상급 내열의 붕대 x3|1|d|1|금은 매운탕(1개): 금린어 4, 은붕어 4, 무 6, 물이 든 병 5, 양파 10, 고춧가루 4
+이멘마하|크레이그|금은 매운탕|최상급 방한의 붕대 x3|1|d|1|금은 매운탕(1개): 금린어 4, 은붕어 4, 무 6, 물이 든 병 5, 양파 10, 고춧가루 4
+이멘마하|크레이그|금은 매운탕|최상급 절연의 붕대 x3|1|d|1|금은 매운탕(1개): 금린어 4, 은붕어 4, 무 6, 물이 든 병 5, 양파 10, 고춧가루 4
+이멘마하|크레이그|금은 매운탕|최상급 축복의 붕대 x3|1|d|1|금은 매운탕(1개): 금린어 4, 은붕어 4, 무 6, 물이 든 병 5, 양파 10, 고춧가루 4
+이멘마하|크레이그|금은 매운탕|최상급 봉인의 붕대 x3|1|d|1|금은 매운탕(1개): 금린어 4, 은붕어 4, 무 6, 물이 든 병 5, 양파 10, 고춧가루 4
+이멘마하|도나|호박 파이 x3|성수 묶음 상자|1|w|1|호박 파이(3개): 호박 30, 생강 6, 생크림 9, 밀가루 12, 설탕 6
+이멘마하|도나|선물용 꽃다발|성수|1|d|0|
+이멘마하|오슬라|카레라이스|철괴 x5|2|w|0|카레라이스(6개): 고기 60, 밥 18, 당근 18, 감자 48, 카레가루 12
+이멘마하|오슬라|카레라이스 x2|운철괴|1|w|0|
+이멘마하|오슬라|매콤 파프리카 스튜|백금강괴|1|w|0|횟수 미확인 (에반갤 주간 숙제 글, 2026.07)
+이멘마하|델렌|가든 샐러드|특급 목재|1|w|0|횟수 미확인 (에반갤 주간 숙제 글, 2026.07)
+이멘마하|고든|쌀 x30|밀가루 x10|5|w|0|
+이멘마하|고든|발효된 찻잎 x10|묵직한 감자 x5|1|w|1|발효된 찻잎(3개): 말린 찻잎 5, 옷감 3
+이멘마하|델렌|호박 수프 x2|최상급 가죽+|2|w|0|호박 수프(2개): 호박 20, 감자 12, 양파 12, 생강 4, 생크림 10
+이멘마하|델렌|호박 수프 x2|최상급 목재+|1|w|0|횟수 미확인 · 호박 수프(2개): 호박 20, 감자 12, 양파 12, 생강 4, 생크림 10
+이멘마하|델렌|생명의 마나석 x7|변형의 마나석 x7|5|w|1|
+이멘마하|델렌|호박 수프|데코 제작 부품+ x3|2|w|1|
+이멘마하|델렌|녹차 크레이프 케이크 x2|상급 데코 제작 부품 x3|1|w|1|녹차 크레이프 케이크(2개): 말린 찻잎 20, 딸기 12, 생크림 12, 밀가루 8, 설탕 12
+이멘마하|델|점토 x100|선물용 꽃다발|1|d|0|
+이멘마하|엘레노아|녹차 크레이프 케이크 x2|최상급 옷감+|2|w|0|
+이멘마하|갈빈|분해된 장비 부품 x1000|튼튼한 밧줄|1|w|1|`}
+function btRecList(){return ["오슬라|백금강괴", "오슬라|운철괴", "델렌|특급 목재", "아이데른|은합금괴 x10", "제이미|상급 옷감 x4", "앨빈|상급 목재 x4", "퍼거스|합금강괴", "라사|레어 연금술 재연소 촉매"]}
+var BT_REC_SRC='https://gall.dcinside.com/mgallery/board/view/?id=enban&no=1212775';
+function btSeed(){return btDefStr().split('\n').map(l=>{const [town,npc,give,get,lim,c,srv,note]=l.split('|');return {id:uid(),town,npc,give,get,lim:+lim||1,cyc:{d:'daily',w:'weekly',o:'once'}[c]||'daily',srv:srv==='1',note:note||'',fav:false,rec:btRecList().includes(npc+'|'+get)}})}
 const parseMat=t=>String(t||'').split(/\n|,|\s\+\s/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.*?)\s*[x×*]\s*(\d+)\s*$/i);return m?{n:m[1].trim(),c:+m[2]}:{n:x,c:1}});
 const btKey=c=>S.btScope==='char'?c.id:'acct';
 const btMax=t=>t.cyc==='once'?1:t.lim;
-const btCnt=(t,c)=>Math.min(hwDone('bt:'+btKey(c),t.cyc)[t.id]||0,btMax(t));
-const btSet=(t,c,n)=>{hwDone('bt:'+btKey(c),t.cyc)[t.id]=Math.max(0,Math.min(btMax(t),n))};
+const btK=(t,c)=>t.srv?'srv:'+(c.server||''):btKey(c);
+const btCnt=(t,c)=>Math.min(hwDone('bt:'+btK(t,c),t.cyc)[t.id]||0,btMax(t));
+const btSet=(t,c,n)=>{hwDone('bt:'+btK(t,c),t.cyc)[t.id]=Math.max(0,Math.min(btMax(t),n))};
 const btLabel=t=>`${t.give} → ${t.get}`;
+const btLim=t=>t.cyc==='once'?'계정 1회':(t.cyc==='weekly'?'주 ':'일 ')+t.lim+'회';
 function btToday(){const c=cur(),l=S.bt.filter(t=>t.fav);if(!l.length)return '<p class="empty">아래 \'전체 물물교환 목록\'에서 ☆를 눌러 내가 하는 교환을 고르세요.</p>';
   const tot=l.reduce((a,t)=>a+btMax(t),0),got=l.reduce((a,t)=>a+btCnt(t,c),0),r=tot?got/tot:1;
   const towns=[...new Set(l.map(t=>t.town))];
   return `<div class="head" style="margin-top:0"><p class="sub" style="margin:0">${nextReset('daily')} · ${S.btScope==='char'?esc(c.name)+' 기준':'계정 공통'}</p><span class="big">${Math.round(r*100)}%</span></div><div class="prog"><i style="width:${r*100}%"></i></div>
   ${towns.map(tw=>`<h3 style="margin:12px 0 2px">${esc(tw)}</h3>${l.filter(t=>t.town===tw).map(t=>{const n=btCnt(t,c),m=btMax(t);
-    return `<div class="task ${n>=m?'done':''}"><span class="nm" data-btt="${t.id}"><b>${esc(t.npc)}</b> ${esc(btLabel(t))}${t.cyc==='once'?' <span class="tag">계정 1회</span>':''}</span><div class="pips">${m>5?`<button class="b sm" data-btn="${t.id}|-1" aria-label="1회 빼기">−</button><b style="min-width:52px;text-align:center">${n}/${m}</b><button class="b sm" data-btn="${t.id}|1" aria-label="1회 더하기">+</button>`:Array.from({length:m},(_,i)=>`<button class="pip ${i<n?'on':''}" data-btp="${t.id}|${i+1}" aria-label="${i+1}회">${i<n?'✓':''}</button>`).join('')}</div></div>`}).join('')}`).join('')}`}
+    return `<div class="task ${n>=m?'done':''}"><span class="nm" data-btt="${t.id}"><b>${esc(t.npc)}</b> ${esc(btLabel(t))}${t.cyc!=='daily'?` <span class="tag">${btLim(t)}</span>`:''}${t.srv?' <span class="tag">서버 공통</span>':''}${t.rec?' <span class="tag" style="color:#2563eb">추천</span>':''}</span><div class="pips">${m>5?`<button class="b sm" data-btn="${t.id}|-1" aria-label="1회 빼기">−</button><b style="min-width:52px;text-align:center">${n}/${m}</b><button class="b sm" data-btn="${t.id}|1" aria-label="1회 더하기">+</button>`:Array.from({length:m},(_,i)=>`<button class="pip ${i<n?'on':''}" data-btp="${t.id}|${i+1}" aria-label="${i+1}회">${i<n?'✓':''}</button>`).join('')}</div></div>`}).join('')}`).join('')}`}
 function matNeeds(){const c=cur(),N={},add=(n,v,src,left)=>{const o=(N[n]??={n,full:0,left:0,src:new Set()});o.full+=v;o.left+=left;o.src.add(src)};
   const days=S.btSpan==='week'?7:1;
-  for(const t of S.bt.filter(x=>x.fav)){const m=btMax(t),rem=m-btCnt(t,c),mul=t.cyc==='once'?1:days;for(const g of parseMat(t.give))add(g.n,g.c*m*mul,'물물교환: '+t.npc,g.c*(rem+(t.cyc==='once'?0:m*(days-1))))}
+  for(const t of S.bt.filter(x=>x.fav)){const m=btMax(t),rem=m-btCnt(t,c),dl=t.cyc==='daily',mul=dl?days:1;for(const g of parseMat(t.give))add(g.n,g.c*m*mul,'물물교환: '+t.npc,g.c*(rem+(dl?m*(days-1):0)))}
   for(const t of (S.mb||[]).filter(x=>x.fav)){const rem=t.max-mbCnt(t,c);for(const g of parseMat(t.mats))add(g.n,g.c,'임무: '+t.name,g.c*rem/t.max)}
   for(const g of S.goals||[]){if(!(g.name||'').trim())continue;const q=num(g.qty)||1;for(const x of parseMat(g.mats))add(x.n,x.c*q,'제작: '+g.name,x.c*q)}
-  for(const t of S.bt.filter(x=>x.fav))for(const g of parseMat(t.get))if(N[g.n])N[g.n].gain=(N[g.n].gain||0)+g.c*btMax(t)*(t.cyc==='once'?1:days);
+  for(const t of S.bt.filter(x=>x.fav))for(const g of parseMat(t.get))if(N[g.n])N[g.n].gain=(N[g.n].gain||0)+g.c*btMax(t)*(t.cyc==='daily'?days:1);
   return Object.values(N).sort((a,b)=>a.n.localeCompare(b.n,'ko'))}
 function btMatBox(){const L=matNeeds();if(!L.length)return '<p class="empty">고른 물물교환이나 제작 목표가 없습니다.</p>';const M=S.mat??={};
   const lack=L.filter(o=>num(M[o.n])<o.left).length;
@@ -4776,10 +4835,10 @@ function btGoals(){const G=S.goals??=[];
   return `${G.length?G.map(g=>`<div class="erow4" style="grid-template-columns:1.2fr 80px 2fr 40px;align-items:start" data-glid="${g.id}"><input value="${esc(g.name||'')}" data-gl="${g.id}|name" placeholder="만들 것 (예: 은합금괴)"><input type="number" min="1" value="${esc(g.qty??1)}" data-gl="${g.id}|qty" placeholder="개수" aria-label="개수"><textarea rows="2" data-gl="${g.id}|mats" placeholder="1개당 재료, 한 줄에 하나&#10;예: 특수강괴 x3">${esc(g.mats||'')}</textarea><button class="b x" data-gldel="${g.id}" aria-label="삭제">✕</button></div>`).join(''):'<p class="note">아직 없습니다.</p>'}
   <div class="bar"><button class="b sm" data-act="glAdd">+ 제작 목표 추가</button></div>`}
 function btListRows(){const q=(S.btQ||'').trim(),tw=S.btTown||'';const ed=!!window.__btEd;
-  const L=S.bt.filter(t=>(!tw||t.town===tw)&&(!q||[t.town,t.npc,t.give,t.get].join(' ').includes(q)));
+  const L=S.bt.filter(t=>(!S.btRecOnly||t.rec)&&(!tw||t.town===tw)&&(!q||[t.town,t.npc,t.give,t.get].join(' ').includes(q)));
   if(!L.length)return '<p class="note">찾는 교환이 없습니다.</p>';
-  return `<div class="over"><table><thead><tr><th></th><th>마을</th><th>NPC</th><th>내는 것</th><th>받는 것</th><th class="n">하루 횟수</th>${ed?'<th></th>':''}</tr></thead><tbody>${L.map(t=>ed?`<tr><td><button class="b x" data-btfav="${t.id}" aria-label="고르기">${t.fav?'★':'☆'}</button></td>${['town','npc','give','get'].map(f=>`<td><input value="${esc(t[f])}" data-btf="${t.id}|${f}" style="min-width:90px"></td>`).join('')}<td class="n"><input type="number" min="0" value="${t.cyc==='once'?0:t.lim}" data-btf="${t.id}|lim" style="width:64px" title="0 = 계정 1회"></td><td><button class="b x" data-btdel="${t.id}" aria-label="삭제">✕</button></td></tr>`
-    :`<tr><td><button class="b x" data-btfav="${t.id}" aria-label="${t.fav?'빼기':'고르기'}" style="color:${t.fav?'var(--coral)':'inherit'}">${t.fav?'★':'☆'}</button></td><td>${esc(t.town)}</td><td><b>${esc(t.npc)}</b></td><td>${esc(t.give)}</td><td>${esc(t.get)}</td><td class="n">${t.cyc==='once'?'계정 1회':t.lim}</td></tr>`).join('')}</tbody></table></div>`}
+  return `<div class="over"><table><thead><tr><th></th><th>마을</th><th>NPC</th><th>내는 것</th><th>받는 것</th><th class="n">횟수</th>${ed?'<th></th>':''}</tr></thead><tbody>${L.map(t=>ed?`<tr><td><button class="b x" data-btfav="${t.id}" aria-label="고르기">${t.fav?'★':'☆'}</button></td>${['town','npc','give','get'].map(f=>`<td><input value="${esc(t[f])}" data-btf="${t.id}|${f}" style="min-width:90px"></td>`).join('')}<td class="n" style="white-space:nowrap"><select data-btc="${t.id}" style="width:72px">${[['daily','하루'],['weekly','주'],['once','1회']].map(([v,n])=>`<option value="${v}" ${t.cyc===v?'selected':''}>${n}</option>`).join('')}</select><input type="number" min="1" value="${t.lim}" data-btf="${t.id}|lim" style="width:56px"><label class="note" style="margin:0;display:block"><input type="checkbox" data-btsrv="${t.id}" ${t.srv?'checked':''} style="width:16px;height:16px"> 서버 공통</label><input value="${esc(t.note||'')}" data-btf="${t.id}|note" placeholder="메모·레시피" style="margin-top:4px;min-width:140px"></td><td><button class="b x" data-btdel="${t.id}" aria-label="삭제">✕</button></td></tr>`
+    :`<tr><td><button class="b x" data-btfav="${t.id}" aria-label="${t.fav?'빼기':'고르기'}" style="color:${t.fav?'var(--coral)':'inherit'}">${t.fav?'★':'☆'}</button></td><td>${esc(t.town)}</td><td><b>${esc(t.npc)}</b>${t.rec?' <span class="tag" style="background:color-mix(in srgb,#3b82f6 18%,transparent);color:#2563eb">추천</span>':''}</td><td>${esc(t.give)}${t.note?`<div class="note" style="margin:0;white-space:normal">${esc(t.note)}</div>`:''}</td><td>${esc(t.get)}</td><td class="n" style="white-space:nowrap">${btLim(t)}${t.srv?'<div class="note" style="margin:0">서버 공통</div>':''}</td></tr>`).join('')}</tbody></table></div>`}
 function renderBT(){const towns=[...new Set(S.bt.map(t=>t.town))];
   return `<section class="card"><div class="head"><h2>오늘 할 물물교환</h2><span class="bar" style="margin:0"><select data-btscope aria-label="체크 범위"><option value="acct" ${S.btScope!=='char'?'selected':''}>계정 공통으로 체크</option><option value="char" ${S.btScope==='char'?'selected':''}>캐릭터별로 체크</option></select></span></div>
    ${btToday()}<p class="note">NPC 이름이나 교환 내용을 누르면 한 번에 완료·해제됩니다. 횟수가 많은 교환은 −/+ 버튼으로 셉니다.</p></section>
@@ -4787,10 +4846,10 @@ function renderBT(){const towns=[...new Set(S.bt.map(t=>t.town))];
   <section class="card" style="margin-top:18px"><div class="head"><h2>필요한 재료</h2><span class="bar" style="margin:0"><button class="b sm ${S.btSpan!=='week'?'pri':''}" data-btspan="day">하루</button><button class="b sm ${S.btSpan==='week'?'pri':''}" data-btspan="week">일주일</button></span></div><div id="matBox">${btMatBox()}</div></section>
   <section class="card" style="margin-top:18px"><h2>제작 목표</h2><p class="sub">만들려는 것과 1개당 재료를 적으면 위 '필요한 재료'에 더해집니다.</p><div id="glBox">${btGoals()}</div></section>
   <section class="card" style="margin-top:18px"><div class="head"><h2>전체 물물교환 목록</h2><button class="b sm ${window.__btEd?'pri':''}" data-act="btEd">${window.__btEd?'편집 완료':'목록 편집'}</button></div>
-   <div style="display:grid;grid-template-columns:1fr 160px;gap:8px"><input id="btq" value="${esc(S.btQ||'')}" data-btq placeholder="검색 (예: 은합금괴, 케아라)"><select data-bttown aria-label="마을"><option value="">모든 마을</option>${towns.map(t=>`<option ${S.btTown===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+   <div style="display:grid;grid-template-columns:1fr auto 160px;gap:8px;align-items:center"><input id="btq" value="${esc(S.btQ||'')}" data-btq placeholder="검색 (예: 은합금괴, 케아라)"><label class="note" style="margin:0;display:flex;gap:4px;align-items:center;white-space:nowrap"><input type="checkbox" data-btrec ${S.btRecOnly?'checked':''} style="width:18px;height:18px">추천만</label><select data-bttown aria-label="마을"><option value="">모든 마을</option>${towns.map(t=>`<option ${S.btTown===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
    <div id="btList" style="margin-top:8px">${btListRows()}</div>
    ${window.__btEd?'<div class="bar"><button class="b sm" data-act="btAdd">+ 교환 추가</button><button class="b sm x" data-act="btReset">기본 목록으로 되돌리기</button></div>':''}
-   <p class="note">기본 목록은 <a href="${BT_SRC}" target="_blank" rel="noopener">인벤 'NPC 물물교환 총정리'</a>(2025년 4월)를 옮긴 것입니다. 원문에서 구분이 불분명한 몇 줄은 뺐고, 시즌2 이후 바뀐 내용은 반영되지 않았을 수 있습니다. 다르면 '목록 편집'에서 고쳐 주세요. 하루 횟수 0은 계정 1회입니다.</p></section>`}
+   <p class="note">기본 목록은 <a href="https://softit.tistory.com/209" target="_blank" rel="noopener">물물교환 리스트 총정리 2026</a>(2026년 1월)과 <a href="${BT_SRC}" target="_blank" rel="noopener">인벤 총정리</a>(2025년 4월)를 합친 것입니다. '서버 공통'은 같은 서버 캐릭터끼리 횟수를 나눠 씁니다. <span style="color:#2563eb">추천</span>은 <a href="${BT_REC_SRC}" target="_blank" rel="noopener">에반갤 주간 숙제 글</a>(2026.07) 글쓴이가 파란색으로 표시한 교환입니다. 다르면 '목록 편집'에서 고쳐 주세요.</p></section>`}
 
 // ---- 임무게시판 (주간) ----
 const MB_SRC_NOTE='보내 주신 임무게시판 정리표 기준';
@@ -5006,14 +5065,14 @@ function renderGemCheck(g,job){const T={},cnt={};for(const d of PIECES){const q=
 const GEM_TAGS=['강타','연타','이동','보조','방해','생존','소환','원소'];
 const GEM_OPTS=GEM_TAGS.flatMap(t=>['#'+t+' 대미지','#'+t+' 쿨감']);
 function gemTagsOf(t){const out=[];for(const f of parseFx(t||'')){if(!f.pct)continue;const g=GEMTAG(f.k);if(g)out.push(g)}return out}
-function gemGoal(job){const own=(S.gemGoal||{})[job];if(Array.isArray(own)&&own.filter(Boolean).length)return {own:true,g:own.filter(Boolean)};const R=gemRank(job);return {own:false,g:R?R.r.flat().slice(0,3):[]}}
+function gemGoal(job){const own=(S.gemGoal||{})[job];if(Array.isArray(own)&&own.filter(Boolean).length)return {own:true,g:own.filter(Boolean)};const cr=(gearOf(cur().id).craft||'').trim();if(cr){const g=cr.split(/[,·>›\/\s]+/).map(x=>x.trim().replace(/^#/,'')).filter(Boolean).map(x=>/쿨/.test(x)?'#'+x.replace(/\s*쿨감?$/,'')+' 쿨감':'#'+x.replace(/\s*대미지$/,'')+' 대미지').filter(x=>GEM_OPTS.includes(x)).slice(0,3);if(g.length)return {own:true,g,craft:true}}const R=gemRank(job);return {own:false,g:R?R.r.flat().slice(0,3):[]}}
 function gemPlan(tags,goal){const rest=[...tags],keep=[];for(const t of goal){const i=rest.indexOf(t);if(i>=0){keep.push(t);rest.splice(i,1)}}const need=goal.filter(t=>!keep.includes(t)||keep.filter(x=>x===t).length<goal.filter(x=>x===t).length);
   const add=[];const kc={};keep.forEach(t=>kc[t]=(kc[t]||0)+1);for(const t of goal){if(kc[t]){kc[t]--;continue}add.push(t)}
   const swaps=[];const rm=[...rest];for(const a of add){swaps.push([rm.shift()||'(빈 줄)',a])}return {keep,swaps,extra:rm,ok:!swaps.length&&tags.length<=3}}
 function pieceGemNeed(q,job){const G=gemGoal(job).g;if(!G.length)return 0;let n=0;for(let i=0;i<q.gemN;i++){if(!gemTagsOf(q.gemFx[i]).length)continue;if(!gemPlan(gemTagsOf(q.gemFx[i]),G).ok)n++}return n}
 function renderGemPlan(g,job){const G=gemGoal(job);const sel=i=>`<select data-gemgoal="${esc(job)}|${i}" style="width:auto"><option value="">—</option>${GEM_OPTS.map(o=>`<option ${G.g[i]===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
   const rows=[];let tot=0,okN=0;for(const d of PIECES){const q=piece(g,d.id);for(let i=0;i<q.gemN;i++){if(!(q.gems[i]||'').trim()&&!q.gemFx[i])continue;tot++;const T=gemTagsOf(q.gemFx[i]);const P=G.g.length?gemPlan(T,G.g):null;if(P?.ok)okN++;rows.push({d,i,q,T,P})}}
-  return `<h3 style="margin:14px 0 4px">세공 목표</h3><div class="bar" style="margin-top:0;align-items:center">${[0,1,2].map(sel).join('')}${G.own?'<button class="b sm" data-gemgoalreset="'+esc(job)+'">기본값으로</button>':'<span class="note" style="margin:0">기본값: 세공 순위 1~3번째</span>'}</div>
+  return `<h3 style="margin:14px 0 4px">세공 목표</h3><div class="bar" style="margin-top:0;align-items:center">${[0,1,2].map(sel).join('')}${G.craft?'<span class="note" style="margin:0">\'내 세공\'에 적은 값</span>':''}${G.own?'<button class="b sm" data-gemgoalreset="'+esc(job)+'">기본값으로</button>':'<span class="note" style="margin:0">기본값: 세공 순위 1~3번째</span>'}</div>
   ${!G.g.length?'<p class="note">세공 목표를 고르면 보석마다 바꿀 줄을 알려 줍니다.</p>':rows.length?`<p class="note" style="margin-top:4px"><b style="color:${okN===tot?'var(--teal)':'var(--coral)'}">목표대로 된 보석 ${okN}/${tot}개</b> · 바꿀 줄만 아래에 표시합니다.</p>
   <div class="over"><table><thead><tr><th>부위</th><th>현재 # 옵션</th><th>세공으로 바꿀 것</th></tr></thead><tbody>${rows.map(({d,i,q,T,P})=>`<tr${P.ok?' style="opacity:.55"':''}><td><b>${esc(d.name)}</b>${q.gemN>1?` ${i+1}`:''}<div class="note" style="margin:0">${esc(q.gems[i]||'')}</div></td><td style="white-space:normal">${T.length?T.map(t=>`<span class="${G.g.includes(t)?'okc':'lack'}">${esc(t.slice(1))}</span>`).join(', '):'<span class="note" style="margin:0">입력 없음</span>'}${T.length>3?' <span class="tag">4줄 이상 입력됨, 확인 필요</span>':''}</td>
    <td style="white-space:normal">${!T.length?'<span class="note" style="margin:0">세팅에서 # 옵션을 입력해 주세요</span>':P.ok?'<span class="okc">완료</span>':P.swaps.map(([a,b])=>`${esc(a.replace(/^#/,''))} → <b>${esc(b.slice(1))}</b>`).join('<br>')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">입력한 보석이 없습니다.</p>'}`}
@@ -5451,6 +5510,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog
   if(ds.ht){const t=S.hw.find(x=>x.id===ds.ht),c=cur();hwSet(t,c,hwCnt(t,c)>=t.max?0:t.max);save();render();return}
   if(ds.hc){const [id,cid]=sp(ds.hc);const t=S.hw.find(x=>x.id===id),c=S.chars.find(x=>x.id===cid);const n=hwCnt(t,c);hwSet(t,c,n>=t.max?0:n+1);save();render();return}
   if(ds.hwadd){const k=ds.hwadd,t={id:uid(),name:'새 숙제',cyc:k==='event'?'daily':k,scope:'char',max:1};if(k==='event'){t.start=kstDay();t.end=new Date(Date.parse(kstDay())+13*864e5).toISOString().slice(0,10)}S.hw.push(t);save();render();setTimeout(()=>{const i=document.querySelector(`[data-hwf="${t.id}|name"]`);i?.focus();i?.select()},30);return}
+  if(ds.hwsug){const x=HW_SUGGEST.find(y=>y[0]===ds.hwsug);if(x){S.hw.push({id:uid(),name:x[0],cyc:x[1],scope:x[2],max:x[3],note:x[4]});save();render()}return}
   if(ds.hwdel){const t=S.hw.find(x=>x.id===ds.hwdel);ask(`'${t?.name||''}' 숙제를 지울까요?`,'삭제',()=>{S.hw=S.hw.filter(x=>x.id!==t.id);save();render()});return}
   if(ds.hwmv){const [id,d]=sp(ds.hwmv);const i=S.hw.findIndex(x=>x.id===id),j=i+ +d;if(j<0||j>=S.hw.length)return;[S.hw[i],S.hw[j]]=[S.hw[j],S.hw[i]];save();render();return}
   if(ds.btt){const t=S.bt.find(x=>x.id===ds.btt),c=cur();btSet(t,c,btCnt(t,c)>=btMax(t)?0:btMax(t));save();render();return}
@@ -5464,7 +5524,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog
   if(ds.mbp){const [id,n]=sp(ds.mbp);const t=S.mb.find(x=>x.id===id),c=cur();mbSet(t,c,mbCnt(t,c)>=+n?+n-1:+n);save();render();return}
   if(ds.mbfav){const t=S.mb.find(x=>x.id===ds.mbfav);t.fav=!t.fav;window.__mbOpen=true;save();render();return}
   if(ds.mbdel){const t=S.mb.find(x=>x.id===ds.mbdel);ask(`'${t.name}' 임무를 목록에서 지울까요?`,'삭제',()=>{S.mb=S.mb.filter(x=>x.id!==t.id);window.__mbOpen=true;save();render()});return}
-  if(ds.gemgoalreset!==undefined){delete (S.gemGoal??={})[ds.gemgoalreset];save();render();return}
+  if(ds.gemgoalreset!==undefined){delete (S.gemGoal??={})[ds.gemgoalreset];gearOf(cur().id).craft='';save();render();return}
   if(ds.showall!==undefined){S.showAllStats=!S.showAllStats;save();render();return}
   if(ds.recone){const r=curRec()?.vals[S.stats.find(x=>x.id===ds.recone)?.name];if(r){targets()[ds.recone]=r.v;save();render()}return}
   if(ds.fs){applyFS(FS+ +ds.fs);return}
@@ -5538,7 +5598,7 @@ document.addEventListener('input',e=>{const el=e.target,ds=el.dataset,v=el.value
   if(ds.gemrank!==undefined){(S.gemRank??={})[ds.gemrank]=v;save();return}
   if(ds.btq!==undefined){S.btQ=v;const b=$('#btList');if(b)b.innerHTML=btListRows();return}
   if(ds.mbf){const [id,f]=sp(ds.mbf);S.mb.find(x=>x.id===id)[f]=v;save();return}
-  if(ds.btf){const [id,f]=sp(ds.btf);const t=S.bt.find(x=>x.id===id);if(f==='lim'){if(v==='')return;const n=Math.max(0,parseInt(v)||0);t.cyc=n?'daily':'once';t.lim=n||1}else t[f]=v;save();return}
+  if(ds.btf){const [id,f]=sp(ds.btf);const t=S.bt.find(x=>x.id===id);if(f==='lim'){if(v==='')return;t.lim=Math.max(1,parseInt(v)||1)}else t[f]=v;save();return}
   if(ds.gl){const [id,f]=sp(ds.gl);const g=S.goals.find(x=>x.id===id);g[f]=v;save();const mb=$('#matBox');if(mb&&f!=='name'||mb)mb.innerHTML=btMatBox();return}
   if(ds.hwf){const [id,f]=sp(ds.hwf);const t=S.hw.find(x=>x.id===id);if(f==='max'){if(v==='')return;t.max=Math.max(1,Math.min(30,parseInt(v)||1))}else t.name=v}
   else if(ds.fxn){S.fx.find(x=>x.id===ds.fxn).name=v;soft='rune'}
@@ -5587,9 +5647,12 @@ document.addEventListener('change',e=>{const el=e.target,ds=el.dataset;
   if(el.matches('[data-cfgopen]')){cfgEdit(c=>{c['시즌3']['오픈일']=el.value});return}
   if(ds.cfgk){cfgEdit(c=>{c[ds.cfgk]=el.value});return}
   if(ds.gemrank!==undefined){render();return}
-  if(ds.gemgoal){const [job,i]=sp(ds.gemgoal);const G=gemGoal(job).g.slice();while(G.length<3)G.push('');G[+i]=el.value;(S.gemGoal??={})[job]=G;save();render();return}
+  if(ds.gemgoal){const [job,i]=sp(ds.gemgoal);const G=gemGoal(job).g.slice();while(G.length<3)G.push('');G[+i]=el.value;(S.gemGoal??={})[job]=G;gearOf(cur().id).craft=G.filter(Boolean).map(x=>x.slice(1).replace(' 대미지','').replace(' 쿨감',' 쿨')).join(', ');save();render();return}
   if(ds.mat!==undefined){(S.mat??={})[ds.mat]=el.value===''?'':num(el.value);save();const mb=$('#matBox');if(mb)mb.innerHTML=btMatBox();return}
   if(el.matches('[data-mbtown]')){S.mbTown=el.value;save();const b=$('#mbList');if(b)b.innerHTML=mbListRows();return}
+  if(ds.btc){S.bt.find(x=>x.id===ds.btc).cyc=el.value;save();render();return}
+  if(ds.btsrv){S.bt.find(x=>x.id===ds.btsrv).srv=el.checked;save();render();return}
+  if(el.matches('[data-btrec]')){S.btRecOnly=el.checked;save();const b=$('#btList');if(b)b.innerHTML=btListRows();return}
   if(el.matches('[data-btscope]')){S.btScope=el.value;save();render();return}
   if(el.matches('[data-bttown]')){S.btTown=el.value;save();const b=$('#btList');if(b)b.innerHTML=btListRows();return}
   if(ds.hws){const [id,f]=sp(ds.hws);S.hw.find(x=>x.id===id)[f]=el.value;save();render();return}
