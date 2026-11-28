@@ -3932,6 +3932,7 @@ function migrate(){S.tasks.shop??=[T('모험가 길드 보급상점 (1차 판매
   S.runeSlots??=[['무기',1],['엠블럼',1],['장신구',3],['방어구',5]].flatMap(([pt,n])=>Array.from({length:n},(_,i)=>({id:uid(),part:pt,label:n>1?`${pt} ${i+1}`:pt})));
   S.elemCats??=['보석','아티팩트','펫','소울스트림','기타'].map(n=>({id:uid(),name:n}));S.equip??={};S.elems??={};S.gear??={};S.gemDB??={};S.runeInv??={};
   S.artDB??={};if(!S.artV1){for(const g of Object.values(S.gear))for(const a of g.arts||[]){const k=(a.n||'').trim();if(k&&!S.artDB[k]&&(a.m||a.col))S.artDB[k]={m:a.m||'',col:a.col||''}}S.artV1=1}
+  if(!S.runeEqV1){for(const g of Object.values(S.gear))for(const q of Object.values(g.pieces||{})){if(q.runeR&&!q.rar)q.rar=q.runeR;if(q.runeUp&&!q.up)q.up=q.runeUp;if(q.runeG&&!q.g)q.g=q.runeG.startsWith('★')?q.runeG:'★'+q.runeG}S.runeEqV1=1}
   if(!S.gemFxV1){for(const g of Object.values(S.gear))for(const q of Object.values(g.pieces||{})){q.gemFx??=[];(q.gems||[]).forEach((n,i)=>{const k=(n||'').trim();if(k&&S.gemDB[k]&&!q.gemFx[i])q.gemFx[i]=S.gemDB[k]})}S.gemFxV1=1}
   if(!S.invV1){for(const [cid,list] of Object.entries(S.runes||{})){const inv=(S.runeInv[cid]??=[]);for(const r of list||[]){const pn=S.parts?.find(x=>x.id===r.part)?.name;if(!r.name||r.name.startsWith('예시')||!['무기','장신구','엠블럼','방어구'].includes(pn))continue;if(!inv.some(x=>x.n===r.name&&x.part===pn))inv.push({id:uid(),n:r.name,part:pn,lock:!!r.lock})}}S.invV1=1}
   if(!S.statsV4){const lf=S.stats.find(s=>s.name==='생명력');if(lf)S.stats=S.stats.filter(s=>s!==lf);S.statsV4=1}
@@ -3988,7 +3989,7 @@ function renderTop(){
 
 // ---- 숙제 ----
 function hwList(kind,title){const c=cur(),d=chk(c.id,kind),l=S.tasks[kind],r=rate(c.id,kind);
-  return `<section class="card"><div class="head"><div><h2>${title}</h2><p class="sub">${nextReset(kind)}</p></div><span class="big">${Math.round(r*100)}%</span></div>
+  return `<section class="card"><div class="head"><div><h2>${title}</h2><p class="sub">${nextReset(kind)}</p></div><span class="bar" style="margin:0;gap:8px;align-items:center"><button class="b sm ${editHW?'pri':''}" data-act="editHW">${editHW?'편집 완료':'목록 편집'}</button><span class="big">${Math.round(r*100)}%</span></span></div>
   <div class="prog"><i style="width:${r*100}%"></i></div>
   ${l.length?'':'<p class="empty">숙제가 없습니다. 편집에서 추가해 주세요.</p>'}
   ${l.map(t=>{const n=Math.min(d[t.id]||0,t.max);
@@ -4138,9 +4139,9 @@ function renderStat(){const c=cur(),job=S.job[c.id]||'',sets=recSets(job),rec=cu
   <details class="card" style="margin-top:18px" open><summary><b>스탯 출처 (세팅에서 자동으로 불러옴)</b></summary>
    <p class="sub" style="margin-top:8px">세팅 탭에 적은 장비·룬·인챈트·보석·펫(장착)·아티팩트 효과를 스탯별로 더했습니다. 고치려면 세팅 탭에서 수정하세요. '모든 능력치'는 힘·솜씨·지력·의지·행운에 각각 더합니다.</p>
    ${renderFxTotals(gearOf(c.id))}<div class="bar"><button class="b sm" data-t="gear">세팅 탭에서 고치기 →</button></div></details>
-  <details class="card" style="margin-top:18px"><summary><b>스탯 항목 편집</b></summary><p class="sub">스탯 이름은 모든 캐릭터가 같이 씁니다.</p>
-  ${S.stats.map(s=>`<div class="erow" style="grid-template-columns:1fr 40px"><input value="${esc(s.name)}" data-sn="${s.id}" aria-label="스탯 이름"><button class="b x" data-del-stat="${s.id}" aria-label="삭제">✕</button></div>`).join('')}
-  <div class="bar"><button class="b sm" data-act="addStat">+ 스탯 추가</button></div></details>`}
+  <details class="card" style="margin-top:18px" ${window.__statOpen?'open':''} id="statEd"><summary><b>스탯 항목 편집 (이름·순서)</b></summary><p class="sub">▲▼로 위 비교표의 순서를 바꿉니다. 스탯 이름과 순서는 모든 캐릭터가 같이 씁니다.</p>
+  ${S.stats.map(s=>`<div class="erow" style="grid-template-columns:1fr 40px 40px 40px"><input value="${esc(s.name)}" data-sn="${s.id}" aria-label="스탯 이름"><button class="b x" data-smove="${s.id}|-1" aria-label="위로">▲</button><button class="b x" data-smove="${s.id}|1" aria-label="아래로">▼</button><button class="b x" data-del-stat="${s.id}" aria-label="삭제">✕</button></div>`).join('')}
+  <div class="bar"><button class="b sm" data-act="addStat">+ 스탯 추가</button><button class="b sm" data-act="statDefault">게임 화면 순서로 되돌리기</button></div></details>`}
 
 
 // ---- 시즌3 준비 ----
@@ -4288,7 +4289,7 @@ const readCap=(c,k)=>AI?aiRead(c,k):OCR?ocrRead(c,k):null;
 
 // ---- 내 정보 ----
 function meCard(c,i){const job=S.job[c.id]||'',caps=S.caps[c.id]||[],on=c.id===cur().id;
-  return `<section class="card ${on?'sel':''}" data-meid="${c.id}"><div class="head"><h2>${esc(c.name||'캐릭터 '+(i+1))}</h2>${on?'<span class="tag">지금 보는 캐릭터</span>':`<button class="b sm" data-c="${c.id}">이 캐릭터 보기</button>`}</div>
+  return `<section class="card ${on?'sel':''}" data-meid="${c.id}"><div class="head"><h2>${esc(c.name||'캐릭터 '+(i+1))}</h2><span class="bar" style="margin:0;gap:4px"><button class="b sm" data-cmove="${c.id}|-1" title="앞으로" aria-label="앞으로">▲</button><button class="b sm" data-cmove="${c.id}|1" title="뒤로" aria-label="뒤로">▼</button>${on?'<span class="tag">지금 보는 캐릭터</span>':`<button class="b sm" data-c="${c.id}">이 캐릭터 보기</button>`}</span></div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:8px">
    <label><span class="lbl">이름</span><input value="${esc(c.name)}" data-mef="name"></label>
    <label><span class="lbl">직업</span><select data-mejob>${jobOpts(job)}</select></label>
@@ -4322,8 +4323,8 @@ function useOf(job,part,name){const P=PRESETS[job];if(!P||!name)return null;cons
 const useBadge=(job,part,name,r)=>{if(!(name||'').trim())return ['',''];const u=useOf(job,part,name);if(isMythic(name,r))return ['my',`신화${u!=null?` · 채용 ${u}%`:''}`];return [u>=50?'hi':u==null?'lo':'',u==null?'추천 목록 없음':`채용 ${u}%`]};
 const rnorm=n=>(n||'').trim().replace(/\s*\(\+?\d+\)\s*$/,'').replace(/의?\s*각인$/,'').trim();
 const MYTHIC=()=>{const s=new Set(['죽음','불꽃으로 새긴 문장']);for(const P of Object.values(PRESETS))for(const [g,items] of P.groups)if(g==='신화')items.forEach(([n])=>s.add(n));return s};
-const isMythic=(n,r)=>r==='신화'||(!r&&MYTHIC().has(rnorm(n)));
-function parseFx(t){const out=[];for(let seg of String(t||'').split(/\n|,|\//)){seg=seg.replace(/최대$/,'').replace(/_/g,'+').replace(/\+\s*!/g,'+1').replace(/#+/g,'#').trim();const m=seg.match(/^(.*?)[\s:]*([+-]?\s*\d[\d,]*(?:\.\d+)?)\s*(%)?[^\d%]*$/);if(!m)continue;let k=m[1].replace(/^#/,'').replace(/의 대미지를$/,' 대미지').replace(/[를을]$/,'').replace(/\s*x\s*[\d.]+/,'').replace(/\s+/g,' ').trim();const v=parseFloat(m[2].replace(/[\s,]/g,''));if(!k||!isFinite(v))continue;const ck=CANON.find(c=>c.replace(/\s/g,'')===k.replace(/\s/g,''));out.push({k:ck||k,v,pct:!!m[3]})}return out}
+const isMythic=(n,r)=>r?r==='신화':MYTHIC().has(rnorm(n));
+function parseFx(t){const out=[];for(let seg of String(t||'').split(/\n|,|\//)){seg=seg.replace(/최대$/,'').replace(/_/g,'+').replace(/\+\s*!/g,'+1').replace(/#+/g,'#').trim();const m=seg.match(/^(.*?)[\s:]*([+-]?\s*\d[\d,]*(?:\.\d+)?)\s*(%)?[^\d%]*$/);if(!m)continue;let k=m[1].replace(/^#/,'').replace(/의 대미지를$/,' 대미지').replace(/[를을]$/,'').replace(/의 재사용 대기 시간$/,' 재사용 대기 시간 감소').replace(/\s*x\s*[\d.]+/,'').replace(/\s+/g,' ').trim();const v=parseFloat(m[2].replace(/[\s,]/g,''));if(!k||!isFinite(v))continue;const ck=CANON.find(c=>c.replace(/\s/g,'')===k.replace(/\s/g,''));out.push({k:ck||k,v,pct:!!m[3]})}return out}
 const fxCount=t=>parseFx(t).length;
 const artInfo=a=>{const k=(a?.n||'').trim();return k?(S.artDB[k]??={m:a.m||'',col:a.col||''}):{m:'',col:''}};
 const koSort=a=>[...a].sort((x,y)=>x.localeCompare(y,'ko'));
@@ -4338,10 +4339,13 @@ function fxTotals(g){const T={};const add=(src,t,mul=1)=>{for(const f of parseFx
   for(const d of PIECES){const q=piece(g,d.id);add('장비',q.fx);add('축복',q.blessFx);add('룬',q.runeFx);add('인챈트',q.enchFx);for(let i=0;i<q.gemN;i++){if((q.gems[i]||'').trim()||q.gemFx[i])add('보석',q.gemFx[i])}}
   g.pets.filter(x=>x.eq).forEach(x=>add('펫',x.m));g.arts.forEach(a=>{if((a.n||'').trim())add('아티팩트',artInfo(a).m)});
   return Object.values(T).sort((a,b)=>{const i=CANON.indexOf(a.k),j=CANON.indexOf(b.k);return (i<0?99:i)-(j<0?99:j)||a.k.localeCompare(b.k,'ko')})}
-function renderFxTotals(g){const T=fxTotals(g);if(!T.length)return '<p class="empty">아직 입력한 효과 수치가 없습니다. 장비 카드의 \'효과\'를 펼쳐 수치를 넣어 주세요.</p>';
+function renderFxTotals(g){let T=fxTotals(g);const all=T.find(o=>o.k==='모든 능력치'&&!o.pct);if(all){T=T.map(o=>o);for(const a of ATTR5){let o=T.find(x=>x.k===a&&!x.pct);if(!o){o={k:a,pct:false,v:0,src:{}};T.push(o)}else o={...o,src:{...o.src}},T[T.findIndex(x=>x.k===a&&!x.pct)]=o;o.v+=all.v;o.src['모든 능력치']=all.v}T.sort((a,b)=>{const i=CANON.indexOf(a.k),j=CANON.indexOf(b.k);return (i<0?99:i)-(j<0?99:j)||a.k.localeCompare(b.k,'ko')})}if(!T.length)return '<p class="empty">아직 입력한 효과 수치가 없습니다. 장비 카드의 \'효과\'를 펼쳐 수치를 넣어 주세요.</p>';
   return `<div class="over"><table><thead><tr><th>효과</th><th class="n">합계</th><th>어디서 오는지</th></tr></thead><tbody>${T.map(o=>`<tr><td>${esc(o.k)}</td><td class="n"><b>${esc(fmt(o.v))}${o.pct?'%':''}</b></td><td class="note" style="margin:0;white-space:normal">${Object.entries(o.src).map(([s,v])=>`${esc(s)} ${esc(fmt(v))}${o.pct?'%':''}`).join(' · ')}</td></tr>`).join('')}</tbody></table></div>`}
 // 보유 룬 + 추천 조합
 const inv=()=>(S.runeInv[cur().id]??=[]);
+function invAdd(pt){const i=document.getElementById('invadd-'+pt);const n=rnorm(i?.value);if(!n)return;const eqd=equippedOf(gearOf(cur().id),pt);
+  if(inv().some(x=>x.part===pt&&rnorm(x.n)===n)||eqd.includes(n)){ask(`'${n}'은(는) 이미 등록된 ${pt} 룬입니다.`,'확인',()=>{setTimeout(()=>document.getElementById('invadd-'+pt)?.select(),50)});return}
+  inv().push({id:uid(),n,part:pt});save();const g=gearOf(cur().id),job=S.job[cur().id]||'';$('#invBox').innerHTML=renderInv(g,job);$('#recBox').innerHTML=renderRec(g,job);setTimeout(()=>document.getElementById('invadd-'+pt)?.focus(),20)}
 const PART_N=pt=>PIECES.filter(d=>d.part===pt).length;
 function equippedOf(g,pt){return PIECES.filter(d=>d.part===pt).map(d=>rnorm(piece(g,d.id).rune)).filter(Boolean)}
 function recommend(g,job,pt){const P=PRESETS[job];const awaken=new Set(P?P.groups.filter(([gg])=>gg==='각성').flatMap(([,it])=>it.map(([n])=>n)):[]);
@@ -4359,7 +4363,7 @@ function renderRec(g,job){const parts=['무기','장신구','엠블럼','방어�
 function renderInv(g,job){const P=PRESETS[job];const all=RUNE_ALL();
   return ['무기','장신구','엠블럼','방어구'].map(pt=>{const names=new Set();if(P)P.groups.filter(([gg])=>PART_OF(gg)===pt).forEach(([,it])=>it.forEach(([n])=>names.add(n)));inv().filter(x=>x.part===pt).forEach(x=>names.add(rnorm(x.n)));const eqd=equippedOf(g,pt);eqd.forEach(n=>names.add(n));
     return `<h3>${pt}</h3><div class="chips">${koSort(names).map(n=>{const own=inv().some(x=>x.part===pt&&rnorm(x.n)===n),e_=eqd.includes(n);return `<label class="rchip ${own||e_?'on':''} ${e_?'eq':''}"><input type="checkbox" data-inv="${esc(pt)}|${esc(n)}" ${own||e_?'checked':''} ${e_?'disabled':''}>${esc(n)}${isMythic(n)?' <span class="use my">신화</span>':''}${e_?' <span class="note" style="margin:0">장착</span>':''}</label>`}).join('')||'<span class="note">직업을 고르면 추천 룬 목록이 나옵니다.</span>'}</div>
-     <div class="erow" style="grid-template-columns:1fr auto;margin-top:6px"><input list="dlr-${pt}" id="invadd-${pt}" placeholder="목록에 없는 ${pt} 룬 이름"><button class="b sm" data-invadd="${pt}">추가</button></div>`}).join('')}
+     <div class="erow" style="grid-template-columns:1fr auto;margin-top:6px"><input list="dlr-${pt}" id="invadd-${pt}" placeholder="${pt} 룬 이름 입력 후 Enter"><button class="b sm" data-invadd="${pt}">추가</button></div>`}).join('')}
 const EDIT={};
 const ek=k=>cur().id+'|'+k;const isEd=k=>EDIT[ek(k)]!==undefined;
 function snapGet(k){const g=gearOf(cur().id),cid=cur().id;if(k.startsWith('pc:'))return JSON.stringify(piece(g,k.slice(3)));if(k==='arts')return JSON.stringify({arts:g.arts,db:S.artDB});if(k==='pets')return JSON.stringify(g.pets);if(k==='gemInv')return JSON.stringify(g.gemInv);if(k==='mod')return JSON.stringify({mod:g.mod,craft:g.craft});if(k.startsWith('cat:'))return JSON.stringify(elems(cid)[k.slice(4)]||[])}
@@ -4369,14 +4373,19 @@ const cleanLine=l=>l.replace(/_/g,'+').replace(/#+/g,'#').replace(/\s+/g,' ').tr
 function freqLines(kind){const cnt={};const addT=t=>String(t||'').split('\n').map(cleanLine).filter(l=>l&&/\d/.test(l)).forEach(l=>cnt[l]=(cnt[l]||0)+1);
   for(const g of Object.values(S.gear||{}))for(const q of Object.values(g.pieces||{})){if(kind==='gem')(q.gemFx||[]).forEach(addT);else addT(q[kind])}
   return Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([l])=>l)}
-const chipsFor=(taId,kind)=>{const L=freqLines(kind);return L.length?`<div class="chips" style="margin-top:4px">${L.map(l=>`<button class="b sm" style="min-height:30px;padding:2px 8px;font-size:12px" data-ins="${esc(taId)}|${esc(l)}" title="눌러서 한 줄 추가">+ ${esc(l)}</button>`).join('')}</div>`:''};
+function freqKeys(kind){const cnt={};const addT=t=>parseFx(t).forEach(f=>cnt[f.k+(f.pct?'|%':'')]=(cnt[f.k+(f.pct?'|%':'')]||0)+1);for(const g of Object.values(S.gear||{}))for(const q of Object.values(g.pieces||{})){if(kind==='gem')(q.gemFx||[]).forEach(addT);else addT(q[kind])}
+  const base={fx:['마도 저항','공격력','방어력','힘','솜씨','지력'],runeFx:['마도 저항','공격력','방어력','치명타','추가 체력','회복력'],enchFx:['공격력','치명타','연타 강화','추가타','강타 강화','피해 감소'],blessFx:['공격력','모든 능력치'],gem:['모든 능력치','최대 체력']}[kind]||[];
+  base.forEach(k=>{if(!(k in cnt))cnt[k]=0});return Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([k])=>k)}
+const chipBtn='class="b sm" style="min-height:30px;padding:2px 8px;font-size:12px"';
+const chipsFor=(taId,kind)=>{const L=freqLines(kind),K=freqKeys(kind);return `<div class="chips" style="margin-top:4px;align-items:center"><span class="note" style="margin:0">스탯:</span>${K.map(k=>{const [n,pc]=k.split('|');return `<button ${chipBtn} data-insk="${esc(taId)}|${esc(n)} +${pc?'|%':''}" title="스탯 이름을 넣고 숫자를 입력">${esc(n)}${pc?' %':''}</button>`}).join('')}</div>
+  ${L.length?`<div class="chips" style="margin-top:4px;align-items:center"><span class="note" style="margin:0">자주 쓴 줄:</span>${L.map(l=>`<button ${chipBtn} data-ins="${esc(taId)}|${esc(l)}" title="눌러서 한 줄 추가">+ ${esc(l)}</button>`).join('')}</div>`:''}`};
 function pieceTop(q){const T={};const add=t=>parseFx(t).forEach(f=>{if(f.pct)return;T[f.k]=(T[f.k]||0)+f.v});add(q.fx);add(q.blessFx);add(q.runeFx);add(q.enchFx);for(let i=0;i<q.gemN;i++)add(q.gemFx[i]);
   return Object.entries(T).filter(([k])=>CANON.includes(k)||k==='모든 능력치').sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>`${k} +${fmt(v)}`).join(' · ')}
-function pcView(d,q,job){const [uc,ut]=useBadge(job,d.part,q.rune,q.runeR);const gl=q.gems.slice(0,q.gemN).map(x=>(x||'').trim());const gc={};gl.filter(Boolean).forEach(n=>gc[n]=(gc[n]||0)+1);const emp=gl.filter(x=>!x).length+Math.max(0,q.gemN-gl.length);
+function pcView(d,q,job){const [uc,ut]=useBadge(job,d.part,q.rune,q.rar);const gl=q.gems.slice(0,q.gemN).map(x=>(x||'').trim());const gc={};gl.filter(Boolean).forEach(n=>gc[n]=(gc[n]||0)+1);const emp=gl.filter(x=>!x).length+Math.max(0,q.gemN-gl.length);
   const ln=(lab,val,extra='')=>`<div class="pick" style="padding:5px 0"><span class="note" style="margin:0;min-width:58px">${lab}</span><span style="flex:1;text-align:right">${val}${extra}</span></div>`;
   return `<div class="pc" data-pc="${d.id}"><h3>${esc(d.name)} ${q.rar?`<span class="tag">${esc(q.rar)}</span>`:''}<span style="margin-left:auto">${edBtns('pc:'+d.id)}</span></h3>
    <div class="note" style="margin:0 0 4px">${esc([q.name,q.g,q.up].filter(Boolean).join(' · ')||'아직 입력 안 함')}</div>
-   ${ln(d.part+' 룬',q.rune?`<b>${esc(q.rune)}</b>${q.runeG?' '+esc(q.runeG):''}${q.runeUp?' '+esc(q.runeUp):''}`:'<span class="note" style="margin:0">—</span>',ut?` <span class="use ${uc}">${esc(ut)}</span>`:'')}
+   ${ln(d.part+' 룬',q.rune?`<b>${esc(q.rune)}</b>`:'<span class="note" style="margin:0">—</span>',ut?` <span class="use ${uc}">${esc(ut)}</span>`:'')}
    ${ln('축복',q.bless||q.blessFx?`<b>${esc(q.bless||'')}</b> <span class="note" style="margin:0">${esc(parseFx(q.blessFx).map(f=>f.k+' +'+fmt(f.v)+(f.pct?'%':'')).join(', '))}</span>`:'<span class="note" style="margin:0">—</span>')}
    ${ln('인챈트',q.ench?`<b>${esc(q.ench)}</b>${q.enchG?' '+esc(q.enchG):''}`:'<span class="note" style="margin:0">—</span>')}
    ${ln('보석',Object.keys(gc).length?Object.entries(gc).map(([n,c])=>`${esc(n)} ×${c}`).join(', '):'<span class="note" style="margin:0">—</span>',emp?` <span class="tag" style="background:color-mix(in srgb,var(--coral) 15%,transparent)">빈 칸 ${emp}</span>`:'')}
@@ -4387,7 +4396,7 @@ function pcEdit(d,q){const ta=(f,ph)=>`<textarea id="ta-${d.id}-${f}" rows="4" d
     <div class="g2" style="margin-top:6px"><input value="${esc(q.g||'')}" data-gp="${d.id}|g" placeholder="★10"><input value="${esc(q.up||'')}" data-gp="${d.id}|up" placeholder="+14"></div>
     <span class="lbl" style="margin-top:8px">장비 효과 (한 줄에 하나)</span>${ta('fx','기본 공격력 3983\n마도 저항 +840')}
     <span class="lbl" style="margin-top:8px">축복 (장비당 1개)</span><input value="${esc(q.bless||'')}" data-gp="${d.id}|bless" placeholder="축복 이름 (선택)" style="margin-bottom:4px">${ta('blessFx','공격력 +800\n모든 능력치 +50')}
-    <span class="lbl" style="margin-top:8px">${esc(d.part)} 룬</span><div class="g4"><input list="dlr-${d.part}" value="${esc(q.rune||'')}" data-gp="${d.id}|rune" placeholder="룬 이름"><select data-gp="${d.id}|runeR" aria-label="룬 희귀도">${['','전설','신화','에픽'].map(x=>`<option value="${x}" ${x===(q.runeR||'')?'selected':''}>${x||'희귀'}</option>`).join('')}</select><input value="${esc(q.runeG||'')}" data-gp="${d.id}|runeG" placeholder="★10"><input value="${esc(q.runeUp||'')}" data-gp="${d.id}|runeUp" placeholder="+17"></div>
+    <span class="lbl" style="margin-top:8px">${esc(d.part)} 룬 <span class="note" style="margin:0">(등급·강화는 장비와 같음)</span></span><input list="dlr-${d.part}" value="${esc(q.rune||'')}" data-gp="${d.id}|rune" placeholder="룬 이름">
     <span class="use" data-use="${d.id}" style="margin-top:4px"></span>
     <span class="lbl" style="margin-top:6px">룬 효과</span>${ta('runeFx','마도 저항 +300\n공격력 +6830')}
     <span class="lbl" style="margin-top:8px">인챈트</span><div class="g3"><input list="dl-ench" value="${esc(q.ench||'')}" data-gp="${d.id}|ench" placeholder="예: 라이온헌터"><input value="${esc(q.enchG||'')}" data-gp="${d.id}|enchG" placeholder="★10"></div>
@@ -4471,19 +4480,22 @@ function ask(msg,ok,fn,withInput){const f=$('#dlgf');f.innerHTML=`<h2 style="fon
 // ---- 이벤트 ----
 const sp=v=>v.split('|');
 function addItem(cid){const el=document.getElementById('ci-'+cid);const v=el?.value.trim();if(!v)return;S.cols.find(x=>x.id===cid).items.push({id:uid(),name:v,done:false});save();render();setTimeout(()=>document.getElementById('ci-'+cid)?.focus(),20)}
-document.addEventListener('keydown',e=>{const el=e.target;if(e.key!=='Enter'||e.isComposing)return;if(el.dataset?.addiIn){e.preventDefault();addItem(el.dataset.addiIn)}else if(el.id==='s3new'){e.preventDefault();document.querySelector('[data-act=addS3todo]').click()}});
+document.addEventListener('keydown',e=>{const el=e.target;if(e.key!=='Enter'||e.isComposing)return;if(el.id?.startsWith('invadd-')){e.preventDefault();invAdd(el.id.slice(7));return}if(el.dataset?.addiIn){e.preventDefault();addItem(el.dataset.addiIn)}else if(el.id==='s3new'){e.preventDefault();document.querySelector('[data-act=addS3todo]').click()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog]');if(!b||b.closest('dialog'))return;const ds=b.dataset;
   if(ds.edit){EDIT[ek(ds.edit)]=snapGet(ds.edit);render();return}
   if(ds.esave){delete EDIT[ek(ds.esave)];save();render();return}
   if(ds.ecancel){const j=EDIT[ek(ds.ecancel)];if(j!==undefined)snapRestore(ds.ecancel,j);delete EDIT[ek(ds.ecancel)];save();render();return}
   if(ds.ins){const i=ds.ins.indexOf('|'),id=ds.ins.slice(0,i),line=ds.ins.slice(i+1);const t=document.getElementById(id);if(t){t.value=(t.value.trim()?t.value.replace(/\s+$/,'')+'\n':'')+line;t.dispatchEvent(new Event('input',{bubbles:true}))}return}
+  if(ds.insk){const [id,txt,pc]=ds.insk.split('|');const t=document.getElementById(id);if(t){t.value=(t.value.trim()?t.value.replace(/\s+$/,'')+'\n':'')+txt;const pos=t.value.length;t.focus();t.setSelectionRange(pos,pos);if(pc){t.value+='%';t.setSelectionRange(pos,pos)}t.dispatchEvent(new Event('input',{bubbles:true}))}return}
+  if(ds.cmove){const [id,d]=sp(ds.cmove);const c=S.chars.find(x=>x.id===id);const same=S.chars.filter(x=>x.server===c.server);const i=same.indexOf(c),j=i+ +d;if(j<0||j>=same.length)return;const a=S.chars.indexOf(c),b=S.chars.indexOf(same[j]);[S.chars[a],S.chars[b]]=[S.chars[b],S.chars[a]];save();render();return}
+  if(ds.smove){const [id,d]=sp(ds.smove);const i=S.stats.findIndex(x=>x.id===id),j=i+ +d;if(j<0||j>=S.stats.length)return;[S.stats[i],S.stats[j]]=[S.stats[j],S.stats[i]];window.__statOpen=true;save();render();return}
   if(ds.gemprev){const [id,i]=sp(ds.gemprev);const q=piece(gearOf(cur().id),id);q.gemFx[+i]=q.gemFx[+i-1]||'';if(!q.gems[+i])q.gems[+i]=q.gems[+i-1]||'';save();render();return}
   if(ds.pcclear){const id=ds.pcclear;ask('이 장비 입력 내용을 모두 비울까요? (저장 전에 \'취소\'하면 되돌릴 수 있음)','비우기',()=>{gearOf(cur().id).pieces[id]={};save();render()});return}
   if(ds.gemcopy){const [id,i]=sp(ds.gemcopy);const g=gearOf(cur().id),q=piece(g,id),n=(q.gems[+i]||'').trim();if(!n){ask('먼저 보석 이름을 적어 주세요.','확인',()=>{});return}
     let src=null;for(const gg of Object.values(S.gear))for(const qq of Object.values(gg.pieces||{}))(qq.gems||[]).forEach((x,j)=>{if(!src&&(x||'').trim()===n&&qq.gemFx?.[j]&&!(qq===q&&j===+i))src=qq.gemFx[j]});
     if(!src){ask('같은 이름으로 효과를 적어 둔 보석이 아직 없습니다.','확인',()=>{});return}
     const base=src.split('\n').filter(l=>!/^#|스킬/.test(l.trim())).join('\n');q.gemFx[+i]=base;save();render();return}
-  if(ds.invadd){const i=document.getElementById('invadd-'+ds.invadd);const n=rnorm(i?.value);if(n&&!inv().some(x=>x.part===ds.invadd&&rnorm(x.n)===n)){inv().push({id:uid(),n,part:ds.invadd});save();render()}return}
+  if(ds.invadd){invAdd(ds.invadd);return}
   if(ds.petdel){ask('이 펫을 지울까요?','삭제',()=>{const g=gearOf(cur().id);g.pets=g.pets.filter(x=>x.id!==ds.petdel);save();render()});return}
   if(ds.gidel){ask('이 보석을 지울까요?','삭제',()=>{const g=gearOf(cur().id);g.gemInv=g.gemInv.filter(x=>x.id!==ds.gidel);save();render()});return}
   if(ds.srvdel){S.servers=S.servers.filter(s=>s.id!==ds.srvdel);save();render();return}
@@ -4518,7 +4530,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog
   if(ds.sp!==undefined){applyStatPreset(+ds.sp);save();render();return}
   if(ds.padd){const [g,n,v]=sp(ds.padd);addPresetRune(g,n,v);save();render();return}
   if(ds.addTask){S.tasks[ds.addTask].push(T('새 숙제'));save();render();return}
-  if(ds.delTask){const [k,id]=sp(ds.delTask);S.tasks[k]=S.tasks[k].filter(x=>x.id!==id);save();render();return}
+  if(ds.delTask){const [k,id]=sp(ds.delTask);const t=S.tasks[k].find(x=>x.id===id);ask(`'${t?.name||''}' 숙제를 지울까요?`,'삭제',()=>{S.tasks[k]=S.tasks[k].filter(x=>x.id!==id);save();render()});return}
   if(ds.delFx){S.fx=S.fx.filter(x=>x.id!==ds.delFx);save();render();return}
   if(ds.delPart){S.parts=S.parts.filter(x=>x.id!==ds.delPart);save();render();return}
   if(ds.delRune){S.runes[cur().id]=runes().filter(x=>x.id!==ds.delRune);save();render();return}
@@ -4533,6 +4545,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog
   if(a==='resetHW')ask(`${cur().name}의 이번 일간·주간 체크를 모두 지울까요?`,'초기화',()=>{delete S.checks[cur().id];save();render()});
   if(a==='undo'){if(!UNDO.length)return;UNDO_LOCK=true;S=JSON.parse(UNDO.pop());migrate();LASTC=snapC();save();UNDO_LOCK=false;for(const k in EDIT)delete EDIT[k];render();return}
   if(ds.restore){ask(`${ds.restore.slice(10)} 자동 백업으로 되돌릴까요? 지금 내용은 사라집니다.`,'되돌리기',()=>{try{const o=JSON.parse(localStorage.getItem(ds.restore));UNDO.push(snapC());S=o;migrate();save();render()}catch(e){}});return}
+  if(a==='statDefault'){S.stats.sort((x,y)=>{const i=CANON.indexOf(x.name),j=CANON.indexOf(y.name);return (i<0?99:i)-(j<0?99:j)});window.__statOpen=true;save();render();return}
   if(a==='addPet'){gearOf(cur().id).pets.push({id:uid(),n:'',lv:'',eq:!gearOf(cur().id).pets.length,m:''});save();render()}
   if(a==='addGemInv'){gearOf(cur().id).gemInv.push({id:uid(),n:'',cnt:'',m:''});save();render()}
   if(a==='addCat')ask('새 분류 이름','추가',v=>{if(!v)return;S.elemCats.push({id:uid(),name:v});save();render()},'예: 장비');
@@ -4575,7 +4588,7 @@ document.addEventListener('input',e=>{const el=e.target,ds=el.dataset,v=el.value
   else if(ds.tg){targets()[ds.tg]=v===''?'':num(v);soft='stat'}
   else if(ds.sv||ds.sf==='name'){const x=sources().find(y=>y.id===el.closest('[data-sid]').dataset.sid);if(ds.sv){x.val??={};x.val[ds.sv]=v===''?'':num(v)}else x.name=v;soft='stat'}
   else if(ds.cn){S.chars.find(x=>x.id===ds.cn).name=v;renderTop()}
-  else if(ds.gp){const [id,f]=sp(ds.gp);piece(gearOf(cur().id),id)[f]=v;if(f==='rune'||f==='runeR'){const d=PIECES.find(x=>x.id===id),q=piece(gearOf(cur().id),id);if(f==='rune'&&!q.runeR&&MYTHIC().has(rnorm(v))){q.runeR='신화';const sel=document.querySelector(`[data-gp="${id}|runeR"]`);if(sel)sel.value='신화'}const [uc,ut]=useBadge(S.job[cur().id]||'',d.part,q.rune,q.runeR),b=document.querySelector(`[data-use="${id}"]`);if(b){b.className='use '+uc;b.textContent=ut}}
+  else if(ds.gp){const [id,f]=sp(ds.gp);piece(gearOf(cur().id),id)[f]=v;if(f==='rune'||f==='rar'){const d=PIECES.find(x=>x.id===id),q=piece(gearOf(cur().id),id);if(f==='rune'&&!q.rar&&MYTHIC().has(rnorm(v))){q.rar='신화';const sel=document.querySelector(`[data-gp="${id}|rar"]`);if(sel)sel.value='신화'}const [uc,ut]=useBadge(S.job[cur().id]||'',d.part,q.rune,q.rar),b=document.querySelector(`[data-use="${id}"]`);if(b){b.className='use '+uc;b.textContent=ut}}
    if(/Fx$|^fx$/.test(f)){const t=$('#fxTot');if(t)t.innerHTML=renderFxTotals(gearOf(cur().id));const sm=el.closest('details')?.querySelector('summary');if(sm)sm.textContent='효과 '+(fxCount(v)?fxCount(v)+'개':'입력')}if(f==='rune'||f==='ench'){const gs=$('#gearSum');if(gs)gs.innerHTML=gearSummary(gearOf(cur().id))}}
   else if(ds.gem){const [id,i]=sp(ds.gem);piece(gearOf(cur().id),id).gems[+i]=v;const gs=$('#gearSum');if(gs)gs.innerHTML=gearSummary(gearOf(cur().id))}
   else if(ds.gf){gearOf(cur().id)[ds.gf]=v}
@@ -4611,7 +4624,7 @@ document.addEventListener('change',e=>{const el=e.target,ds=el.dataset;
   if(el.matches('[data-cfgopen]')){cfgEdit(c=>{c['시즌3']['오픈일']=el.value});return}
   if(ds.cfgk){cfgEdit(c=>{c[ds.cfgk]=el.value});return}
   if(el.matches('[data-job]')){S.job[cur().id]=el.value;save();render();return}
-  if(ds.gp&&/\|(rune|runeR)$/.test(ds.gp)){const g=gearOf(cur().id),job=S.job[cur().id]||'';const rb=$('#recBox'),ib=$('#invBox');if(rb)rb.innerHTML=renderRec(g,job);if(ib)ib.innerHTML=renderInv(g,job);return}
+  if(ds.gp&&/\|(rune|rar)$/.test(ds.gp)){const g=gearOf(cur().id),job=S.job[cur().id]||'';const rb=$('#recBox'),ib=$('#invBox');if(rb)rb.innerHTML=renderRec(g,job);if(ib)ib.innerHTML=renderInv(g,job);return}
   if(el.matches('[data-mythic]')){S.mythicFirst=el.checked;save();render();return}
   if(ds.mypart){(S.mythicPart??={})[ds.mypart]=el.checked;S.mythicFirst=true;save();const g=gearOf(cur().id),job=S.job[cur().id]||'';const rb=$('#recBox');if(rb)rb.innerHTML=renderRec(g,job);return}
   if(ds.inv){const [pt,n]=sp(ds.inv);if(el.checked){if(!inv().some(x=>x.part===pt&&rnorm(x.n)===n))inv().push({id:uid(),n,part:pt})}else S.runeInv[cur().id]=inv().filter(x=>!(x.part===pt&&rnorm(x.n)===n));save();render();return}
