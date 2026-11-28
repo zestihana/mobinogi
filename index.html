@@ -86,6 +86,16 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .card.sel{border-color:var(--teal);box-shadow:inset 0 4px 0 var(--teal)}
 tr.miss td{background:color-mix(in srgb,var(--coral) 7%,transparent)}
 details.card>summary{cursor:pointer;font-size:17px;padding:4px 0;list-style-position:inside}
+.statchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:4px 14px}
+.sc{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}.sc b{font-variant-numeric:tabular-nums}
+.srv{margin-top:22px}.srv>.head{border-bottom:2px solid var(--plum);padding-bottom:6px;margin-bottom:12px}
+.srv>.head input{font:700 22px Paperlogy,'Noto Sans KR',sans-serif;border-color:transparent;background:transparent;padding-left:0;max-width:320px}
+.chip small{opacity:.7;font-size:12px;margin-right:4px}
+.slot{display:grid;grid-template-columns:88px minmax(0,1fr) 64px auto;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.use{font-size:12px;padding:2px 7px;border-radius:99px;white-space:nowrap;background:var(--plum2)}.use.hi{background:color-mix(in srgb,var(--teal) 22%,transparent)}.use.lo{color:var(--mute)}
+.miss-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.miss-list .tag{background:color-mix(in srgb,var(--coral) 15%,transparent)}
+.erow4{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1.4fr) 36px;gap:6px;margin-bottom:6px;align-items:center}
+@media(max-width:600px){.slot{grid-template-columns:70px minmax(0,1fr) 54px}.slot .use{grid-column:2/4}.erow4{grid-template-columns:1fr 1fr 36px}.erow4 input:nth-child(3){grid-column:1/3;grid-row:2}}
 .empty{color:var(--mute);text-align:center;padding:24px 8px}
 dialog{border:0;border-radius:16px;padding:20px;background:var(--card);color:var(--ink);width:min(560px,92vw)}
 dialog::backdrop{background:rgba(20,10,30,.5)}
@@ -103,10 +113,11 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
   <div class="row" style="margin-top:14px"><div class="chars" id="chars"></div></div>
   <nav class="tabs" id="tabs">
     <button class="tab" data-t="me">내 정보</button>
+    <button class="tab" data-t="gear">세팅</button>
     <button class="tab" data-t="hw">숙제</button>
     <button class="tab" data-t="s3">시즌3 준비</button>
     <button class="tab" data-t="raid">레이드</button>
-    <button class="tab" data-t="rune">룬 조합</button>
+    <button class="tab" data-t="rune">룬 추천 계산</button>
     <button class="tab" data-t="stat">목표 스탯</button>
     <button class="tab" data-t="col">수집</button>
     <button class="tab" data-t="link">바로가기</button>
@@ -136,10 +147,11 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
  "공지": "",
  "탭": {
   "내 정보": true,
+  "세팅": true,
   "숙제": true,
   "시즌3 준비": true,
   "레이드": true,
-  "룬 조합": true,
+  "룬 추천 계산": true,
   "목표 스탯": true,
   "수집": true,
   "바로가기": true,
@@ -3182,7 +3194,7 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
       6000
      ],
      [
-      "연타",
+      "연타 강화",
       5000
      ],
      [
@@ -3210,7 +3222,7 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
       3000
      ],
      [
-      "연타",
+      "연타 강화",
       5000
      ],
      [
@@ -3378,7 +3390,7 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     "date": "9/15",
     "v": [
      [
-      "강타",
+      "강타 강화",
       5500
      ],
      [
@@ -3426,7 +3438,7 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     "date": "11/04~11/08",
     "v": [
      [
-      "강타",
+      "강타 강화",
       5000,
       "5,000 (최우선)"
      ],
@@ -3466,7 +3478,7 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
       5000
      ],
      [
-      "연타",
+      "연타 강화",
       5000
      ]
     ],
@@ -3489,7 +3501,7 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
       "4,300~5,000"
      ],
      [
-      "강타",
+      "강타 강화",
       4000,
       "4,000~5,000"
      ],
@@ -3539,7 +3551,7 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
       9000
      ],
      [
-      "연타",
+      "연타 강화",
       4000,
       "4,000~5,000"
      ],
@@ -3566,7 +3578,7 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
       "8,000~9,000"
      ],
      [
-      "연타",
+      "연타 강화",
       5000
      ],
      [
@@ -3593,7 +3605,7 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
       8000
      ],
      [
-      "연타",
+      "연타 강화",
       5000
      ],
      [
@@ -3623,7 +3635,7 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
       8000
      ],
      [
-      "연타",
+      "연타 강화",
       5000,
       "5,000 이상"
      ],
@@ -3689,7 +3701,7 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     "date": "8/04~8/14",
     "v": [
      [
-      "연타",
+      "연타 강화",
       5000
      ],
      [
@@ -3710,7 +3722,7 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     "date": "11/09",
     "v": [
      [
-      "강타",
+      "강타 강화",
       5000
      ],
      [
@@ -3742,7 +3754,7 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     "date": "10/26",
     "v": [
      [
-      "연타",
+      "연타 강화",
       5000
      ],
      [
@@ -3773,7 +3785,7 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
       10000
      ],
      [
-      "연타",
+      "연타 강화",
       5000
      ],
      [
@@ -3787,6 +3799,23 @@ dialog::backdrop{background:rgba(20,10,30,.5)}
     ],
     "note": ""
    }
+  ]
+ },
+ "세팅제안": {
+  "아티팩트": [
+   "지혜",
+   "강인함",
+   "분쇄",
+   "순수",
+   "기교",
+   "조화",
+   "마력"
+  ],
+  "펫": [
+   "치브돼지",
+   "시추",
+   "강치냥이",
+   "라쿤"
   ]
  }
 }
@@ -3803,6 +3832,7 @@ let FS=100;try{FS=+localStorage.getItem('mobi-fs')||100}catch(e){}
 function applyFS(v){FS=Math.max(80,Math.min(150,v));document.body.style.zoom=FS/100;try{localStorage.setItem('mobi-fs',FS)}catch(e){}const r=document.getElementById('fsr');if(r){r.value=FS;document.getElementById('fsv').textContent=FS+'%'}}
 
 const T=(name,max=1)=>({id:uid(),name,max});
+const CANON=['힘','솜씨','지력','의지','행운','공격력','방어력','브레이크','강타 강화','콤보 강화','스킬 위력','광역 강화','회복력','급소 회피','추가타','피해 감소','빠른 공격','연타 강화','빠른 스킬','추가 체력','궁극기','치명타','마도저항'];
 const ADMIN=location.hash==='#admin';
 const CFG_PUB=JSON.parse(document.getElementById('mobi-config').textContent);
 let CFG=CFG_PUB;if(ADMIN){try{const o=localStorage.getItem('mobi-admin-cfg');if(o)CFG=JSON.parse(o)}catch(e){}}
@@ -3810,7 +3840,7 @@ let PRESETS,PRESET_SRC,S3_OPEN,S3_DATES,S3_INFO,S3_TODO,RAIDS,LINKS,STAT_PRESETS
 const vis=a=>(a||[]).filter(x=>x.show!==false);
 function applyCfg(){PRESETS=CFG['룬프리셋']||{};PRESET_SRC=CFG['룬프리셋출처']||'';const s=CFG['시즌3']||{};S3_OPEN=s['오픈일']||'2026-12-17';S3_DATES=vis(s['일정']);S3_INFO=vis(s['미확정정보']);S3_TODO=s['할일']||[];RAIDS=vis(CFG['레이드']);LINKS=vis(CFG['바로가기']);STAT_PRESETS=CFG['권장스탯']||{}}
 applyCfg();
-const TABN={me:'내 정보',hw:'숙제',s3:'시즌3 준비',raid:'레이드',rune:'룬 조합',stat:'목표 스탯',col:'수집',link:'바로가기',data:'설정'};
+const TABN={me:'내 정보',gear:'세팅',hw:'숙제',s3:'시즌3 준비',raid:'레이드',rune:'룬 추천 계산',stat:'목표 스탯',col:'수집',link:'바로가기',data:'설정'};
 const tabOn=t=>t==='admin'?ADMIN:(CFG['탭']?.[TABN[t]]!==false);
 const showOn=k=>CFG['보이기']?.[k]!==false;
 const PART_OF=g=>['장신구','무기','엠블럼'].includes(g)?g:'방어구';
@@ -3850,7 +3880,12 @@ function migrate(){S.tasks.shop??=[T('모험가 길드 보급상점 (1차 판매
   S.s3??={todo:S3_TODO.map(t=>({id:uid(),name:t})),done:{},res:{}};
   S.raids??={memo:{},log:{}};
   S.cols??=[{id:uid(),name:'역대 모험가 패스 의상',items:[]},{id:uid(),name:'메모리얼 사가 패밀리어',items:[]}];
-  S.links??=[];S.job??={};S.myStat??={};S.caps??={};S.curStat??={};S.recSel??={};if(!S.statsV2){for(const n of ['브레이크','추가타','빠른 스킬','스킬 위력'])if(!S.stats.some(x=>x.name===n))S.stats.push({id:uid(),name:n});S.statsV2=1}S.runes??={};S.sources??={};S.targets??={};S.checks??={};S.v=2}
+  S.links??=[];S.job??={};S.myStat??={};S.caps??={};S.curStat??={};S.recSel??={};
+  if(!S.servers?.length){S.servers=[{id:uid(),name:'서버 1'}]}for(const c of S.chars)if(!S.servers.some(s=>s.id===c.server))c.server=S.servers[0].id;
+  S.runeSlots??=[['무기',1],['엠블럼',1],['장신구',3],['방어구',5]].flatMap(([pt,n])=>Array.from({length:n},(_,i)=>({id:uid(),part:pt,label:n>1?`${pt} ${i+1}`:pt})));
+  S.elemCats??=['보석','아티팩트','펫','소울스트림','기타'].map(n=>({id:uid(),name:n}));S.equip??={};S.elems??={};
+  if(!S.statsV3){for(const s of S.stats){if(s.name==='강타')s.name='강타 강화';if(s.name==='연타')s.name='연타 강화'}for(const n of CANON)if(!S.stats.some(x=>x.name===n))S.stats.push({id:uid(),name:n});
+    S.stats.sort((a,b)=>{const i=CANON.indexOf(a.name),j=CANON.indexOf(b.name);return (i<0?99:i)-(j<0?99:j)});S.statsV3=1}if(!S.statsV2){for(const n of ['브레이크','추가타','빠른 스킬','스킬 위력'])if(!S.stats.some(x=>x.name===n))S.stats.push({id:uid(),name:n});S.statsV2=1}S.runes??={};S.sources??={};S.targets??={};S.checks??={};S.v=2}
 load();if(S._seedRunes)seedRunes();migrate();
 
 // ---- 저장: 기기(localStorage) + 계정 동기화(db) ----
@@ -3881,7 +3916,7 @@ let editHW=false;
 
 // ---- 상단: 캐릭터·탭 ----
 function renderTop(){
-  $('#chars').innerHTML=S.chars.map(c=>`<button class="chip ${c.id===cur().id?'on':''}" data-c="${c.id}">${esc(c.name)}</button>`).join('')+
+  const multi=S.servers.length>1;$('#chars').innerHTML=S.chars.map(c=>`<button class="chip ${c.id===cur().id?'on':''}" data-c="${c.id}" title="${esc(srvName(c.server))}">${multi?`<small>${esc(srvName(c.server))}</small>`:''}${esc(c.name)}${S.job[c.id]?` · ${esc(S.job[c.id])}`:''}</button>`).join('')+
    `<button class="chip" data-act="addChar">+ 캐릭터</button>`;
   if(!tabOn(S.tab))S.tab=Object.keys(TABN).find(tabOn)||'hw';
   document.querySelectorAll('.tab').forEach(b=>{b.hidden=!tabOn(b.dataset.t);b.classList.toggle('on',b.dataset.t===S.tab)});
@@ -4013,7 +4048,8 @@ function cmpRow(s,rec){const [rc,dc,bc]=cmpCells(s,rec),ci=curInput(s),sum=srcSu
    <td class="n"><input type="number" step="any" value="${ci??''}" data-cur="${s.id}" placeholder="${sum?fmt(sum):'현재'}" style="width:96px" aria-label="${esc(s.name)} 현재"></td>${dc}${bc}</tr>`}
 function cmpSummary(){const rows=S.stats.filter(s=>tgOf(s)!==null),lack=rows.filter(s=>curEff(s)<tgOf(s)).length;const el=$('#cmpSum');if(!el)return;el.textContent=rows.length?(lack?`${lack}개 부족`:'모두 달성'):'목표 미입력';el.style.color=lack?'var(--coral)':'var(--teal)'}
 function softStat(el){const rec=curRec();if(el&&(el.dataset.tg!==undefined||el.dataset.cur!==undefined)){const s=S.stats.find(x=>x.id===(el.dataset.tg||el.dataset.cur));const tr=el.closest('tr');if(s&&tr){const cells=cmpCells(s,rec);tr.querySelectorAll('td.dc').forEach((td,i)=>td.outerHTML=cells[i]);tr.classList.toggle('miss',!!(rec?.vals[s.name]&&tgOf(s)===null))}}
-  else{const b=$('#cmpBody');if(b)b.innerHTML=S.stats.map(s=>cmpRow(s,rec)).join('')}cmpSummary()}
+  else{const b=$('#cmpBody');if(b)b.innerHTML=cmpStats(rec).map(s=>cmpRow(s,rec)).join('')}cmpSummary()}
+function cmpStats(rec){if(S.showAllStats)return S.stats;const f=S.stats.filter(s=>rec?.vals[s.name]||tgOf(s)!==null);return f.length?f:S.stats}
 function renderStat(){const c=cur(),job=S.job[c.id]||'',sets=recSets(job),rec=curRec(),src=sources();setTimeout(cmpSummary,0);
   return `<section class="card"><div class="head"><div><h2>${esc(c.name)} · 목표 스탯</h2><p class="sub">권장 스탯을 참고해 내 목표를 정하고, 현재 스탯과 비교합니다.</p></div><span class="big" id="cmpSum"></span></div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px">
@@ -4021,8 +4057,9 @@ function renderStat(){const c=cur(),job=S.job[c.id]||'',sets=recSets(job),rec=cu
    <label><span class="lbl">비교할 권장 세팅</span><select data-recsel ${sets.length?'':'disabled'}>${sets.length?sets.map(s=>`<option value="${s.key}" ${rec?.key===s.key?'selected':''}>${esc(s.name)}</option>`).join(''):`<option>${job?'권장 수치 없음':'직업을 먼저 고르세요'}</option>`}</select></label></div>
   <div class="bar"><button class="b pri" data-act="recAll" ${rec?'':'disabled'}>권장 수치를 내 목표로 모두 넣기</button></div>
   ${job&&!sets.length?'<p class="note">이 직업은 권장 수치가 없습니다. 아래 \'권장 수치 근거와 내 권장 세팅\'에서 직접 만들 수 있습니다.</p>':''}
-  <div class="over" style="margin-top:10px"><table><thead><tr><th>스탯</th><th class="n">권장</th><th class="n">내 목표</th><th class="n">현재</th><th class="n">차이</th><th>달성률</th></tr></thead><tbody id="cmpBody">${S.stats.map(s=>cmpRow(s,rec)).join('')}</tbody></table></div>
-  <p class="note">현재 칸을 비우면 아래 '스탯 출처' 합계(회색 숫자)를 씁니다.${AI?' 내 정보 탭에서 스탯 화면 캡처를 올리고 \'AI로 스탯 읽기\'를 누르면 현재 칸이 채워집니다.':''} 권장값이 있는데 목표가 비어 있는 줄은 붉게 표시됩니다.</p></section>
+  <div class="over" style="margin-top:10px"><table><thead><tr><th>스탯</th><th class="n">권장</th><th class="n">내 목표</th><th class="n">현재</th><th class="n">차이</th><th>달성률</th></tr></thead><tbody id="cmpBody">${cmpStats(rec).map(s=>cmpRow(s,rec)).join('')}</tbody></table></div>
+  ${(()=>{const n=S.stats.length-cmpStats(rec).length;return n||S.showAllStats?`<div class="bar"><button class="b sm" data-showall>${S.showAllStats?'권장·목표 있는 스탯만 보기':`나머지 스탯 ${n}개 더 보기`}</button></div>`:''})()}
+  <p class="note">현재 칸을 비우면 아래 '스탯 출처' 합계(회색 숫자)를 씁니다.${AI||OCR?' 내 정보 탭에서 스탯 화면 캡처를 올리고 \'스탯 읽기\'를 누르면 현재 칸이 채워집니다.':''} 권장값이 있는데 목표가 비어 있는 줄은 붉게 표시됩니다.</p></section>
   ${showOn('직업별 권장 스탯')?`<details class="card" style="margin-top:18px"><summary><b>권장 수치 근거와 내 권장 세팅</b></summary>${renderStatPreset()}</details>`:''}
   <details class="card" style="margin-top:18px" ${src.length?'':''}><summary><b>스탯 출처 (장비·보석·룬 등 합산)</b> <span class="tag">${src.length}개</span></summary>
   <div class="bar"><button class="b pri" data-act="addSrc">+ 항목 추가</button></div>
@@ -4124,6 +4161,7 @@ async function exportCfg(){const json=JSON.stringify(CFG,null,1).replace(/</g,'\
 
 // ---- 캡처 저장 (계정 저장 → 없으면 이 브라우저) ----
 let ASSETS=null,SAMPLE=null,AI=false;
+setTimeout(()=>{OCR=typeof createImageBitmap==='function';if(S.tab==='me')render()},0);
 const idb=(()=>{let dbp;const open=()=>dbp??=new Promise((res,rej)=>{const r=indexedDB.open('mobi-caps',1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
   const tx=async(m,f)=>{const d=await open();return new Promise((res,rej)=>{const t=d.transaction('c',m);const q=f(t.objectStore('c'));t.oncomplete=()=>res(q?.result);t.onerror=()=>rej(t.error)})};
   return{put:(k,v)=>tx('readwrite',s=>s.put(v,k)),get:k=>tx('readonly',s=>s.get(k)),del:k=>tx('readwrite',s=>s.delete(k))}})();
@@ -4142,76 +4180,106 @@ function askHtml(title,html,ok,fn){const f=$('#dlgf');f.innerHTML=`<h2 style="fo
 async function aiRead(cid,kid){const k=findCap(cid,kid);if(!k||!AI)return;const names=S.stats.map(s=>s.name);
   askHtml('AI가 캡처를 읽는 중입니다…','<p class="note">10~30초 정도 걸릴 수 있습니다.</p>');
   try{const blob=await capBlob(k);
-    const prompt=`마비노기 모바일 게임의 캐릭터 정보(스탯) 화면 캡처입니다. 이미지에 실제로 보이는 숫자만 읽어서, 아래 스탯 이름을 키로 하는 JSON 객체 하나로만 답하세요. 이미지에 없는 스탯은 넣지 마세요. 값은 쉼표 없는 숫자. 게임 표기가 조금 달라도 같은 스탯이면 아래 이름으로 맞추세요. 스탯 이름: ${names.join(', ')}. 예: {"치명타":8123,"추가타":6050}`;
+    const prompt=`마비노기 모바일 게임의 캐릭터 정보(스탯) 화면 캡처입니다. 이미지에 실제로 보이는 숫자만 읽어서, 아래 스탯 이름을 키로 하는 JSON 객체 하나로만 답하세요. 이미지에 없는 스탯은 넣지 마세요. 값은 쉼표 없는 숫자. 게임 표기가 조금 달라도 같은 스탯이면 아래 이름으로 맞추세요. 스탯 이름: 전투력, ${names.join(', ')}. 예: {"전투력":111111,"치명타":8123,"추가타":6050}`;
     let v;try{v=await SAMPLE.json(prompt,{images:[blob]})}catch(e){const r=await SAMPLE(prompt,{images:[blob]});v=JSON.parse((r.text.match(/\{[\s\S]*\}/)||['{}'])[0])}
     const got=S.stats.map(s=>[s,v?.[s.name]]).filter(([s,x])=>x!==undefined&&x!==null&&isFinite(parseFloat(String(x).replace(/,/g,''))));
-    $('#dlg').close();const c=S.chars.find(x=>x.id===cid);
+    $('#dlg').close();
     if(!got.length){askHtml('읽은 스탯이 없습니다','<p>스탯 화면이 잘 보이는 캡처로 다시 시도해 주세요.</p>');return}
-    askHtml(`${c?.name||''} 현재 스탯으로 넣을까요?`,`<p class="note">AI가 읽은 값이라 틀릴 수 있습니다. 넣은 뒤 목표 스탯 탭에서 확인해 주세요.</p><table>${got.map(([s,x])=>`<tr><td>${esc(s.name)}</td><td class="n"><b>${esc(fmt(parseFloat(String(x).replace(/,/g,''))))}</b></td></tr>`).join('')}</table>`,'현재 스탯에 넣기',()=>{const cs=(S.curStat[cid]??={});for(const [s,x] of got)cs[s.id]=parseFloat(String(x).replace(/,/g,''));save();render()})}
+    const map=Object.fromEntries(got.map(([s,x])=>[s.name,pnum(x)]));if(v?.['전투력']!=null&&isFinite(pnum(v['전투력'])))map['전투력']=pnum(v['전투력']);
+    confirmStats(cid,{...curMap(cid),...map},'AI가 읽은 현재 스탯','AI가 읽은 값이라 틀릴 수 있습니다. 캡처와 비교해 고친 뒤 저장해 주세요.')}
   catch(e){try{$('#dlg').close()}catch(_){}askHtml('읽지 못했습니다',`<p>${esc(e?.code==='rate_limited'?'잠시 후 다시 시도해 주세요.':e?.code==='not_granted'?'AI 사용 권한이 없습니다.':'캡처를 읽는 중 문제가 생겼습니다.')}</p>`)}}
 const jobOpts=job=>`<option value="">직업 선택</option>${Object.keys(PRESETS).map(j=>`<option value="${j}" ${j===job?'selected':''}>${j}</option>`).join('')}`;
 
+const pnum=x=>parseFloat(String(x).replace(/,/g,''));
+function confirmStats(cid,map,title,hint){const c=S.chars.find(x=>x.id===cid);const names=[...new Set(['전투력',...S.stats.map(s=>s.name),...Object.keys(map)])].filter(n=>n==='전투력'||S.stats.some(s=>s.name===n)||map[n]!==undefined);
+  const rows=names.map(n=>{const v=map[n];return `<tr><td>${esc(n)}</td><td class="n"><input type="number" step="any" data-rv="${esc(n)}" value="${v===undefined||v===null||v===''?'':esc(v)}" style="width:120px"></td></tr>`}).join('');
+  askHtml(title||`${c?.name||''} 현재 스탯`,`${hint?`<p class="note">${esc(hint)}</p>`:''}<div style="max-height:55vh;overflow:auto"><table>${rows}</table></div>`,'저장',()=>{const cs=(S.curStat[cid]??={});
+    for(const el of document.querySelectorAll('#dlgf [data-rv]')){const n=el.dataset.rv,v=el.value.trim();if(n==='전투력'){if(v!==''&&c)c.cp=pnum(v);continue}let st=S.stats.find(s=>s.name===n);if(!st){if(v==='')continue;st={id:uid(),name:n};S.stats.push(st)}cs[st.id]=v===''?'':pnum(v)}save();render()})}
+function curMap(cid){const cs=S.curStat[cid]||{},c=S.chars.find(x=>x.id===cid);const o={'전투력':c?.cp??''};for(const s of S.stats)o[s.name]=cs[s.id]??'';return o}
+// 게임 스탯 화면 OCR 결과 해석 (화면 배치 순서 기준)
+function parseStatText(text){const lines=text.split('\n').map(s=>s.trim()).filter(Boolean);const re=/\d{1,3}(?:[.,]\d{3})+|\d{3,7}/g,toN=s=>+s.replace(/[.,]/g,'');const nums=l=>(l.match(re)||[]).map(toN);const out={};
+  const ai=lines.findIndex(l=>nums(l).length>=5);
+  const cpL=lines.find(l=>/전투/.test(l)&&nums(l).length);if(cpL)out['전투력']=nums(cpL)[0];else if(ai>0){const pre=lines.slice(0,ai).map(nums).filter(a=>a.length===1);if(pre.length>=2)out['전투력']=pre[0][0]}
+  if(ai>=0)['힘','솜씨','지력','의지','행운'].forEach((k,j)=>{const v=nums(lines[ai])[j];if(v)out[k]=v});
+  let j=lines.findIndex((l,i)=>i>ai&&/공격|방어/.test(l)&&nums(l).length>=2);if(j<0)j=lines.findIndex((l,i)=>i>ai&&nums(l).length===2&&nums(l)[0]>=10000);
+  if(j>=0){const a=nums(lines[j]);out['공격력']=a[0];out['방어력']=a[1];
+    const L=['브레이크','강타 강화','콤보 강화','스킬 위력','광역 강화','회복력','급소 회피','추가타'],R=['피해 감소','빠른 공격','연타 강화','빠른 스킬','추가 체력','궁극기','치명타'];let r=0;
+    for(const l of lines.slice(j+1)){const a=nums(l);if(!a.length)continue;if(r<L.length)out[L[r]]=a[0];if(a.length>1&&r<R.length)out[R[r]]=a[1];r++;if(r>=L.length)break}}
+  return out}
+let OCR=false;
+async function ocrRead(cid,kid){const k=findCap(cid,kid);if(!k)return;askHtml('캡처에서 숫자를 읽는 중입니다…','<p class="note">처음 한 번은 글자 인식 데이터를 내려받느라 30초~1분 걸릴 수 있습니다.</p><p class="note" id="ocrp"></p>');
+  try{if(!window.Tesseract)await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=res;s.onerror=()=>rej(new Error('load'));document.head.appendChild(s)});
+    const blob=await capBlob(k);const bmp=await createImageBitmap(blob);const sc=Math.max(1,Math.min(3,1600/bmp.width));const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*sc);cv.height=Math.round(bmp.height*sc);const ctx=cv.getContext('2d');ctx.drawImage(bmp,0,0,cv.width,cv.height);
+    const id=ctx.getImageData(0,0,cv.width,cv.height),d=id.data;for(let i=0;i<d.length;i+=4){const g=255-(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]);d[i]=d[i+1]=d[i+2]=g}ctx.putImageData(id,0,0);
+    const r=await Tesseract.recognize(cv,'kor+eng',{logger:m=>{const e=document.getElementById('ocrp');if(e&&m.progress!=null)e.textContent=`${m.status} ${Math.round(m.progress*100)}%`},tessedit_pageseg_mode:'6'});
+    const map=parseStatText(r.data.text);try{$('#dlg').close()}catch(_){}
+    if(Object.keys(map).length<3){askHtml('숫자를 잘 읽지 못했습니다','<p>게임의 캐릭터 정보(스탯) 화면 전체가 보이도록 캡처해 다시 올려 주세요. 직접 입력할 수도 있습니다.</p>');return}
+    confirmStats(cid,{...curMap(cid),...map},'캡처에서 읽은 현재 스탯','자동으로 읽은 값이라 틀린 숫자가 있을 수 있습니다. 캡처와 비교해 고친 뒤 저장해 주세요.')}
+  catch(e){try{$('#dlg').close()}catch(_){}askHtml('읽지 못했습니다',`<p>${e?.message==='load'?'글자 인식 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.':'캡처를 읽는 중 문제가 생겼습니다.'}</p>`)}}
+const readCap=(c,k)=>AI?aiRead(c,k):OCR?ocrRead(c,k):null;
+
 // ---- 내 정보 ----
 function meCard(c,i){const job=S.job[c.id]||'',caps=S.caps[c.id]||[],on=c.id===cur().id;
-  return `<section class="card ${on?'sel':''}" data-meid="${c.id}"><div class="head"><h2>캐릭터 ${i+1}</h2>${on?'<span class="tag">지금 보는 캐릭터</span>':`<button class="b sm" data-c="${c.id}">이 캐릭터 보기</button>`}</div>
+  return `<section class="card ${on?'sel':''}" data-meid="${c.id}"><div class="head"><h2>${esc(c.name||'캐릭터 '+(i+1))}</h2>${on?'<span class="tag">지금 보는 캐릭터</span>':`<button class="b sm" data-c="${c.id}">이 캐릭터 보기</button>`}</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:8px">
    <label><span class="lbl">이름</span><input value="${esc(c.name)}" data-mef="name"></label>
    <label><span class="lbl">직업</span><select data-mejob>${jobOpts(job)}</select></label>
    <label><span class="lbl">전투력</span><input type="number" value="${c.cp??''}" data-mef="cp" placeholder="선택"></label>
-   <label><span class="lbl">메모</span><input value="${esc(c.memo||'')}" data-mef="memo" placeholder="예: 레이드용"></label></div>
+   <label><span class="lbl">메모</span><input value="${esc(c.memo||'')}" data-mef="memo" placeholder="예: 레이드용"></label>
+   ${S.servers.length>1?`<label><span class="lbl">서버</span><select data-mesrv>${S.servers.map(v=>`<option value="${v.id}" ${v.id===c.server?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>`:''}</div>
+  ${(()=>{const cs=S.curStat[c.id]||{};const f=S.stats.filter(s=>cs[s.id]!==''&&cs[s.id]!=null);return `<h3>현재 스탯 <span class="tag">${f.length}개</span></h3>
+   ${f.length?`<div class="statchips">${f.map(s=>`<span class="sc"><span>${esc(s.name)}</span><b>${esc(fmt(num(cs[s.id])))}</b></span>`).join('')}</div>`:`<p class="note" style="margin-top:0">스탯 화면 캡처를 올리고 '스탯 읽기'를 누르거나, 직접 입력해 주세요.</p>`}
+   <div class="bar"><button class="b sm" data-curedit="${c.id}">현재 스탯 입력·수정</button>${f.length?`<button class="b sm pri" data-gostat="${c.id}">목표 스탯과 비교 →</button>`:''}</div>`})()}
   <h3>세팅 캡처 <span class="tag">${caps.length}장</span></h3>
   ${caps.length?`<div class="caps">${caps.map(k=>`<figure class="cap"><button class="capimg" data-capview="${c.id}|${k.id}" aria-label="크게 보기"><img alt="${esc(k.name)}" data-capsrc="${c.id}|${k.id}"></button>
    <input value="${esc(k.label||'')}" data-caplabel="${c.id}|${k.id}" placeholder="설명 (예: 스탯 화면)" style="min-height:34px;font-size:14px;padding:4px 8px;margin-top:6px">
-   <div class="flags" style="margin:4px 0 0;gap:4px">${AI?`<button class="b sm" data-capai="${c.id}|${k.id}">AI로 스탯 읽기</button>`:''}<button class="b x" style="margin-left:auto" data-capdel="${c.id}|${k.id}" aria-label="캡처 삭제">✕</button></div></figure>`).join('')}</div>`:'<p class="note" style="margin-top:0">스탯 화면, 룬·장비 화면 캡처를 올려 두면 세팅을 한눈에 볼 수 있습니다.</p>'}
+   <div class="flags" style="margin:4px 0 0;gap:4px">${AI||OCR?`<button class="b sm" data-capai="${c.id}|${k.id}">스탯 읽기</button>`:''}<button class="b x" style="margin-left:auto" data-capdel="${c.id}|${k.id}" aria-label="캡처 삭제">✕</button></div></figure>`).join('')}</div>`:'<p class="note" style="margin-top:0">스탯 화면, 룬·장비 화면 캡처를 올려 두면 세팅을 한눈에 볼 수 있습니다.</p>'}
   <label class="b sm" style="display:inline-flex;align-items:center;margin-top:10px;cursor:pointer">+ 캡처 추가<input type="file" accept="image/*" multiple data-capadd="${c.id}" hidden></label>
   ${S.chars.length>1?`<div class="bar"><button class="b sm x" data-del-char="${c.id}">이 캐릭터 삭제</button></div>`:''}</section>`}
-function renderMe(){return `<p class="sub">캐릭터를 최대 6개까지 등록하고 직업을 고르세요. 직업을 고르면 '목표 스탯' 탭에 그 직업의 권장 스탯이 나옵니다.${AI?' 스탯 화면 캡처를 올리면 AI가 현재 스탯을 읽어 넣어 줄 수 있습니다.':''}</p>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))">${S.chars.map((c,i)=>meCard(c,i)).join('')}</div>
-  <div class="bar">${S.chars.length<6?`<button class="b pri" data-act="addChar">+ 캐릭터 추가 (${S.chars.length}/6)</button>`:'<span class="note">캐릭터는 6개까지 등록할 수 있습니다.</span>'}</div>
-  <p class="note">${ASSETS?'캡처는 계정에 저장되어 다른 기기에서도 보입니다.':'캡처는 이 기기(브라우저)에만 저장됩니다. 다른 기기에서는 다시 올려야 합니다.'}</p>`}
+function renderMe(){const one=S.servers.length===1;
+  return `<p class="sub">서버별로 캐릭터를 등록하고 직업을 고르세요. 직업을 고르면 '세팅'과 '목표 스탯' 탭에 그 직업의 추천 룬·권장 스탯이 나옵니다.${OCR?' 스탯 화면 캡처를 올리고 \'스탯 읽기\'를 누르면 현재 스탯을 자동으로 읽어 줍니다.':''}</p>
+  ${S.servers.map(sv=>{const L=S.chars.filter(c=>c.server===sv.id);return `<section class="srv"><div class="head"><input value="${esc(sv.name)}" data-srvn="${sv.id}" aria-label="서버 이름"><span class="tag">캐릭터 ${L.length}개</span>
+    ${S.servers.length>1&&!L.length?`<button class="b sm x" data-srvdel="${sv.id}">서버 삭제</button>`:''}</div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))">${L.map(c=>meCard(c,S.chars.indexOf(c))).join('')}</div>
+    <div class="bar"><button class="b pri" data-act="addChar" data-srv="${sv.id}">+ ${esc(sv.name)}에 캐릭터 추가</button></div></section>`}).join('')}
+  <div class="bar" style="margin-top:22px"><button class="b" data-act="addServer">+ 서버 추가</button></div>
+  <p class="note">서버 이름은 눌러서 바로 바꿀 수 있습니다. 서버 단위로 한 번만 하는 숙제·물물교환은 다음 단계에서 서버별로 체크하게 됩니다. ${ASSETS?'캡처는 계정에 저장됩니다.':'캡처는 이 기기(브라우저)에만 저장됩니다.'}</p>`}
+const srvName=id=>S.servers.find(s=>s.id===id)?.name||'';
 
-// ---- 관리: 기본 자료 편집 ----
-let admSec='vis',admJob='';
-const getPath=(o,path)=>path.split('.').reduce((a,k)=>a==null?a:a[k],o);
-function setPath(o,path,v){const ks=path.split('.');const last=ks.pop();const t=ks.reduce((a,k)=>a[k]??={},o);t[last]=v}
-function cfgSet(path,v){CFG=JSON.parse(JSON.stringify(CFG));setPath(CFG,path,v);try{localStorage.setItem('mobi-admin-cfg',JSON.stringify(CFG))}catch(e){}applyCfg()}
-const ti=(path,val,ph='',type='text')=>`<input type="${type}" value="${esc(val??'')}" data-cfgp="${esc(path)}" placeholder="${esc(ph)}">`;
-const ta=(path,lines,ph='',rows=3)=>`<textarea rows="${rows}" data-cfgl="${esc(path)}" placeholder="${esc(ph)}">${esc((lines||[]).join('\n'))}</textarea>`;
-const lb=t=>`<span class="lbl" style="margin-top:8px">${esc(t)}</span>`;
-const delb=(path,i)=>`<button class="b sm x" data-cfgdel="${esc(path)}|${i}">삭제</button>`;
-function admEditor(){const s3=CFG['시즌3']||{};const jobs=Object.keys(CFG['룬프리셋']||{});if(!admJob)admJob=jobs[0]||'';
-  if(admSec==='s3')return `<section class="card"><h2>시즌3 일정</h2>${(s3['일정']||[]).map((x,i)=>`<div class="rune" style="margin-bottom:10px">
-     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:6px"><label>${lb('날짜·시간 (예: 2026-12-16 00:00)')}${ti(`시즌3.일정.${i}.d`,x.d)}</label><label>${lb('내용')}${ti(`시즌3.일정.${i}.t`,x.t)}</label></div>
-     ${lb('부가 설명')}${ti(`시즌3.일정.${i}.note`,x.note)}${lb('출처 링크')}${ti(`시즌3.일정.${i}.src`,x.src,'https://')}
-     <div class="flags"><label><input type="checkbox" data-cfgc="시즌3.일정.${i}.sure" ${x.sure?'checked':''}>확정 정보</label><label><input type="checkbox" data-cfgc="시즌3.일정.${i}.show" ${x.show!==false?'checked':''}>보이기</label><span style="margin-left:auto">${delb('시즌3.일정',i)}</span></div></div>`).join('')}
-    <button class="b sm" data-cfgadd="시즌3.일정">+ 일정 추가</button>
-    <h2 style="margin-top:18px">오픈 전 할 일 (처음 쓰는 사람에게 들어가는 기본 목록)</h2><p class="note">한 줄에 하나씩. 이미 쓰고 있는 길드원의 목록은 바뀌지 않습니다.</p>${ta('시즌3.할일',s3['할일'],'',6)}
-    <h2 style="margin-top:18px">시즌3 미확정 정보</h2>${(s3['미확정정보']||[]).map((x,i)=>`<div class="rune" style="margin-bottom:10px">${lb('제목')}${ti(`시즌3.미확정정보.${i}.t`,x.t)}${lb('내용')}${ti(`시즌3.미확정정보.${i}.b`,x.b)}${lb('원문 링크')}${ti(`시즌3.미확정정보.${i}.src`,x.src,'https://')}
-     <div class="flags"><label><input type="checkbox" data-cfgc="시즌3.미확정정보.${i}.show" ${x.show!==false?'checked':''}>보이기</label><span style="margin-left:auto">${delb('시즌3.미확정정보',i)}</span></div></div>`).join('')}
-    <button class="b sm" data-cfgadd="시즌3.미확정정보">+ 정보 추가</button></section>`;
-  if(admSec==='raid')return `<section class="card"><h2>레이드 카드</h2>${(CFG['레이드']||[]).map((r,i)=>`<div class="rune" style="margin-bottom:10px">${lb('레이드 이름')}${ti(`레이드.${i}.name`,r.name)}
-     ${lb('공략 요점 (한 줄에 하나)')}${ta(`레이드.${i}.pts`,r.pts,'',6)}${lb('출처 링크 (한 줄에 하나)')}${ta(`레이드.${i}.src`,r.src,'https://',2)}
-     <div class="flags"><label><input type="checkbox" data-cfgc="레이드.${i}.show" ${r.show!==false?'checked':''}>보이기</label><span style="margin-left:auto">${delb('레이드',i)}</span></div></div>`).join('')}
-    <button class="b sm" data-cfgadd="레이드">+ 레이드 추가</button></section>`;
-  if(admSec==='link')return `<section class="card"><h2>바로가기 링크</h2>${(CFG['바로가기']||[]).map((l,i)=>`<div class="rune" style="margin-bottom:10px"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:6px"><label>${lb('이름')}${ti(`바로가기.${i}.n`,l.n)}</label><label>${lb('분류')}${ti(`바로가기.${i}.c`,l.c)}</label></div>
-     ${lb('주소')}${ti(`바로가기.${i}.u`,l.u,'https://')}${lb('설명')}${ti(`바로가기.${i}.d`,l.d)}
-     <div class="flags"><label><input type="checkbox" data-cfgc="바로가기.${i}.show" ${l.show!==false?'checked':''}>보이기</label><span style="margin-left:auto">${delb('바로가기',i)}</span></div></div>`).join('')}
-    <button class="b sm" data-cfgadd="바로가기">+ 링크 추가</button></section>`;
-  const jsel=`<label>${lb('직업')}<select data-admjob>${jobs.map(j=>`<option ${j===admJob?'selected':''}>${j}</option>`).join('')}</select></label>`;
-  if(admSec==='stat'){const L=(CFG['권장스탯']||{})[admJob]||[];return `<section class="card"><h2>직업별 권장 스탯</h2>${jsel}
-    <p class="note">수치는 한 줄에 '스탯 | 숫자 | 표시 문구(선택)' 형식. 예: 치명타 | 8000 | 8,000 이상 (숫자는 목표로 넣을 때 쓰는 값)</p>
-    ${L.map((s,i)=>`<div class="rune" style="margin:10px 0"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:6px"><label>${lb('세팅 이름')}${ti(`권장스탯.${admJob}.${i}.n`,s.n)}</label><label>${lb('근거 (공략글/댓글)')}${ti(`권장스탯.${admJob}.${i}.k`,s.k)}</label><label>${lb('날짜')}${ti(`권장스탯.${admJob}.${i}.date`,s.date)}</label></div>
-     ${lb('수치')}<textarea rows="5" data-cfgv="권장스탯.${admJob}.${i}.v">${esc((s.v||[]).map(([k,v,t])=>[k,v,t].filter(x=>x!==undefined&&x!=='').join(' | ')).join('\n'))}</textarea>
-     ${lb('메모')}${ti(`권장스탯.${admJob}.${i}.note`,s.note)}${lb('출처 링크 (한 줄에 하나)')}${ta(`권장스탯.${admJob}.${i}.src`,s.src,'https://',2)}
-     <div class="flags"><span style="margin-left:auto">${delb('권장스탯.'+admJob,i)}</span></div></div>`).join('')}
-    <button class="b sm" data-cfgadd="권장스탯.${admJob}">+ 세팅 추가</button></section>`}
-  if(admSec==='rune'){const P=(CFG['룬프리셋']||{})[admJob]||{groups:[]};return `<section class="card"><h2>직업별 추천 룬</h2>${jsel}
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:6px"><label>${lb('추천 개조')}${ti(`룬프리셋.${admJob}.개조`,P['개조'])}</label><label>${lb('추천 세공')}${ti(`룬프리셋.${admJob}.세공`,P['세공'])}</label></div>
-    <p class="note">룬은 한 줄에 '룬 이름 | 채용률(%)' 형식. 예: 무너진 경계 | 84.8</p>
-    <div class="rgrid">${(P.groups||[]).map(([g,items],i)=>`<label>${lb(g+' ('+PART_OF(g)+')')}<textarea rows="5" data-cfgg="룬프리셋.${admJob}.groups.${i}">${esc(items.map(([n,v])=>n+' | '+v).join('\n'))}</textarea></label>`).join('')}</div>
-    <p class="note">원본 출처 주소</p>${ti('룬프리셋출처',CFG['룬프리셋출처'],'https://')}</section>`}
-  return ''}
-const ADM_TPL={'시즌3.일정':()=>({d:'2026-12-20',t:'새 일정',note:'',src:'',sure:false,show:true}),'시즌3.미확정정보':()=>({t:'새 정보',b:'',src:'',show:true}),'레이드':()=>({id:'r'+uid(),name:'새 레이드',pts:[],src:[],show:true}),'바로가기':()=>({n:'새 링크',u:'https://',d:'',c:'기타',show:true})};
+// ---- 세팅 (스탯 구성 요소) ----
+const eq=()=>(S.equip[cur().id]??={runes:{},mod:'',craft:''});
+const elems=cid=>(S.elems[cid]??={});
+const RUNE_ALL=()=>{const o={};for(const P of Object.values(PRESETS))for(const [g,items] of P.groups){const pt=PART_OF(g);(o[pt]??=new Set());items.forEach(([n])=>o[pt].add(n))}return o};
+function useOf(job,part,name){const P=PRESETS[job];if(!P||!name)return null;let best=null;for(const [g,items] of P.groups)if(PART_OF(g)===part)for(const [n,v] of items)if(n===name.trim())best=Math.max(best??0,v);return best}
+function renderGear(){const c=cur(),job=S.job[c.id]||'',E=eq(),P=PRESETS[job],all=RUNE_ALL(),parts=[...new Set(S.runeSlots.map(s=>s.part))];
+  const using=new Set(Object.values(E.runes).map(r=>(r?.n||'').trim()).filter(Boolean));
+  const sug=(CFG['세팅제안']||{});
+  return `<section class="card"><div class="head"><div><h2>${esc(c.name)}의 세팅</h2><p class="sub">${job?`${esc(job)} · `:'직업을 고르면 추천과 비교됩니다 · '}${esc(srvName(c.server))}</p></div>
+    <label style="min-width:170px"><span class="lbl">직업</span><select data-job>${jobOpts(job)}</select></label></div>
+  <p class="sub">지금 끼고 있는 것을 기록합니다. 룬 옆 숫자는 같은 직업 유저들의 채용률(시즌2 공지 기준)이고, 아래에 내가 안 쓰는 인기 룬이 표시됩니다.</p></section>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-top:18px">
+  <section class="card"><h2>룬</h2>
+   ${parts.map(pt=>{const slots=S.runeSlots.filter(s=>s.part===pt);const miss=P?P.groups.filter(([g])=>PART_OF(g)===pt).flatMap(([g,items])=>items.filter(([n,v])=>v>=50&&!using.has(n)).map(([n,v])=>[n,v,g])):[];
+     return `<h3>${esc(pt)}</h3><datalist id="dl-${esc(pt)}">${[...(all[pt]||[])].map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+     ${slots.map(sl=>{const r=E.runes[sl.id]||{},u=useOf(job,pt,r.n);return `<div class="slot"><span class="note" style="margin:0">${esc(sl.label)}</span><input list="dl-${esc(pt)}" value="${esc(r.n||'')}" data-rn="${sl.id}" placeholder="룬 이름"><input value="${esc(r.g||'')}" data-rg="${sl.id}" placeholder="★"><span class="use ${u>=50?'hi':u==null?'lo':''}">${!r.n?'':u==null?'추천 목록 없음':`채용 ${u}%`}</span></div>`}).join('')}
+     ${miss.length?`<div class="miss-list"><span class="note" style="margin:0">많이 쓰는데 내가 안 쓰는 룬:</span>${miss.map(([n,v,g])=>`<span class="tag">${esc(n)} ${v}%${g!==pt?` · ${esc(g)}`:''}</span>`).join('')}</div>`:''}`}).join('')}
+   <details style="margin-top:12px"><summary class="note">룬 칸 구성 바꾸기</summary><p class="note">부위별 칸 수를 게임에 맞게 조정하세요. (모든 캐릭터 공통)</p>
+    ${['무기','엠블럼','장신구','방어구'].map(pt=>`<div class="erow" style="grid-template-columns:1fr 84px"><span>${pt}</span><input type="number" min="0" max="10" value="${S.runeSlots.filter(s=>s.part===pt).length}" data-slotn="${pt}"></div>`).join('')}</details></section>
+  <section class="card"><h2>개조 · 세공</h2>
+   <label><span class="lbl">내 개조</span><input value="${esc(E.mod||'')}" data-eqf="mod" placeholder="예: 456"></label>
+   ${P?`<p class="note" style="margin-top:4px">추천: <b>${esc(P['개조']||'—')}</b></p>`:''}
+   <label><span class="lbl" style="margin-top:8px">내 세공</span><input value="${esc(E.craft||'')}" data-eqf="craft" placeholder="예: 강타·보조·이동"></label>
+   ${P?`<p class="note" style="margin-top:4px">추천: <b>${esc(P['세공']||'—')}</b></p>`:''}
+   <p class="note">추천은 에반갤 공지(11/19) 기준입니다.</p></section>
+  ${S.elemCats.map(cat=>{const L=(elems(c.id)[cat.id]??=[]);const dl=sug[cat.name]||[];
+   return `<section class="card"><div class="head" style="flex-wrap:nowrap"><input value="${esc(cat.name)}" data-catn="${cat.id}" aria-label="분류 이름" style="font:700 22px Paperlogy,'Noto Sans KR',sans-serif;border-color:transparent;background:transparent;padding-left:0;flex:1;width:auto"><span class="tag">${L.length}개</span></div>
+    ${dl.length?`<datalist id="dl-c${cat.id}">${dl.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`:''}
+    ${L.length?`<div class="erow4 note" style="margin:0 0 2px"><span>이름</span><span>등급·레벨</span><span>메모</span><span></span></div>`:''}
+    ${L.map(x=>`<div class="erow4" data-elid="${x.id}" data-elcat="${cat.id}"><input value="${esc(x.n||'')}" data-elf="n" ${dl.length?`list="dl-c${cat.id}"`:''} placeholder="이름"><input value="${esc(x.g||'')}" data-elf="g" placeholder="예: 전설, ★8"><input value="${esc(x.m||'')}" data-elf="m" placeholder="메모"><button class="b x" data-eldel="${cat.id}|${x.id}" aria-label="삭제">✕</button></div>`).join('')}
+    <div class="bar"><button class="b sm" data-eladd="${cat.id}">+ ${esc(cat.name)} 추가</button><button class="b sm x" data-catdel="${cat.id}">분류 삭제</button></div></section>`}).join('')}
+  </div>
+  <div class="bar"><button class="b" data-act="addCat">+ 분류 추가 (예: 장비, 인챈트)</button></div>
+  <p class="note">분류는 모든 캐릭터가 같이 쓰고, 내용은 캐릭터별로 따로 저장됩니다. 현재 스탯 숫자는 '내 정보'에서 캡처로 읽고, '목표 스탯'에서 권장 수치와 비교하세요.</p>`}
 
 // ---- 설정·백업 ----
 function renderData(){return `<div class="grid">
@@ -4229,7 +4297,7 @@ function renderData(){return `<div class="grid">
  <p class="note" id="bkmsg"></p></section></div>`}
 
 function render(){renderTop();const m=$('#main');
-  const R={me:renderMe,admin:renderAdmin,rune:renderRune,stat:renderStat,data:renderData,s3:renderS3,raid:renderRaid,col:renderCol,link:renderLinks};m.innerHTML=(R[S.tab]||renderHW)();if(S.tab==='me')loadCapImgs()}
+  const R={me:renderMe,gear:renderGear,admin:renderAdmin,rune:renderRune,stat:renderStat,data:renderData,s3:renderS3,raid:renderRaid,col:renderCol,link:renderLinks};m.innerHTML=(R[S.tab]||renderHW)();if(S.tab==='me')loadCapImgs()}
 function softRune(){const rr=renderRuneResult();$('#runeRes').innerHTML=rr.html;
   document.querySelectorAll('.rune[data-rid]').forEach(el=>{el.classList.toggle('sel',rr.sel.has(el.dataset.rid));const r=runes().find(x=>x.id===el.dataset.rid);if(r)el.querySelector('.score').textContent=fmt(rscore(r))+'점'})}
 
@@ -4244,12 +4312,19 @@ const sp=v=>v.split('|');
 function addItem(cid){const el=document.getElementById('ci-'+cid);const v=el?.value.trim();if(!v)return;S.cols.find(x=>x.id===cid).items.push({id:uid(),name:v,done:false});save();render();setTimeout(()=>document.getElementById('ci-'+cid)?.focus(),20)}
 document.addEventListener('keydown',e=>{const el=e.target;if(e.key!=='Enter'||e.isComposing)return;if(el.dataset?.addiIn){e.preventDefault();addItem(el.dataset.addiIn)}else if(el.id==='s3new'){e.preventDefault();document.querySelector('[data-act=addS3todo]').click()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog]');if(!b||b.closest('dialog'))return;const ds=b.dataset;
+  if(ds.srvdel){S.servers=S.servers.filter(s=>s.id!==ds.srvdel);save();render();return}
+  if(ds.eladd){(elems(cur().id)[ds.eladd]??=[]).push({id:uid(),n:'',g:'',m:''});save();render();return}
+  if(ds.eldel){const [c,i]=sp(ds.eldel);elems(cur().id)[c]=(elems(cur().id)[c]||[]).filter(x=>x.id!==i);save();render();return}
+  if(ds.catdel){const cat=S.elemCats.find(x=>x.id===ds.catdel);ask(`'${cat.name}' 분류를 지울까요? 모든 캐릭터의 이 분류 내용도 안 보이게 됩니다.`,'삭제',()=>{S.elemCats=S.elemCats.filter(x=>x.id!==cat.id);save();render()});return}
   if(ds.admsec){admSec=ds.admsec;render();return}
   if(ds.cfgadd){const path=ds.cfgadd;const tpl=ADM_TPL[path]||(path.startsWith('권장스탯.')?()=>({n:'새 세팅',k:'공략글',src:[],date:'',v:[],note:''}):null);if(tpl){const arr=(getPath(CFG,path)||[]).slice();arr.push(tpl());cfgSet(path,arr);render()}return}
   if(ds.cfgdel){const [path,i]=sp(ds.cfgdel);ask('이 항목을 지울까요? (내려받기 전까지는 미리보기에만 적용)','삭제',()=>{const arr=(getPath(CFG,path)||[]).slice();arr.splice(+i,1);cfgSet(path,arr);render()});return}
   if(ds.capview){const [c,k]=sp(ds.capview);const cap=findCap(c,k);if(cap)capSrc(cap).then(u=>{if(!u)return;$('#imgdlgi').src=u;$('#imgdlg').showModal()});return}
   if(ds.capdel){const [c,k]=sp(ds.capdel);ask('이 캡처를 지울까요?','삭제',()=>delCap(c,k));return}
-  if(ds.capai){const [c,k]=sp(ds.capai);aiRead(c,k);return}
+  if(ds.capai){const [c,k]=sp(ds.capai);readCap(c,k);return}
+  if(ds.curedit){confirmStats(ds.curedit,curMap(ds.curedit),null,'게임의 캐릭터 정보 화면 숫자를 그대로 넣어 주세요. 비운 칸은 저장하지 않습니다.');return}
+  if(ds.gostat){S.cur=ds.gostat;S.tab='stat';save();render();scrollTo(0,0);return}
+  if(ds.showall!==undefined){S.showAllStats=!S.showAllStats;save();render();return}
   if(ds.recone){const r=curRec()?.vals[S.stats.find(x=>x.id===ds.recone)?.name];if(r){targets()[ds.recone]=r.v;save();render()}return}
   if(ds.fs){applyFS(FS+ +ds.fs);return}
   if(ds.fsset){applyFS(+ds.fsset);return}
@@ -4278,10 +4353,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tog
   if(ds.delChar){if(S.chars.length<2)return;const c=S.chars.find(x=>x.id===ds.delChar);ask(`'${c.name}' 캐릭터를 지울까요? 숙제·룬·스탯 기록도 함께 지워집니다.`,'삭제',()=>{S.chars=S.chars.filter(x=>x.id!==c.id);if(S.cur===c.id)S.cur=S.chars[0].id;save();render()});return}
   const a=ds.act;if(!a)return;
   if(a==='recAll'){const r=curRec();if(r){for(const [n,o] of Object.entries(r.vals)){let st=S.stats.find(x=>x.name===n);if(!st){st={id:uid(),name:n};S.stats.push(st)}targets()[st.id]=o.v}save();render()}}
-  if(a==='addChar'&&S.chars.length>=6){ask('캐릭터는 6개까지 등록할 수 있습니다.','확인',()=>{});return}
-  if(a==='addChar')ask('새 캐릭터 이름','추가',v=>{if(!v)return;const c={id:uid(),name:v};S.chars.push(c);S.cur=c.id;save();render()},'예: 음유시인 부캐');
+  if(a==='addChar')ask('새 캐릭터 이름','추가',v=>{if(!v)return;const c={id:uid(),name:v,server:ds.srv||cur()?.server||S.servers[0].id};S.chars.push(c);S.cur=c.id;save();render()},'예: 음유시인 부캐');
+  if(a==='addServer')ask('새 서버 이름','추가',v=>{if(!v)return;S.servers.push({id:uid(),name:v});save();render()},'예: 데이안');
   if(a==='editHW'){editHW=!editHW;render()}
   if(a==='resetHW')ask(`${cur().name}의 이번 일간·주간 체크를 모두 지울까요?`,'초기화',()=>{delete S.checks[cur().id];save();render()});
+  if(a==='addCat')ask('새 분류 이름','추가',v=>{if(!v)return;S.elemCats.push({id:uid(),name:v});save();render()},'예: 장비');
   if(a==='exportCfg'){exportCfg()}
   if(a==='copyCfg'){const j=JSON.stringify(CFG,null,1);const t=$('#admjson');t.hidden=false;t.value=j;navigator.clipboard?.writeText(j).then(()=>$('#admmsg').textContent='설정 JSON을 복사했습니다.',()=>{})}
   if(a==='resetCfg'){try{localStorage.removeItem('mobi-admin-cfg')}catch(e){}CFG=CFG_PUB;applyCfg();render()}
@@ -4321,6 +4397,11 @@ document.addEventListener('input',e=>{const el=e.target,ds=el.dataset,v=el.value
   else if(ds.tg){targets()[ds.tg]=v===''?'':num(v);soft='stat'}
   else if(ds.sv||ds.sf==='name'){const x=sources().find(y=>y.id===el.closest('[data-sid]').dataset.sid);if(ds.sv){x.val??={};x.val[ds.sv]=v===''?'':num(v)}else x.name=v;soft='stat'}
   else if(ds.cn){S.chars.find(x=>x.id===ds.cn).name=v;renderTop()}
+  else if(ds.srvn){S.servers.find(s=>s.id===ds.srvn).name=v;renderTop()}
+  else if(ds.rn||ds.rg){const id=ds.rn||ds.rg;const r=(eq().runes[id]??={});if(ds.rn)r.n=v;else r.g=v}
+  else if(ds.eqf){eq()[ds.eqf]=v}
+  else if(ds.catn){S.elemCats.find(x=>x.id===ds.catn).name=v}
+  else if(ds.elf){const row=el.closest('[data-elid]');const x=(elems(cur().id)[row.dataset.elcat]||[]).find(y=>y.id===row.dataset.elid);if(x)x[ds.elf]=v}
   else if(ds.mef){const c=S.chars.find(x=>x.id===el.closest('[data-meid]').dataset.meid);c[ds.mef]=ds.mef==='cp'?(v===''?'':num(v)):v;if(ds.mef==='name')renderTop()}
   else if(ds.caplabel){const [c,k]=sp(ds.caplabel);const cap=findCap(c,k);if(cap)cap.label=v}
   else if(ds.cur){(S.curStat[cur().id]??={})[ds.cur]=v===''?'':num(v);soft='stat'}
@@ -4342,6 +4423,10 @@ document.addEventListener('change',e=>{const el=e.target,ds=el.dataset;
   if(el.matches('[data-cfgopen]')){cfgEdit(c=>{c['시즌3']['오픈일']=el.value});return}
   if(ds.cfgk){cfgEdit(c=>{c[ds.cfgk]=el.value});return}
   if(el.matches('[data-job]')){S.job[cur().id]=el.value;save();render();return}
+  if(ds.rn){const sl=S.runeSlots.find(s=>s.id===ds.rn),u=useOf(S.job[cur().id]||'',sl?.part,el.value),b=el.parentElement.querySelector('.use');if(b){b.className='use '+(u>=50?'hi':u==null?'lo':'');b.textContent=!el.value.trim()?'':u==null?'추천 목록 없음':`채용 ${u}%`}return}
+  if(ds.slotn){const pt=ds.slotn,n=Math.max(0,Math.min(10,parseInt(el.value)||0));const cur_=S.runeSlots.filter(s=>s.part===pt);let rest=S.runeSlots.filter(s=>s.part!==pt);const keep=cur_.slice(0,n);while(keep.length<n)keep.push({id:uid(),part:pt});keep.forEach((s,i)=>s.label=n>1?`${pt} ${i+1}`:pt);
+    const order=['무기','엠블럼','장신구','방어구'];S.runeSlots=[...rest,...keep].sort((a,b)=>order.indexOf(a.part)-order.indexOf(b.part));save();render();return}
+  if(el.matches('[data-mesrv]')){S.chars.find(x=>x.id===el.closest('[data-meid]').dataset.meid).server=el.value;save();render();return}
   if(el.matches('[data-mejob]')){S.job[el.closest('[data-meid]').dataset.meid]=el.value;save();render();return}
   if(el.matches('[data-recsel]')){S.recSel[cur().id]=el.value;save();render();return}
   if(ds.capadd){addCaps(ds.capadd,[...el.files]);return}
